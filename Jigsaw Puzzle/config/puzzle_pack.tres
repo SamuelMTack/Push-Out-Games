@@ -1,0 +1,86 @@
+[gd_resource type="Resource" script_class="PuzzlePackConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/puzzle_pack_config.gd" id="1_pack"]
+[ext_resource type="Script" path="res://scripts/puzzle_level_data.gd" id="2_lvl"]
+[ext_resource type="Texture2D" path="res://assets/puzzles/level_01.png" id="3_img01"]
+[ext_resource type="Texture2D" path="res://assets/puzzles/level_02.png" id="4_img02"]
+[ext_resource type="Texture2D" path="res://assets/puzzles/level_03.png" id="5_img03"]
+[ext_resource type="Texture2D" path="res://assets/puzzles/level_04.png" id="6_img04"]
+[ext_resource type="Texture2D" path="res://assets/puzzles/level_05.png" id="7_img05"]
+[ext_resource type="Texture2D" path="res://assets/puzzles/level_06.png" id="8_img06"]
+[ext_resource type="Texture2D" path="res://assets/puzzles/level_07.png" id="9_img07"]
+[ext_resource type="Texture2D" path="res://assets/puzzles/level_08.png" id="10_img08"]
+[ext_resource type="Texture2D" path="res://assets/puzzles/level_09.png" id="11_img09"]
+[ext_resource type="Texture2D" path="res://assets/puzzles/level_10.png" id="12_img10"]
+
+[sub_resource type="Resource" id="Resource_lvl01"]
+script = ExtResource("2_lvl")
+level_title = "Sunset Peaks"
+columns = 2
+rows = 2
+
+[sub_resource type="Resource" id="Resource_lvl02"]
+script = ExtResource("2_lvl")
+level_title = "Harbor Lighthouse"
+columns = 3
+rows = 2
+
+[sub_resource type="Resource" id="Resource_lvl03"]
+script = ExtResource("2_lvl")
+level_title = "Balloon Festival"
+columns = 3
+rows = 3
+
+[sub_resource type="Resource" id="Resource_lvl04"]
+script = ExtResource("2_lvl")
+level_title = "Coral Reef"
+columns = 4
+rows = 3
+
+[sub_resource type="Resource" id="Resource_lvl05"]
+script = ExtResource("2_lvl")
+level_title = "Desert Oasis"
+columns = 5
+rows = 3
+
+[sub_resource type="Resource" id="Resource_lvl06"]
+script = ExtResource("2_lvl")
+level_title = "Aurora Forest"
+columns = 4
+rows = 4
+
+[sub_resource type="Resource" id="Resource_lvl07"]
+script = ExtResource("2_lvl")
+level_title = "Autumn Bridge"
+columns = 5
+rows = 4
+
+[sub_resource type="Resource" id="Resource_lvl08"]
+script = ExtResource("2_lvl")
+level_title = "Cosmic Horizon"
+columns = 6
+rows = 4
+
+[sub_resource type="Resource" id="Resource_lvl09"]
+script = ExtResource("2_lvl")
+level_title = "Cottage Garden"
+columns = 6
+rows = 5
+
+[sub_resource type="Resource" id="Resource_lvl10"]
+script = ExtResource("2_lvl")
+level_title = "Neon Skyline"
+columns = 7
+rows = 5
+
+[resource]
+script = ExtResource("1_pack")
+game_title = "Jigsaw Puzzle"
+game_subtitle = "Classic 10-Level Picture Puzzles"
+puzzle_pack_id = "default_pack"
+level_images = Array[Texture2D]([ExtResource("3_img01"), ExtResource("4_img02"), ExtResource("5_img03"), ExtResource("6_img04"), ExtResource("7_img05"), ExtResource("8_img06"), ExtResource("9_img07"), ExtResource("10_img08"), ExtResource("11_img09"), ExtResource("12_img10")])
+default_snap_ratio = 0.36
+min_snap_distance_px = 32.0
+unlock_all_levels = true
+ghost_guide_default = true
+level_configs = Array[ExtResource("2_lvl")]([SubResource("Resource_lvl01"), SubResource("Resource_lvl02"), SubResource("Resource_lvl03"), SubResource("Resource_lvl04"), SubResource("Resource_lvl05"), SubResource("Resource_lvl06"), SubResource("Resource_lvl07"), SubResource("Resource_lvl08"), SubResource("Resource_lvl09"), SubResource("Resource_lvl10")])
