@@ -1,0 +1,234 @@
+[gd_resource type="Resource" script_class="ScratchPackConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/scratch_pack_config.gd" id="1_pack"]
+[ext_resource type="Script" path="res://scripts/scratch_photo_data.gd" id="2_photo"]
+[ext_resource type="Texture2D" path="res://assets/photos/photo_01.png" id="tex_01"]
+[ext_resource type="Texture2D" path="res://assets/photos/photo_02.png" id="tex_02"]
+[ext_resource type="Texture2D" path="res://assets/photos/photo_03.png" id="tex_03"]
+[ext_resource type="Texture2D" path="res://assets/photos/photo_04.png" id="tex_04"]
+[ext_resource type="Texture2D" path="res://assets/photos/photo_05.png" id="tex_05"]
+[ext_resource type="Texture2D" path="res://assets/photos/photo_06.png" id="tex_06"]
+[ext_resource type="Texture2D" path="res://assets/photos/photo_07.png" id="tex_07"]
+[ext_resource type="Texture2D" path="res://assets/photos/photo_08.png" id="tex_08"]
+[ext_resource type="Texture2D" path="res://assets/photos/photo_09.png" id="tex_09"]
+[ext_resource type="Texture2D" path="res://assets/photos/photo_10.png" id="tex_10"]
+[ext_resource type="Texture2D" path="res://assets/photos/photo_11.png" id="tex_11"]
+[ext_resource type="Texture2D" path="res://assets/photos/photo_12.png" id="tex_12"]
+
+[sub_resource type="Resource" id="Photo_01"]
+script = ExtResource("2_photo")
+photo_title = "Golden Gate Twilight"
+location_subtitle = "San Francisco Bay"
+caption = "Amber sunbeams shimmer across the bay as twin Art-Deco towers catch the last warm glow of dusk."
+photo_texture = ExtResource("tex_01")
+foil_name = "Brushed Silver"
+foil_color_a = Color(0.84, 0.87, 0.92, 1)
+foil_color_b = Color(0.50, 0.54, 0.63, 1)
+foil_accent = Color(1, 0.99, 0.96, 1)
+foil_pattern = 0
+foil_hardness = 1.0
+total_foil_points = 360.0
+completion_bonus = 200.0
+early_unlock_cost = 0.0
+lucky_glint_count = 4
+
+[sub_resource type="Resource" id="Photo_02"]
+script = ExtResource("2_photo")
+photo_title = "Sakura Canal"
+location_subtitle = "Kyoto Springtime"
+caption = "Soft cherry blossoms drift over a vermilion footbridge with snow-capped Mount Fuji glowing beyond."
+photo_texture = ExtResource("tex_02")
+foil_name = "Rose Quartz"
+foil_color_a = Color(0.95, 0.72, 0.82, 1)
+foil_color_b = Color(0.64, 0.36, 0.49, 1)
+foil_accent = Color(1, 0.92, 0.96, 1)
+foil_pattern = 1
+foil_hardness = 1.4
+total_foil_points = 780.0
+completion_bonus = 420.0
+early_unlock_cost = 450.0
+lucky_glint_count = 4
+
+[sub_resource type="Resource" id="Photo_03"]
+script = ExtResource("2_photo")
+photo_title = "Alpine Dawn"
+location_subtitle = "Emerald Glacier Lake"
+caption = "Striped hot-air balloons float lazily above crisp alpine ridges mirrored in turquoise water."
+photo_texture = ExtResource("tex_03")
+foil_name = "Champagne Gold"
+foil_color_a = Color(0.96, 0.83, 0.50, 1)
+foil_color_b = Color(0.65, 0.48, 0.19, 1)
+foil_accent = Color(1, 0.97, 0.84, 1)
+foil_pattern = 2
+foil_hardness = 1.9
+total_foil_points = 1600.0
+completion_bonus = 850.0
+early_unlock_cost = 1200.0
+lucky_glint_count = 5
+
+[sub_resource type="Resource" id="Photo_04"]
+script = ExtResource("2_photo")
+photo_title = "Mediterranean Cove"
+location_subtitle = "Aegean Cliffside"
+caption = "Whitewashed villas and cobalt domes overlook a sunlit turquoise harbor framed in bougainvillea."
+photo_texture = ExtResource("tex_04")
+foil_name = "Seafoam Patina"
+foil_color_a = Color(0.56, 0.88, 0.84, 1)
+foil_color_b = Color(0.18, 0.50, 0.54, 1)
+foil_accent = Color(0.88, 1, 0.98, 1)
+foil_pattern = 3
+foil_hardness = 2.6
+total_foil_points = 3200.0
+completion_bonus = 1600.0
+early_unlock_cost = 3000.0
+lucky_glint_count = 5
+
+[sub_resource type="Resource" id="Photo_05"]
+script = ExtResource("2_photo")
+photo_title = "Lantern Night Market"
+location_subtitle = "River Pagoda Festival"
+caption = "Dozens of glowing saffron and crimson lanterns rise into the indigo twilight above a riverside pagoda."
+photo_texture = ExtResource("tex_05")
+foil_name = "Burnished Copper"
+foil_color_a = Color(0.91, 0.62, 0.46, 1)
+foil_color_b = Color(0.55, 0.27, 0.19, 1)
+foil_accent = Color(1, 0.89, 0.78, 1)
+foil_pattern = 4
+foil_hardness = 3.5
+total_foil_points = 6200.0
+completion_bonus = 3000.0
+early_unlock_cost = 7200.0
+lucky_glint_count = 5
+
+[sub_resource type="Resource" id="Photo_06"]
+script = ExtResource("2_photo")
+photo_title = "Coral Lagoon"
+location_subtitle = "Sunlit Reef Depths"
+caption = "Cathedral sunbeams pierce clear cyan water as a graceful manta ray glides past vibrant corals."
+photo_texture = ExtResource("tex_06")
+foil_name = "Sapphire Prism"
+foil_color_a = Color(0.45, 0.72, 0.96, 1)
+foil_color_b = Color(0.14, 0.30, 0.62, 1)
+foil_accent = Color(0.84, 0.95, 1, 1)
+foil_pattern = 5
+foil_hardness = 4.6
+total_foil_points = 11500.0
+completion_bonus = 5500.0
+early_unlock_cost = 16000.0
+lucky_glint_count = 5
+
+[sub_resource type="Resource" id="Photo_07"]
+script = ExtResource("2_photo")
+photo_title = "Red Rock Canyon"
+location_subtitle = "Sunset Arch Valley"
+caption = "A natural sandstone arch frames the blazing desert sun above saguaro silhouettes and a golden river."
+photo_texture = ExtResource("tex_07")
+foil_name = "Amber Bronze"
+foil_color_a = Color(0.89, 0.68, 0.40, 1)
+foil_color_b = Color(0.48, 0.28, 0.14, 1)
+foil_accent = Color(1, 0.92, 0.74, 1)
+foil_pattern = 0
+foil_hardness = 6.0
+total_foil_points = 21000.0
+completion_bonus = 10000.0
+early_unlock_cost = 35000.0
+lucky_glint_count = 6
+
+[sub_resource type="Resource" id="Photo_08"]
+script = ExtResource("2_photo")
+photo_title = "Neon Tokyo Rain"
+location_subtitle = "Midnight Torii Crossing"
+caption = "Magenta, cyan, and amber billboards reflect down rain-slick pavement around a glowing shrine gate."
+photo_texture = ExtResource("tex_08")
+foil_name = "Violet Chrome"
+foil_color_a = Color(0.76, 0.56, 0.96, 1)
+foil_color_b = Color(0.32, 0.18, 0.56, 1)
+foil_accent = Color(0.96, 0.86, 1, 1)
+foil_pattern = 3
+foil_hardness = 7.8
+total_foil_points = 38000.0
+completion_bonus = 18000.0
+early_unlock_cost = 75000.0
+lucky_glint_count = 6
+
+[sub_resource type="Resource" id="Photo_09"]
+script = ExtResource("2_photo")
+photo_title = "Autumn Conservatory"
+location_subtitle = "Botanical Glasshouse"
+caption = "Blazing crimson and gold maple canopies surround a sunlit Victorian glass dome and stone fountain."
+photo_texture = ExtResource("tex_09")
+foil_name = "Emerald Leaf"
+foil_color_a = Color(0.46, 0.84, 0.64, 1)
+foil_color_b = Color(0.13, 0.42, 0.29, 1)
+foil_accent = Color(0.86, 1, 0.92, 1)
+foil_pattern = 1
+foil_hardness = 10.0
+total_foil_points = 68000.0
+completion_bonus = 32000.0
+early_unlock_cost = 155000.0
+lucky_glint_count = 6
+
+[sub_resource type="Resource" id="Photo_10"]
+script = ExtResource("2_photo")
+photo_title = "Arctic Aurora"
+location_subtitle = "Polar Fjord Cabin"
+caption = "Rippling green and violet aurora curtains illuminate jagged fjords and a warm A-frame shelter."
+photo_texture = ExtResource("tex_10")
+foil_name = "Aurora Holo"
+foil_color_a = Color(0.46, 0.92, 0.88, 1)
+foil_color_b = Color(0.38, 0.28, 0.68, 1)
+foil_accent = Color(0.88, 1, 0.98, 1)
+foil_pattern = 2
+foil_hardness = 12.8
+total_foil_points = 120000.0
+completion_bonus = 55000.0
+early_unlock_cost = 320000.0
+lucky_glint_count = 7
+
+[sub_resource type="Resource" id="Photo_11"]
+script = ExtResource("2_photo")
+photo_title = "Desert Stargazer"
+location_subtitle = "Ringed Horizon Dunes"
+caption = "A warm yellow tent glows quietly beneath a giant golden ringed planet and sweeping nebula skies."
+photo_texture = ExtResource("tex_11")
+foil_name = "Obsidian Gold"
+foil_color_a = Color(0.42, 0.39, 0.48, 1)
+foil_color_b = Color(0.16, 0.14, 0.22, 1)
+foil_accent = Color(0.98, 0.82, 0.42, 1)
+foil_pattern = 5
+foil_hardness = 16.2
+total_foil_points = 210000.0
+completion_bonus = 95000.0
+early_unlock_cost = 640000.0
+lucky_glint_count = 7
+
+[sub_resource type="Resource" id="Photo_12"]
+script = ExtResource("2_photo")
+photo_title = "Celestial Lighthouse"
+location_subtitle = "Starlight Point"
+caption = "Twin golden beams cut across a star-filled storm sky while a radiant comet arcs above prism waves."
+photo_texture = ExtResource("tex_12")
+foil_name = "Starlight Diamond"
+foil_color_a = Color(0.96, 0.95, 1, 1)
+foil_color_b = Color(0.42, 0.48, 0.68, 1)
+foil_accent = Color(1, 0.92, 0.62, 1)
+foil_pattern = 4
+foil_hardness = 20.5
+total_foil_points = 360000.0
+completion_bonus = 180000.0
+early_unlock_cost = 1250000.0
+lucky_glint_count = 8
+
+[resource]
+script = ExtResource("1_pack")
+game_title = "Gilded Foil"
+game_subtitle = "Photo Scratch-Off Incremental • 12 Collector Prints"
+pack_id = "gilded_foil_default"
+quick_photo_images = Array[Texture2D]([])
+completion_threshold = 0.92
+mask_max_dimension = 240
+unlock_all_photos = false
+replay_bonus_multiplier = 1.25
+crop_to_fill_gallery = false
+debug_unlock_all_gallery = false
+photo_configs = Array[ExtResource("2_photo")]([SubResource("Photo_01"), SubResource("Photo_02"), SubResource("Photo_03"), SubResource("Photo_04"), SubResource("Photo_05"), SubResource("Photo_06"), SubResource("Photo_07"), SubResource("Photo_08"), SubResource("Photo_09"), SubResource("Photo_10"), SubResource("Photo_11"), SubResource("Photo_12")])

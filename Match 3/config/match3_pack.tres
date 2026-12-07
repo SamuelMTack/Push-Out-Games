@@ -1,0 +1,269 @@
+[gd_resource type="Resource" script_class="Match3PackConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/match3_pack_config.gd" id="1_pack"]
+[ext_resource type="Script" path="res://scripts/match3_level_data.gd" id="2_lvl"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_01_stage_1.png" id="img_01_1"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_01_stage_2.png" id="img_01_2"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_01_stage_3.png" id="img_01_3"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_02_stage_1.png" id="img_02_1"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_02_stage_2.png" id="img_02_2"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_02_stage_3.png" id="img_02_3"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_03_stage_1.png" id="img_03_1"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_03_stage_2.png" id="img_03_2"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_03_stage_3.png" id="img_03_3"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_04_stage_1.png" id="img_04_1"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_04_stage_2.png" id="img_04_2"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_04_stage_3.png" id="img_04_3"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_05_stage_1.png" id="img_05_1"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_05_stage_2.png" id="img_05_2"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_05_stage_3.png" id="img_05_3"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_06_stage_1.png" id="img_06_1"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_06_stage_2.png" id="img_06_2"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_06_stage_3.png" id="img_06_3"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_07_stage_1.png" id="img_07_1"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_07_stage_2.png" id="img_07_2"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_07_stage_3.png" id="img_07_3"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_08_stage_1.png" id="img_08_1"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_08_stage_2.png" id="img_08_2"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_08_stage_3.png" id="img_08_3"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_09_stage_1.png" id="img_09_1"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_09_stage_2.png" id="img_09_2"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_09_stage_3.png" id="img_09_3"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_10_stage_1.png" id="img_10_1"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_10_stage_2.png" id="img_10_2"]
+[ext_resource type="Texture2D" path="res://assets/levels/level_10_stage_3.png" id="img_10_3"]
+
+[sub_resource type="Resource" id="Resource_lvl01"]
+script = ExtResource("2_lvl")
+level_title = "Hana"
+subtitle = "Sakura Terrace"
+accent_color = Color(1, 0.4706, 0.6745, 1)
+favorite_gem = 1
+moves_limit = 18
+gem_type_count = 5
+free_shuffles = 2
+stage_1_image = ExtResource("img_01_1")
+stage_2_image = ExtResource("img_01_2")
+stage_3_image = ExtResource("img_01_3")
+stage_1_points = 700
+stage_2_points = 1600
+stage_3_points = 2800
+stage_1_title = "Morning Mist"
+stage_1_caption = "The first petals are drifting over the terrace—glad you came."
+stage_2_title = "Drifting Petals"
+stage_2_caption = "The spring breeze feels warmer already. Keep those matches coming!"
+stage_3_title = "Full Blossom Moon"
+stage_3_caption = "The entire canopy bloomed tonight—I won't forget this evening!"
+
+[sub_resource type="Resource" id="Resource_lvl02"]
+script = ExtResource("2_lvl")
+level_title = "Marina"
+subtitle = "Sunlit Pier"
+accent_color = Color(0.2196, 0.8392, 0.9098, 1)
+favorite_gem = 2
+moves_limit = 18
+gem_type_count = 5
+free_shuffles = 2
+stage_1_image = ExtResource("img_02_1")
+stage_2_image = ExtResource("img_02_2")
+stage_3_image = ExtResource("img_02_3")
+stage_1_points = 900
+stage_2_points = 2100
+stage_3_points = 3600
+stage_1_title = "Calm Tide"
+stage_1_caption = "Listen to the harbor waves—want to walk down toward the lighthouse?"
+stage_2_title = "Golden Hour Surf"
+stage_2_caption = "Haha, you've got awesome rhythm! Look how bright the horizon is!"
+stage_3_title = "Bioluminescent Cove"
+stage_3_caption = "The whole bay is sparkling like stars—best sunset ever!"
+
+[sub_resource type="Resource" id="Resource_lvl03"]
+script = ExtResource("2_lvl")
+level_title = "Claire"
+subtitle = "Velvet Café"
+accent_color = Color(0.9608, 0.6902, 0.2549, 1)
+favorite_gem = 4
+moves_limit = 19
+gem_type_count = 6
+free_shuffles = 2
+stage_1_image = ExtResource("img_03_1")
+stage_2_image = ExtResource("img_03_2")
+stage_3_image = ExtResource("img_03_3")
+stage_1_points = 1000
+stage_2_points = 2400
+stage_3_points = 4000
+stage_1_title = "Quiet Latte"
+stage_1_caption = "I saved our favorite corner booth by the arched window."
+stage_2_title = "Warm Candlelight"
+stage_2_caption = "Cinnamon, espresso, and great company—my favorite combo."
+stage_3_title = "Starlit Patisserie"
+stage_3_caption = "Closing time already? Let's linger just a little while longer."
+
+[sub_resource type="Resource" id="Resource_lvl04"]
+script = ExtResource("2_lvl")
+level_title = "Sylvie"
+subtitle = "Emerald Conservatory"
+accent_color = Color(0.2941, 0.8902, 0.6039, 1)
+favorite_gem = 3
+moves_limit = 19
+gem_type_count = 6
+free_shuffles = 2
+stage_1_image = ExtResource("img_04_1")
+stage_2_image = ExtResource("img_04_2")
+stage_3_image = ExtResource("img_04_3")
+stage_1_points = 1150
+stage_2_points = 2750
+stage_3_points = 4600
+stage_1_title = "Morning Dew"
+stage_1_caption = "Careful—the rare glasshouse orchids only open for patient guests."
+stage_2_title = "Sunbeam Greenhouse"
+stage_2_caption = "Look! Even the orchids are turning toward the golden light!"
+stage_3_title = "Firefly Orchid Bloom"
+stage_3_caption = "You brought magic to the whole conservatory tonight!"
+
+[sub_resource type="Resource" id="Resource_lvl05"]
+script = ExtResource("2_lvl")
+level_title = "Ruby"
+subtitle = "Lantern Festival"
+accent_color = Color(1, 0.3608, 0.3608, 1)
+favorite_gem = 0
+moves_limit = 20
+gem_type_count = 6
+free_shuffles = 2
+stage_1_image = ExtResource("img_05_1")
+stage_2_image = ExtResource("img_05_2")
+stage_3_image = ExtResource("img_05_3")
+stage_1_points = 1300
+stage_2_points = 3100
+stage_3_points = 5200
+stage_1_title = "Dusk Stroll"
+stage_1_caption = "The festival booths are just lighting up—ready for a challenge?"
+stage_2_title = "Rising Sky Lanterns"
+stage_2_caption = "Quick, make a wish while the lanterns drift past the pagoda!"
+stage_3_title = "Grand Fireworks"
+stage_3_caption = "Boom! Right on cue—you totally lit up the night sky!"
+
+[sub_resource type="Resource" id="Resource_lvl06"]
+script = ExtResource("2_lvl")
+level_title = "Celeste"
+subtitle = "Sky Observatory"
+accent_color = Color(0.4471, 0.6588, 1, 1)
+favorite_gem = 2
+moves_limit = 20
+gem_type_count = 6
+free_shuffles = 2
+stage_1_image = ExtResource("img_06_1")
+stage_2_image = ExtResource("img_06_2")
+stage_3_image = ExtResource("img_06_3")
+stage_1_points = 1450
+stage_2_points = 3450
+stage_3_points = 5800
+stage_1_title = "First Star"
+stage_1_caption = "The dome is open and the sky is crystal clear tonight."
+stage_2_title = "Comet Shower"
+stage_2_caption = "Did you see that streak across the astrolabe? Make it count!"
+stage_3_title = "Astral Halo"
+stage_3_caption = "Every constellation aligned—what a dazzling performance!"
+
+[sub_resource type="Resource" id="Resource_lvl07"]
+script = ExtResource("2_lvl")
+level_title = "Autumn"
+subtitle = "Maple Overlook"
+accent_color = Color(1, 0.5725, 0.251, 1)
+favorite_gem = 4
+moves_limit = 21
+gem_type_count = 7
+free_shuffles = 2
+stage_1_image = ExtResource("img_07_1")
+stage_2_image = ExtResource("img_07_2")
+stage_3_image = ExtResource("img_07_3")
+stage_1_points = 1500
+stage_2_points = 3600
+stage_3_points = 6000
+stage_1_title = "Crisp Breeze"
+stage_1_caption = "Nothing beats a cozy scarf and mountain air in October."
+stage_2_title = "Swirling Leaves"
+stage_2_caption = "Watch the crimson maples dance whenever you chain a combo!"
+stage_3_title = "Harvest Sunset Glow"
+stage_3_caption = "Pure amber gold from ridge to ridge—couldn't ask for better."
+
+[sub_resource type="Resource" id="Resource_lvl08"]
+script = ExtResource("2_lvl")
+level_title = "Freya"
+subtitle = "Aurora Chalet"
+accent_color = Color(0.4157, 0.949, 0.902, 1)
+favorite_gem = 6
+moves_limit = 22
+gem_type_count = 7
+free_shuffles = 2
+stage_1_image = ExtResource("img_08_1")
+stage_2_image = ExtResource("img_08_2")
+stage_3_image = ExtResource("img_08_3")
+stage_1_points = 1650
+stage_2_points = 4000
+stage_3_points = 6700
+stage_1_title = "Frosted Window"
+stage_1_caption = "Warm up by the balcony—the northern lights are shy tonight."
+stage_2_title = "Dancing Northern Lights"
+stage_2_caption = "Oh, look up! Emerald and violet ribbons across the peaks!"
+stage_3_title = "Diamond Snowfall"
+stage_3_caption = "Every snowflake is glowing like crystal—truly breathtaking!"
+
+[sub_resource type="Resource" id="Resource_lvl09"]
+script = ExtResource("2_lvl")
+level_title = "Nova"
+subtitle = "Neon Rooftop"
+accent_color = Color(1, 0.2471, 0.6431, 1)
+favorite_gem = 5
+moves_limit = 23
+gem_type_count = 7
+free_shuffles = 3
+stage_1_image = ExtResource("img_09_1")
+stage_2_image = ExtResource("img_09_2")
+stage_3_image = ExtResource("img_09_3")
+stage_1_points = 1850
+stage_2_points = 4400
+stage_3_points = 7400
+stage_1_title = "City Dusk"
+stage_1_caption = "Skyline beats are warming up—show me your sharpest slides."
+stage_2_title = "Neon Reflection"
+stage_2_caption = "Now THAT is electric! The whole rooftop is pulsing!"
+stage_3_title = "Midnight Encore"
+stage_3_caption = "High score energy! You totally stole the spotlight tonight!"
+
+[sub_resource type="Resource" id="Resource_lvl10"]
+script = ExtResource("2_lvl")
+level_title = "Aurelia"
+subtitle = "Starlight Gala"
+accent_color = Color(1, 0.8196, 0.4, 1)
+favorite_gem = 0
+moves_limit = 24
+gem_type_count = 7
+free_shuffles = 3
+stage_1_image = ExtResource("img_10_1")
+stage_2_image = ExtResource("img_10_2")
+stage_3_image = ExtResource("img_10_3")
+stage_1_points = 2100
+stage_2_points = 5000
+stage_3_points = 8500
+stage_1_title = "Grand Arrival"
+stage_1_caption = "Welcome to the finale beneath the crystal chandelier."
+stage_2_title = "Champagne Waltz"
+stage_2_caption = "Graceful, bold, and brilliant—the ballroom is enchanted!"
+stage_3_title = "Crowned in Stars"
+stage_3_caption = "A flawless grand finale—you've unlocked the starlight crown!"
+
+[resource]
+script = ExtResource("1_pack")
+game_title = "Heartbloom Match"
+game_subtitle = "10 Levels • 30 Unlockable Gallery Portraits"
+pack_id = "heartbloom_default"
+board_columns = 8
+board_rows = 7
+slide_mode_default = true
+unlock_all_levels = true
+auto_hints_default = true
+start_with_stage_1_revealed = false
+portrait_crop_to_fill = false
+debug_unlock_all_gallery = false
+level_configs = Array[ExtResource("2_lvl")]([SubResource("Resource_lvl01"), SubResource("Resource_lvl02"), SubResource("Resource_lvl03"), SubResource("Resource_lvl04"), SubResource("Resource_lvl05"), SubResource("Resource_lvl06"), SubResource("Resource_lvl07"), SubResource("Resource_lvl08"), SubResource("Resource_lvl09"), SubResource("Resource_lvl10")])
