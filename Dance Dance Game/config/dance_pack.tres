@@ -1,0 +1,316 @@
+[gd_resource type="Resource" script_class="DancePackConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/dance_pack_config.gd" id="1_pack"]
+[ext_resource type="Script" path="res://scripts/dance_level_data.gd" id="2_level"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/level_01_bg.png" id="bg_01"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/level_02_bg.png" id="bg_02"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/level_03_bg.png" id="bg_03"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/level_04_bg.png" id="bg_04"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/level_05_bg.png" id="bg_05"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/level_06_bg.png" id="bg_06"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/level_07_bg.png" id="bg_07"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/level_08_bg.png" id="bg_08"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/level_09_bg.png" id="bg_09"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/level_10_bg.png" id="bg_10"]
+[ext_resource type="AudioStream" path="res://assets/music/level_01.wav" id="mus_01"]
+[ext_resource type="AudioStream" path="res://assets/music/level_02.wav" id="mus_02"]
+[ext_resource type="AudioStream" path="res://assets/music/level_03.wav" id="mus_03"]
+[ext_resource type="AudioStream" path="res://assets/music/level_04.wav" id="mus_04"]
+[ext_resource type="AudioStream" path="res://assets/music/level_05.wav" id="mus_05"]
+[ext_resource type="AudioStream" path="res://assets/music/level_06.wav" id="mus_06"]
+[ext_resource type="AudioStream" path="res://assets/music/level_07.wav" id="mus_07"]
+[ext_resource type="AudioStream" path="res://assets/music/level_08.wav" id="mus_08"]
+[ext_resource type="AudioStream" path="res://assets/music/level_09.wav" id="mus_09"]
+[ext_resource type="AudioStream" path="res://assets/music/level_10.wav" id="mus_10"]
+
+[sub_resource type="Resource" id="Level_01"]
+script = ExtResource("2_level")
+level_title = "Sunset Boulevard"
+artist_label = "Coastline FM"
+genre_label = "Nu-Disco • Funk Pop"
+difficulty_name = "EASY"
+star_rating = 2
+background_image = ExtResource("bg_01")
+background_dim = 0.30
+background_crop_to_fill = true
+music_stream = ExtResource("mus_01")
+bpm = 106.0
+music_offset_sec = 0.0
+lead_in_beats = 4
+music_volume_db = -1.5
+preview_start_sec = 24.9
+accent_color = Color(1, 0.478, 0.361, 1)
+secondary_color = Color(1, 0.82, 0.361, 1)
+scroll_speed_px = 340.0
+chart_seed = 1011
+chart_complexity = 1
+allow_jumps = false
+allow_holds = true
+allow_eighths = false
+allow_sixteenths = false
+section_bars = "2,6,2,6,2,0,6"
+custom_chart_text = ""
+
+[sub_resource type="Resource" id="Level_02"]
+script = ExtResource("2_level")
+level_title = "Sakura Arcade"
+artist_label = "Harajuku Lights"
+genre_label = "City Pop • Kawaii Synth"
+difficulty_name = "EASY"
+star_rating = 3
+background_image = ExtResource("bg_02")
+background_dim = 0.34
+background_crop_to_fill = true
+music_stream = ExtResource("mus_02")
+bpm = 114.0
+music_offset_sec = 0.0
+lead_in_beats = 4
+music_volume_db = -1.5
+preview_start_sec = 23.2
+accent_color = Color(1, 0.435, 0.71, 1)
+secondary_color = Color(0.361, 0.902, 1, 1)
+scroll_speed_px = 365.0
+chart_seed = 2029
+chart_complexity = 2
+allow_jumps = true
+allow_holds = true
+allow_eighths = false
+allow_sixteenths = false
+section_bars = "2,6,2,6,2,0,6"
+custom_chart_text = ""
+
+[sub_resource type="Resource" id="Level_03"]
+script = ExtResource("2_level")
+level_title = "Emerald Lounge"
+artist_label = "Velvet Botanical"
+genre_label = "Deep House • Groove"
+difficulty_name = "NORMAL"
+star_rating = 4
+background_image = ExtResource("bg_03")
+background_dim = 0.30
+background_crop_to_fill = true
+music_stream = ExtResource("mus_03")
+bpm = 120.0
+music_offset_sec = 0.0
+lead_in_beats = 4
+music_volume_db = -1.5
+preview_start_sec = 22.0
+accent_color = Color(0.204, 0.91, 0.62, 1)
+secondary_color = Color(0.271, 0.89, 1, 1)
+scroll_speed_px = 390.0
+chart_seed = 3041
+chart_complexity = 3
+allow_jumps = true
+allow_holds = true
+allow_eighths = true
+allow_sixteenths = false
+section_bars = "2,6,2,8,2,0,6"
+custom_chart_text = ""
+
+[sub_resource type="Resource" id="Level_04"]
+script = ExtResource("2_level")
+level_title = "Midnight Roller"
+artist_label = "Cassette Mirror"
+genre_label = "Synthwave • Retro Disco"
+difficulty_name = "NORMAL"
+star_rating = 5
+background_image = ExtResource("bg_04")
+background_dim = 0.32
+background_crop_to_fill = true
+music_stream = ExtResource("mus_04")
+bpm = 126.0
+music_offset_sec = 0.0
+lead_in_beats = 4
+music_volume_db = -1.5
+preview_start_sec = 21.0
+accent_color = Color(0.71, 0.486, 1, 1)
+secondary_color = Color(1, 0.337, 0.698, 1)
+scroll_speed_px = 415.0
+chart_seed = 4073
+chart_complexity = 4
+allow_jumps = true
+allow_holds = true
+allow_eighths = true
+allow_sixteenths = false
+section_bars = "2,6,2,8,2,0,6"
+custom_chart_text = ""
+
+[sub_resource type="Resource" id="Level_05"]
+script = ExtResource("2_level")
+level_title = "Solar Mirage"
+artist_label = "Red Mesa Pulse"
+genre_label = "Electro-Funk • Desert Wave"
+difficulty_name = "NORMAL"
+star_rating = 6
+background_image = ExtResource("bg_05")
+background_dim = 0.32
+background_crop_to_fill = true
+music_stream = ExtResource("mus_05")
+bpm = 132.0
+music_offset_sec = 0.0
+lead_in_beats = 4
+music_volume_db = -1.5
+preview_start_sec = 23.6
+accent_color = Color(1, 0.769, 0.271, 1)
+secondary_color = Color(1, 0.416, 0.239, 1)
+scroll_speed_px = 440.0
+chart_seed = 5099
+chart_complexity = 5
+allow_jumps = true
+allow_holds = true
+allow_eighths = true
+allow_sixteenths = false
+section_bars = "2,6,4,8,2,0,6"
+custom_chart_text = ""
+
+[sub_resource type="Resource" id="Level_06"]
+script = ExtResource("2_level")
+level_title = "Subzero Club"
+artist_label = "Aurora Kinetic"
+genre_label = "Eurodance • Future Bass"
+difficulty_name = "HARD"
+star_rating = 7
+background_image = ExtResource("bg_06")
+background_dim = 0.34
+background_crop_to_fill = true
+music_stream = ExtResource("mus_06")
+bpm = 138.0
+music_offset_sec = 0.0
+lead_in_beats = 4
+music_volume_db = -1.5
+preview_start_sec = 22.6
+accent_color = Color(0.29, 0.91, 1, 1)
+secondary_color = Color(0.357, 0.549, 1, 1)
+scroll_speed_px = 470.0
+chart_seed = 6131
+chart_complexity = 6
+allow_jumps = true
+allow_holds = true
+allow_eighths = true
+allow_sixteenths = false
+section_bars = "2,6,4,8,2,0,8"
+custom_chart_text = ""
+
+[sub_resource type="Resource" id="Level_07"]
+script = ExtResource("2_level")
+level_title = "Neon Monsoon"
+artist_label = "Sector 9 Overdrive"
+genre_label = "Cyberpunk • Acid Techno"
+difficulty_name = "HARD"
+star_rating = 8
+background_image = ExtResource("bg_07")
+background_dim = 0.30
+background_crop_to_fill = true
+music_stream = ExtResource("mus_07")
+bpm = 145.0
+music_offset_sec = 0.0
+lead_in_beats = 4
+music_volume_db = -1.5
+preview_start_sec = 21.5
+accent_color = Color(0.533, 1, 0.29, 1)
+secondary_color = Color(0.133, 0.894, 1, 1)
+scroll_speed_px = 500.0
+chart_seed = 7177
+chart_complexity = 7
+allow_jumps = true
+allow_holds = true
+allow_eighths = true
+allow_sixteenths = true
+section_bars = "2,6,4,8,4,0,8"
+custom_chart_text = ""
+
+[sub_resource type="Resource" id="Level_08"]
+script = ExtResource("2_level")
+level_title = "Inferno Stage"
+artist_label = "Obsidian Voltage"
+genre_label = "High-NRG • Synth Rock"
+difficulty_name = "EXPERT"
+star_rating = 9
+background_image = ExtResource("bg_08")
+background_dim = 0.28
+background_crop_to_fill = true
+music_stream = ExtResource("mus_08")
+bpm = 152.0
+music_offset_sec = 0.0
+lead_in_beats = 4
+music_volume_db = -1.5
+preview_start_sec = 20.5
+accent_color = Color(1, 0.259, 0.384, 1)
+secondary_color = Color(1, 0.624, 0.2, 1)
+scroll_speed_px = 530.0
+chart_seed = 8219
+chart_complexity = 8
+allow_jumps = true
+allow_holds = true
+allow_eighths = true
+allow_sixteenths = true
+section_bars = "2,6,4,8,4,0,8"
+custom_chart_text = ""
+
+[sub_resource type="Resource" id="Level_09"]
+script = ExtResource("2_level")
+level_title = "Astral Express"
+artist_label = "Starline Velocity"
+genre_label = "Uplifting Trance • Rave"
+difficulty_name = "EXPERT"
+star_rating = 9
+background_image = ExtResource("bg_09")
+background_dim = 0.30
+background_crop_to_fill = true
+music_stream = ExtResource("mus_09")
+bpm = 162.0
+music_offset_sec = 0.0
+lead_in_beats = 4
+music_volume_db = -1.5
+preview_start_sec = 22.2
+accent_color = Color(0.89, 0.361, 1, 1)
+secondary_color = Color(0.278, 0.769, 1, 1)
+scroll_speed_px = 565.0
+chart_seed = 9257
+chart_complexity = 9
+allow_jumps = true
+allow_holds = true
+allow_eighths = true
+allow_sixteenths = true
+section_bars = "4,6,4,8,4,2,8"
+custom_chart_text = ""
+
+[sub_resource type="Resource" id="Level_10"]
+script = ExtResource("2_level")
+level_title = "Supernova Finale"
+artist_label = "Crown of Helios"
+genre_label = "Hyper J-Core • Boss Stage"
+difficulty_name = "MASTER"
+star_rating = 10
+background_image = ExtResource("bg_10")
+background_dim = 0.34
+background_crop_to_fill = true
+music_stream = ExtResource("mus_10")
+bpm = 174.0
+music_offset_sec = 0.0
+lead_in_beats = 4
+music_volume_db = -1.5
+preview_start_sec = 23.4
+accent_color = Color(1, 0.878, 0.361, 1)
+secondary_color = Color(1, 0.31, 0.639, 1)
+scroll_speed_px = 605.0
+chart_seed = 10313
+chart_complexity = 10
+allow_jumps = true
+allow_holds = true
+allow_eighths = true
+allow_sixteenths = true
+section_bars = "4,8,4,8,4,2,10"
+custom_chart_text = ""
+
+[resource]
+script = ExtResource("1_pack")
+game_title = "NEON STEP"
+game_subtitle = "10-Level Arrow-Key Dance Game • Custom Backgrounds & Music"
+pack_id = "neon_step_default"
+quick_background_images = Array[Texture2D]([null, null, null, null, null, null, null, null, null, null])
+quick_music_tracks = Array[AudioStream]([null, null, null, null, null, null, null, null, null, null])
+unlock_all_levels = true
+up_scroll_default = true
+global_dim_bias = 0.0
+level_configs = Array[ExtResource("2_level")]([SubResource("Level_01"), SubResource("Level_02"), SubResource("Level_03"), SubResource("Level_04"), SubResource("Level_05"), SubResource("Level_06"), SubResource("Level_07"), SubResource("Level_08"), SubResource("Level_09"), SubResource("Level_10")])

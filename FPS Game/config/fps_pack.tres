@@ -1,0 +1,755 @@
+[gd_resource type="Resource" script_class="FpsPackConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/fps_pack_config.gd" id="1_pack"]
+[ext_resource type="Script" path="res://scripts/fps_enemy_data.gd" id="2_enemy"]
+[ext_resource type="Script" path="res://scripts/fps_level_data.gd" id="3_level"]
+[ext_resource type="Texture2D" path="res://assets/enemies/enemy_01.png" id="en_01"]
+[ext_resource type="Texture2D" path="res://assets/enemies/enemy_02.png" id="en_02"]
+[ext_resource type="Texture2D" path="res://assets/enemies/enemy_03.png" id="en_03"]
+[ext_resource type="Texture2D" path="res://assets/enemies/enemy_04.png" id="en_04"]
+[ext_resource type="Texture2D" path="res://assets/enemies/enemy_05.png" id="en_05"]
+[ext_resource type="Texture2D" path="res://assets/enemies/enemy_06.png" id="en_06"]
+[ext_resource type="Texture2D" path="res://assets/enemies/enemy_07.png" id="en_07"]
+[ext_resource type="Texture2D" path="res://assets/enemies/enemy_08.png" id="en_08"]
+[ext_resource type="Texture2D" path="res://assets/enemies/enemy_09.png" id="en_09"]
+[ext_resource type="Texture2D" path="res://assets/enemies/enemy_10.png" id="en_10"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_01/wall.png" id="lv01_wall"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_01/accent.png" id="lv01_accent"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_01/floor.png" id="lv01_floor"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_01/ceiling.png" id="lv01_ceiling"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_02/wall.png" id="lv02_wall"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_02/accent.png" id="lv02_accent"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_02/floor.png" id="lv02_floor"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_02/ceiling.png" id="lv02_ceiling"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_03/wall.png" id="lv03_wall"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_03/accent.png" id="lv03_accent"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_03/floor.png" id="lv03_floor"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_03/ceiling.png" id="lv03_ceiling"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_04/wall.png" id="lv04_wall"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_04/accent.png" id="lv04_accent"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_04/floor.png" id="lv04_floor"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_04/ceiling.png" id="lv04_ceiling"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_05/wall.png" id="lv05_wall"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_05/accent.png" id="lv05_accent"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_05/floor.png" id="lv05_floor"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_05/ceiling.png" id="lv05_ceiling"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_06/wall.png" id="lv06_wall"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_06/accent.png" id="lv06_accent"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_06/floor.png" id="lv06_floor"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_06/ceiling.png" id="lv06_ceiling"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_07/wall.png" id="lv07_wall"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_07/accent.png" id="lv07_accent"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_07/floor.png" id="lv07_floor"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_07/ceiling.png" id="lv07_ceiling"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_08/wall.png" id="lv08_wall"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_08/accent.png" id="lv08_accent"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_08/floor.png" id="lv08_floor"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_08/ceiling.png" id="lv08_ceiling"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_09/wall.png" id="lv09_wall"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_09/accent.png" id="lv09_accent"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_09/floor.png" id="lv09_floor"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_09/ceiling.png" id="lv09_ceiling"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_10/wall.png" id="lv10_wall"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_10/accent.png" id="lv10_accent"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_10/floor.png" id="lv10_floor"]
+[ext_resource type="Texture2D" path="res://assets/textures/level_10/ceiling.png" id="lv10_ceiling"]
+
+[sub_resource type="Resource" id="Enemy_01"]
+script = ExtResource("2_enemy")
+slot_index = 0
+enemy_name = "Scrap Drone"
+role_tag = "SCOUT"
+archetype = 0
+intro_level = 1
+sprite_texture = ExtResource("en_01")
+default_image_path = "res://assets/enemies/enemy_01.png"
+accent_color = Color(1.0000, 0.5804, 0.2118, 1)
+projectile_color = Color(1.0000, 0.7020, 0.2784, 1)
+max_hp = 52.0
+move_speed = 4.3
+attack_damage = 8.0
+fire_interval = 1.75
+projectile_speed = 15.0
+preferred_range = 9.5
+melee_only = false
+hovering = true
+sprite_height = 1.85
+score_value = 100
+
+[sub_resource type="Resource" id="Enemy_02"]
+script = ExtResource("2_enemy")
+slot_index = 1
+enemy_name = "Spore Stalker"
+role_tag = "RUSHER"
+archetype = 1
+intro_level = 2
+sprite_texture = ExtResource("en_02")
+default_image_path = "res://assets/enemies/enemy_02.png"
+accent_color = Color(0.2275, 0.9490, 0.5137, 1)
+projectile_color = Color(0.3569, 1.0000, 0.6157, 1)
+max_hp = 68.0
+move_speed = 6.4
+attack_damage = 13.0
+fire_interval = 0.95
+projectile_speed = 14.0
+preferred_range = 2.2
+melee_only = true
+hovering = false
+sprite_height = 2.15
+score_value = 130
+
+[sub_resource type="Resource" id="Enemy_03"]
+script = ExtResource("2_enemy")
+slot_index = 2
+enemy_name = "Neon Phantom"
+role_tag = "STRAFER"
+archetype = 2
+intro_level = 3
+sprite_texture = ExtResource("en_03")
+default_image_path = "res://assets/enemies/enemy_03.png"
+accent_color = Color(1.0000, 0.2431, 0.7843, 1)
+projectile_color = Color(0.2353, 0.9098, 1.0000, 1)
+max_hp = 74.0
+move_speed = 5.5
+attack_damage = 9.0
+fire_interval = 1.25
+projectile_speed = 19.5
+preferred_range = 11.5
+melee_only = false
+hovering = false
+sprite_height = 2.22
+score_value = 160
+
+[sub_resource type="Resource" id="Enemy_04"]
+script = ExtResource("2_enemy")
+slot_index = 3
+enemy_name = "Anubis Sentinel"
+role_tag = "BRUISER"
+archetype = 3
+intro_level = 4
+sprite_texture = ExtResource("en_04")
+default_image_path = "res://assets/enemies/enemy_04.png"
+accent_color = Color(0.9608, 0.7608, 0.2588, 1)
+projectile_color = Color(1.0000, 0.8784, 0.4000, 1)
+max_hp = 118.0
+move_speed = 3.8
+attack_damage = 14.0
+fire_interval = 1.8
+projectile_speed = 16.5
+preferred_range = 10.0
+melee_only = false
+hovering = false
+sprite_height = 2.42
+score_value = 200
+
+[sub_resource type="Resource" id="Enemy_05"]
+script = ExtResource("2_enemy")
+slot_index = 4
+enemy_name = "Frost Wraith"
+role_tag = "CRYO"
+archetype = 4
+intro_level = 5
+sprite_texture = ExtResource("en_05")
+default_image_path = "res://assets/enemies/enemy_05.png"
+accent_color = Color(0.3608, 0.9020, 1.0000, 1)
+projectile_color = Color(0.6078, 0.9490, 1.0000, 1)
+max_hp = 88.0
+move_speed = 4.9
+attack_damage = 11.0
+fire_interval = 1.55
+projectile_speed = 21.0
+preferred_range = 13.0
+melee_only = false
+hovering = true
+sprite_height = 2.3
+score_value = 220
+
+[sub_resource type="Resource" id="Enemy_06"]
+script = ExtResource("2_enemy")
+slot_index = 5
+enemy_name = "Sludge Brute"
+role_tag = "HEAVY TANK"
+archetype = 5
+intro_level = 6
+sprite_texture = ExtResource("en_06")
+default_image_path = "res://assets/enemies/enemy_06.png"
+accent_color = Color(0.5529, 0.9608, 0.1529, 1)
+projectile_color = Color(0.7137, 1.0000, 0.2588, 1)
+max_hp = 175.0
+move_speed = 3.0
+attack_damage = 12.0
+fire_interval = 2.05
+projectile_speed = 13.5
+preferred_range = 8.5
+melee_only = false
+hovering = false
+sprite_height = 2.6
+score_value = 270
+
+[sub_resource type="Resource" id="Enemy_07"]
+script = ExtResource("2_enemy")
+slot_index = 6
+enemy_name = "Cinder Imp"
+role_tag = "BOMBER"
+archetype = 6
+intro_level = 7
+sprite_texture = ExtResource("en_07")
+default_image_path = "res://assets/enemies/enemy_07.png"
+accent_color = Color(1.0000, 0.3569, 0.1804, 1)
+projectile_color = Color(1.0000, 0.5333, 0.1333, 1)
+max_hp = 98.0
+move_speed = 5.3
+attack_damage = 16.0
+fire_interval = 1.85
+projectile_speed = 15.5
+preferred_range = 11.0
+melee_only = false
+hovering = false
+sprite_height = 2.1
+score_value = 290
+
+[sub_resource type="Resource" id="Enemy_08"]
+script = ExtResource("2_enemy")
+slot_index = 7
+enemy_name = "Crimson Baron"
+role_tag = "DUELIST"
+archetype = 7
+intro_level = 8
+sprite_texture = ExtResource("en_08")
+default_image_path = "res://assets/enemies/enemy_08.png"
+accent_color = Color(1.0000, 0.2000, 0.3451, 1)
+projectile_color = Color(1.0000, 0.3608, 0.5412, 1)
+max_hp = 132.0
+move_speed = 5.2
+attack_damage = 10.0
+fire_interval = 1.7
+projectile_speed = 22.0
+preferred_range = 12.5
+melee_only = false
+hovering = false
+sprite_height = 2.38
+score_value = 340
+
+[sub_resource type="Resource" id="Enemy_09"]
+script = ExtResource("2_enemy")
+slot_index = 8
+enemy_name = "Astral Eye"
+role_tag = "SNIPER"
+archetype = 8
+intro_level = 9
+sprite_texture = ExtResource("en_09")
+default_image_path = "res://assets/enemies/enemy_09.png"
+accent_color = Color(0.6980, 0.4588, 1.0000, 1)
+projectile_color = Color(0.8314, 0.6392, 1.0000, 1)
+max_hp = 124.0
+move_speed = 4.4
+attack_damage = 18.0
+fire_interval = 2.15
+projectile_speed = 26.5
+preferred_range = 15.5
+melee_only = false
+hovering = true
+sprite_height = 2.25
+score_value = 380
+
+[sub_resource type="Resource" id="Enemy_10"]
+script = ExtResource("2_enemy")
+slot_index = 9
+enemy_name = "Singularity Overlord"
+role_tag = "APEX BOSS"
+archetype = 9
+intro_level = 10
+sprite_texture = ExtResource("en_10")
+default_image_path = "res://assets/enemies/enemy_10.png"
+accent_color = Color(1.0000, 0.8235, 0.2902, 1)
+projectile_color = Color(1.0000, 0.1804, 0.3608, 1)
+max_hp = 260.0
+move_speed = 4.5
+attack_damage = 15.0
+fire_interval = 1.5
+projectile_speed = 19.0
+preferred_range = 12.0
+melee_only = false
+hovering = false
+sprite_height = 2.85
+score_value = 600
+
+[sub_resource type="Resource" id="Level_01"]
+script = ExtResource("3_level")
+level_number = 1
+level_title = "Industrial Hangar"
+theme_tag = "RUST & STEEL"
+briefing = "Clear rogue Scrap Drones from the cargo bay. Grab the Scatter Shotgun inside!"
+accent_color = Color(1.0000, 0.6353, 0.2275, 1)
+wall_texture = ExtResource("lv01_wall")
+accent_texture = ExtResource("lv01_accent")
+floor_texture = ExtResource("lv01_floor")
+ceiling_texture = ExtResource("lv01_ceiling")
+wall_texture_path = "res://assets/textures/level_01/wall.png"
+accent_texture_path = "res://assets/textures/level_01/accent.png"
+floor_texture_path = "res://assets/textures/level_01/floor.png"
+ceiling_texture_path = "res://assets/textures/level_01/ceiling.png"
+crate_tint = Color(0.6510, 0.6863, 0.7216, 1)
+ambient_color = Color(0.2275, 0.2588, 0.3059, 1)
+ambient_energy = 0.9
+light_color = Color(1.0000, 0.8824, 0.7098, 1)
+light_energy = 2.8
+fog_color = Color(0.0902, 0.1098, 0.1412, 1)
+fog_density = 0.018
+wall_roughness = 0.68
+floor_roughness = 0.72
+wall_metallic = 0.25
+accent_emission_energy = 0.35
+has_hazard_tiles = false
+hazard_color = Color(1.0000, 0.6000, 0.1333, 1)
+hazard_dps = 11.0
+grid_size = 27
+target_rooms = 6
+wall_height = 4.0
+loop_corridors = 2
+accent_wall_chance = 0.28
+cover_density = 0.45
+enemy_count = 10
+enemy_slots = PackedInt32Array(0, 0, 0, 1)
+flagship_enemy_slot = 0
+has_boss = false
+boss_enemy_slot = 0
+boss_title = ""
+weapon_drop_ids = PackedStringArray("shotgun")
+powerup_count = 4
+music_bpm = 112.0
+music_root_hz = 55.0
+par_time_sec = 70.0
+
+[sub_resource type="Resource" id="Level_02"]
+script = ExtResource("3_level")
+level_number = 2
+level_title = "Verdant Overgrowth"
+theme_tag = "MOSS & RUIN"
+briefing = "Ancient flagstones crawling with feral Spore Stalkers. Watch tight corners!"
+accent_color = Color(0.2353, 0.9412, 0.5176, 1)
+wall_texture = ExtResource("lv02_wall")
+accent_texture = ExtResource("lv02_accent")
+floor_texture = ExtResource("lv02_floor")
+ceiling_texture = ExtResource("lv02_ceiling")
+wall_texture_path = "res://assets/textures/level_02/wall.png"
+accent_texture_path = "res://assets/textures/level_02/accent.png"
+floor_texture_path = "res://assets/textures/level_02/floor.png"
+ceiling_texture_path = "res://assets/textures/level_02/ceiling.png"
+crate_tint = Color(0.4863, 0.5686, 0.4706, 1)
+ambient_color = Color(0.1765, 0.2588, 0.2039, 1)
+ambient_energy = 0.92
+light_color = Color(0.7843, 1.0000, 0.8471, 1)
+light_energy = 2.7
+fog_color = Color(0.0627, 0.1176, 0.0824, 1)
+fog_density = 0.02
+wall_roughness = 0.85
+floor_roughness = 0.82
+wall_metallic = 0.05
+accent_emission_energy = 0.4
+has_hazard_tiles = false
+hazard_color = Color(0.2353, 0.9412, 0.5176, 1)
+hazard_dps = 12.4
+grid_size = 29
+target_rooms = 7
+wall_height = 4.2
+loop_corridors = 2
+accent_wall_chance = 0.26
+cover_density = 0.48
+enemy_count = 13
+enemy_slots = PackedInt32Array(1, 1, 0)
+flagship_enemy_slot = 1
+has_boss = false
+boss_enemy_slot = 1
+boss_title = ""
+weapon_drop_ids = PackedStringArray("shotgun", "smg")
+powerup_count = 5
+music_bpm = 118.0
+music_root_hz = 61.74
+par_time_sec = 80.0
+
+[sub_resource type="Resource" id="Level_03"]
+script = ExtResource("3_level")
+level_number = 3
+level_title = "Neon Cybergrid"
+theme_tag = "SYNTH & CHROME"
+briefing = "Agile Neon Phantoms guard the server core. Unlock the Plasma Rifle & defeat the Sector Boss."
+accent_color = Color(0.2353, 0.9098, 1.0000, 1)
+wall_texture = ExtResource("lv03_wall")
+accent_texture = ExtResource("lv03_accent")
+floor_texture = ExtResource("lv03_floor")
+ceiling_texture = ExtResource("lv03_ceiling")
+wall_texture_path = "res://assets/textures/level_03/wall.png"
+accent_texture_path = "res://assets/textures/level_03/accent.png"
+floor_texture_path = "res://assets/textures/level_03/floor.png"
+ceiling_texture_path = "res://assets/textures/level_03/ceiling.png"
+crate_tint = Color(0.3608, 0.4588, 0.6510, 1)
+ambient_color = Color(0.1216, 0.1569, 0.2824, 1)
+ambient_energy = 0.95
+light_color = Color(0.5490, 0.9373, 1.0000, 1)
+light_energy = 3.0
+fog_color = Color(0.0353, 0.0510, 0.1216, 1)
+fog_density = 0.019
+wall_roughness = 0.36
+floor_roughness = 0.32
+wall_metallic = 0.48
+accent_emission_energy = 0.58
+has_hazard_tiles = false
+hazard_color = Color(1.0000, 0.2431, 0.7843, 1)
+hazard_dps = 13.8
+grid_size = 31
+target_rooms = 8
+wall_height = 4.3
+loop_corridors = 3
+accent_wall_chance = 0.32
+cover_density = 0.45
+enemy_count = 15
+enemy_slots = PackedInt32Array(2, 2, 0, 1)
+flagship_enemy_slot = 2
+has_boss = true
+boss_enemy_slot = 2
+boss_title = "CYBER PHANTOM PRIME"
+weapon_drop_ids = PackedStringArray("smg", "plasma")
+powerup_count = 5
+music_bpm = 126.0
+music_root_hz = 65.41
+par_time_sec = 95.0
+
+[sub_resource type="Resource" id="Level_04"]
+script = ExtResource("3_level")
+level_number = 4
+level_title = "Sandstone Crypt"
+theme_tag = "GOLD & DUNE"
+briefing = "Torchlit corridors defended by armored Anubis Sentinels. Aim high for crits!"
+accent_color = Color(0.9608, 0.7608, 0.2588, 1)
+wall_texture = ExtResource("lv04_wall")
+accent_texture = ExtResource("lv04_accent")
+floor_texture = ExtResource("lv04_floor")
+ceiling_texture = ExtResource("lv04_ceiling")
+wall_texture_path = "res://assets/textures/level_04/wall.png"
+accent_texture_path = "res://assets/textures/level_04/accent.png"
+floor_texture_path = "res://assets/textures/level_04/floor.png"
+ceiling_texture_path = "res://assets/textures/level_04/ceiling.png"
+crate_tint = Color(0.7804, 0.6510, 0.4196, 1)
+ambient_color = Color(0.3020, 0.2314, 0.1412, 1)
+ambient_energy = 0.94
+light_color = Color(1.0000, 0.8784, 0.6000, 1)
+light_energy = 2.9
+fog_color = Color(0.1294, 0.0902, 0.0471, 1)
+fog_density = 0.02
+wall_roughness = 0.84
+floor_roughness = 0.78
+wall_metallic = 0.14
+accent_emission_energy = 0.34
+has_hazard_tiles = false
+hazard_color = Color(1.0000, 0.6588, 0.1333, 1)
+hazard_dps = 15.2
+grid_size = 33
+target_rooms = 8
+wall_height = 4.5
+loop_corridors = 3
+accent_wall_chance = 0.25
+cover_density = 0.5
+enemy_count = 17
+enemy_slots = PackedInt32Array(3, 3, 1, 2)
+flagship_enemy_slot = 3
+has_boss = false
+boss_enemy_slot = 3
+boss_title = ""
+weapon_drop_ids = PackedStringArray("plasma", "shotgun")
+powerup_count = 6
+music_bpm = 122.0
+music_root_hz = 58.27
+par_time_sec = 100.0
+
+[sub_resource type="Resource" id="Level_05"]
+script = ExtResource("3_level")
+level_number = 5
+level_title = "Cryo Facility"
+theme_tag = "ICE & TITANIUM"
+briefing = "Sub-zero labs haunted by Frost Wraiths. Claim the piercing Rail Sniper in the vault!"
+accent_color = Color(0.4000, 0.9176, 1.0000, 1)
+wall_texture = ExtResource("lv05_wall")
+accent_texture = ExtResource("lv05_accent")
+floor_texture = ExtResource("lv05_floor")
+ceiling_texture = ExtResource("lv05_ceiling")
+wall_texture_path = "res://assets/textures/level_05/wall.png"
+accent_texture_path = "res://assets/textures/level_05/accent.png"
+floor_texture_path = "res://assets/textures/level_05/floor.png"
+ceiling_texture_path = "res://assets/textures/level_05/ceiling.png"
+crate_tint = Color(0.6510, 0.7843, 0.8627, 1)
+ambient_color = Color(0.2118, 0.3098, 0.4000, 1)
+ambient_energy = 0.98
+light_color = Color(0.8314, 0.9647, 1.0000, 1)
+light_energy = 3.0
+fog_color = Color(0.0667, 0.1333, 0.2000, 1)
+fog_density = 0.019
+wall_roughness = 0.42
+floor_roughness = 0.35
+wall_metallic = 0.36
+accent_emission_energy = 0.48
+has_hazard_tiles = false
+hazard_color = Color(0.3608, 0.9020, 1.0000, 1)
+hazard_dps = 16.6
+grid_size = 35
+target_rooms = 9
+wall_height = 4.4
+loop_corridors = 3
+accent_wall_chance = 0.28
+cover_density = 0.45
+enemy_count = 19
+enemy_slots = PackedInt32Array(4, 4, 2, 3)
+flagship_enemy_slot = 4
+has_boss = true
+boss_enemy_slot = 4
+boss_title = "GLACIAL ARCH-WRAITH"
+weapon_drop_ids = PackedStringArray("rail", "plasma")
+powerup_count = 6
+music_bpm = 130.0
+music_root_hz = 73.42
+par_time_sec = 115.0
+
+[sub_resource type="Resource" id="Level_06"]
+script = ExtResource("3_level")
+level_number = 6
+level_title = "Toxic Foundry"
+theme_tag = "SLUDGE & IRON"
+briefing = "Avoid glowing radioactive floor grates while shredding heavy Sludge Brutes."
+accent_color = Color(0.5804, 0.9686, 0.1725, 1)
+wall_texture = ExtResource("lv06_wall")
+accent_texture = ExtResource("lv06_accent")
+floor_texture = ExtResource("lv06_floor")
+ceiling_texture = ExtResource("lv06_ceiling")
+wall_texture_path = "res://assets/textures/level_06/wall.png"
+accent_texture_path = "res://assets/textures/level_06/accent.png"
+floor_texture_path = "res://assets/textures/level_06/floor.png"
+ceiling_texture_path = "res://assets/textures/level_06/ceiling.png"
+crate_tint = Color(0.4941, 0.5451, 0.4157, 1)
+ambient_color = Color(0.1686, 0.2196, 0.1412, 1)
+ambient_energy = 0.92
+light_color = Color(0.8392, 1.0000, 0.5882, 1)
+light_energy = 2.8
+fog_color = Color(0.0549, 0.0902, 0.0431, 1)
+fog_density = 0.022
+wall_roughness = 0.66
+floor_roughness = 0.56
+wall_metallic = 0.34
+accent_emission_energy = 0.52
+has_hazard_tiles = true
+hazard_color = Color(0.4706, 0.9608, 0.0941, 1)
+hazard_dps = 18.0
+grid_size = 37
+target_rooms = 10
+wall_height = 4.6
+loop_corridors = 3
+accent_wall_chance = 0.3
+cover_density = 0.52
+enemy_count = 21
+enemy_slots = PackedInt32Array(5, 5, 1, 3, 4)
+flagship_enemy_slot = 5
+has_boss = false
+boss_enemy_slot = 5
+boss_title = ""
+weapon_drop_ids = PackedStringArray("rail", "smg", "shotgun")
+powerup_count = 7
+music_bpm = 134.0
+music_root_hz = 49.0
+par_time_sec = 120.0
+
+[sub_resource type="Resource" id="Level_07"]
+script = ExtResource("3_level")
+level_number = 7
+level_title = "Magma Citadel"
+theme_tag = "OBSIDIAN & LAVA"
+briefing = "Volcanic halls packed with explosive Cinder Imps. Unleash the Vulcan Minigun!"
+accent_color = Color(1.0000, 0.3765, 0.1804, 1)
+wall_texture = ExtResource("lv07_wall")
+accent_texture = ExtResource("lv07_accent")
+floor_texture = ExtResource("lv07_floor")
+ceiling_texture = ExtResource("lv07_ceiling")
+wall_texture_path = "res://assets/textures/level_07/wall.png"
+accent_texture_path = "res://assets/textures/level_07/accent.png"
+floor_texture_path = "res://assets/textures/level_07/floor.png"
+ceiling_texture_path = "res://assets/textures/level_07/ceiling.png"
+crate_tint = Color(0.4706, 0.3412, 0.3059, 1)
+ambient_color = Color(0.2431, 0.1333, 0.1137, 1)
+ambient_energy = 0.92
+light_color = Color(1.0000, 0.6902, 0.4784, 1)
+light_energy = 3.1
+fog_color = Color(0.1098, 0.0431, 0.0314, 1)
+fog_density = 0.021
+wall_roughness = 0.78
+floor_roughness = 0.7
+wall_metallic = 0.16
+accent_emission_energy = 0.65
+has_hazard_tiles = true
+hazard_color = Color(1.0000, 0.3098, 0.0706, 1)
+hazard_dps = 19.4
+grid_size = 39
+target_rooms = 11
+wall_height = 4.8
+loop_corridors = 4
+accent_wall_chance = 0.3
+cover_density = 0.5
+enemy_count = 24
+enemy_slots = PackedInt32Array(6, 6, 5, 3, 2)
+flagship_enemy_slot = 6
+has_boss = true
+boss_enemy_slot = 6
+boss_title = "INFERNAL PYRO-LORD"
+weapon_drop_ids = PackedStringArray("minigun", "plasma")
+powerup_count = 7
+music_bpm = 140.0
+music_root_hz = 55.0
+par_time_sec = 135.0
+
+[sub_resource type="Resource" id="Level_08"]
+script = ExtResource("3_level")
+level_number = 8
+level_title = "Velvet Manor"
+theme_tag = "CRIMSON & OAK"
+briefing = "Gothic marble chambers ruled by Crimson Barons. Claim the Nova Rocket Launcher!"
+accent_color = Color(1.0000, 0.2314, 0.4000, 1)
+wall_texture = ExtResource("lv08_wall")
+accent_texture = ExtResource("lv08_accent")
+floor_texture = ExtResource("lv08_floor")
+ceiling_texture = ExtResource("lv08_ceiling")
+wall_texture_path = "res://assets/textures/level_08/wall.png"
+accent_texture_path = "res://assets/textures/level_08/accent.png"
+floor_texture_path = "res://assets/textures/level_08/floor.png"
+ceiling_texture_path = "res://assets/textures/level_08/ceiling.png"
+crate_tint = Color(0.5608, 0.4196, 0.3373, 1)
+ambient_color = Color(0.2196, 0.1294, 0.1725, 1)
+ambient_energy = 0.9
+light_color = Color(1.0000, 0.8314, 0.6980, 1)
+light_energy = 2.9
+fog_color = Color(0.0863, 0.0392, 0.0667, 1)
+fog_density = 0.021
+wall_roughness = 0.58
+floor_roughness = 0.32
+wall_metallic = 0.18
+accent_emission_energy = 0.38
+has_hazard_tiles = false
+hazard_color = Color(1.0000, 0.2000, 0.3451, 1)
+hazard_dps = 20.8
+grid_size = 41
+target_rooms = 11
+wall_height = 4.8
+loop_corridors = 4
+accent_wall_chance = 0.28
+cover_density = 0.5
+enemy_count = 26
+enemy_slots = PackedInt32Array(7, 7, 6, 4, 2)
+flagship_enemy_slot = 7
+has_boss = false
+boss_enemy_slot = 7
+boss_title = ""
+weapon_drop_ids = PackedStringArray("rocket", "minigun")
+powerup_count = 8
+music_bpm = 136.0
+music_root_hz = 61.74
+par_time_sec = 140.0
+
+[sub_resource type="Resource" id="Level_09"]
+script = ExtResource("3_level")
+level_number = 9
+level_title = "Starlight Observatory"
+theme_tag = "ASTRAL & BRASS"
+briefing = "Celestial vaults watched by hovering Astral Eyes. Use cover against sniper beams!"
+accent_color = Color(0.7098, 0.4863, 1.0000, 1)
+wall_texture = ExtResource("lv09_wall")
+accent_texture = ExtResource("lv09_accent")
+floor_texture = ExtResource("lv09_floor")
+ceiling_texture = ExtResource("lv09_ceiling")
+wall_texture_path = "res://assets/textures/level_09/wall.png"
+accent_texture_path = "res://assets/textures/level_09/accent.png"
+floor_texture_path = "res://assets/textures/level_09/floor.png"
+ceiling_texture_path = "res://assets/textures/level_09/ceiling.png"
+crate_tint = Color(0.4471, 0.4706, 0.6588, 1)
+ambient_color = Color(0.1373, 0.1451, 0.2902, 1)
+ambient_energy = 0.95
+light_color = Color(0.8314, 0.7608, 1.0000, 1)
+light_energy = 3.0
+fog_color = Color(0.0431, 0.0471, 0.1255, 1)
+fog_density = 0.018
+wall_roughness = 0.44
+floor_roughness = 0.34
+wall_metallic = 0.4
+accent_emission_energy = 0.56
+has_hazard_tiles = false
+hazard_color = Color(0.7098, 0.4863, 1.0000, 1)
+hazard_dps = 22.2
+grid_size = 43
+target_rooms = 12
+wall_height = 5.0
+loop_corridors = 4
+accent_wall_chance = 0.3
+cover_density = 0.55
+enemy_count = 29
+enemy_slots = PackedInt32Array(8, 8, 7, 6, 4, 5)
+flagship_enemy_slot = 8
+has_boss = true
+boss_enemy_slot = 8
+boss_title = "THE CELESTIAL WATCHER"
+weapon_drop_ids = PackedStringArray("rocket", "rail", "minigun")
+powerup_count = 8
+music_bpm = 146.0
+music_root_hz = 69.3
+par_time_sec = 155.0
+
+[sub_resource type="Resource" id="Level_10"]
+script = ExtResource("3_level")
+level_number = 10
+level_title = "Singularity Core"
+theme_tag = "VOID & PRISM"
+briefing = "Final Sector! Battle the combined horde and shatter the Singularity Overlord!"
+accent_color = Color(1.0000, 0.8235, 0.2902, 1)
+wall_texture = ExtResource("lv10_wall")
+accent_texture = ExtResource("lv10_accent")
+floor_texture = ExtResource("lv10_floor")
+ceiling_texture = ExtResource("lv10_ceiling")
+wall_texture_path = "res://assets/textures/level_10/wall.png"
+accent_texture_path = "res://assets/textures/level_10/accent.png"
+floor_texture_path = "res://assets/textures/level_10/floor.png"
+ceiling_texture_path = "res://assets/textures/level_10/ceiling.png"
+crate_tint = Color(0.4784, 0.4157, 0.5490, 1)
+ambient_color = Color(0.1490, 0.1176, 0.2196, 1)
+ambient_energy = 0.98
+light_color = Color(1.0000, 0.8980, 0.6392, 1)
+light_energy = 3.2
+fog_color = Color(0.0353, 0.0235, 0.0706, 1)
+fog_density = 0.017
+wall_roughness = 0.38
+floor_roughness = 0.3
+wall_metallic = 0.52
+accent_emission_energy = 0.68
+has_hazard_tiles = true
+hazard_color = Color(1.0000, 0.1804, 0.3608, 1)
+hazard_dps = 23.6
+grid_size = 45
+target_rooms = 13
+wall_height = 5.2
+loop_corridors = 5
+accent_wall_chance = 0.35
+cover_density = 0.55
+enemy_count = 32
+enemy_slots = PackedInt32Array(9, 8, 7, 6, 5, 4, 3, 2)
+flagship_enemy_slot = 9
+has_boss = true
+boss_enemy_slot = 9
+boss_title = "SINGULARITY OVERLORD"
+weapon_drop_ids = PackedStringArray("rocket", "minigun", "rail", "plasma")
+powerup_count = 10
+music_bpm = 154.0
+music_root_hz = 55.0
+par_time_sec = 185.0
+
+[resource]
+script = ExtResource("1_pack")
+pack_id = "shatter_sector_v1"
+game_title = "SHATTER SECTOR"
+game_subtitle = "10-LEVEL PROCEDURAL ARCADE FPS"
+unlock_all_levels = true
+quick_enemy_images = Array[Texture2D]([])
+enemy_configs = Array[ExtResource("2_enemy")]([SubResource("Enemy_01"), SubResource("Enemy_02"), SubResource("Enemy_03"), SubResource("Enemy_04"), SubResource("Enemy_05"), SubResource("Enemy_06"), SubResource("Enemy_07"), SubResource("Enemy_08"), SubResource("Enemy_09"), SubResource("Enemy_10")])
+level_configs = Array[ExtResource("3_level")]([SubResource("Level_01"), SubResource("Level_02"), SubResource("Level_03"), SubResource("Level_04"), SubResource("Level_05"), SubResource("Level_06"), SubResource("Level_07"), SubResource("Level_08"), SubResource("Level_09"), SubResource("Level_10")])
