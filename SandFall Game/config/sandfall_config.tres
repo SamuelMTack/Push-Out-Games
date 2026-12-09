@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SandFallConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/sandfall_config.gd" id="1_cfg"]
+
+[resource]
+script = ExtResource("1_cfg")
+grid_width = 256
+grid_height = 144
+default_sim_steps_per_tick = 1
+default_brush_radius = 6
+default_bloom_strength = 1.15
+default_show_grid = false
+default_screen_shake = true
+default_preset_id = "terrarium"
+max_free_pixels = 560
+max_fx_sparks = 950
+max_active_rockets = 36

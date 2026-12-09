@@ -1,0 +1,614 @@
+[gd_resource type="Resource" script_class="JumperPackConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/jumper_pack_config.gd" id="1_pack"]
+[ext_resource type="Script" path="res://scripts/character_data.gd" id="2_char"]
+[ext_resource type="Script" path="res://scripts/character_stage_data.gd" id="3_stage"]
+
+[ext_resource type="Texture2D" path="res://assets/characters/char_01_pip/stage_01.png" id="pip_1"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_01_pip/stage_02.png" id="pip_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_01_pip/stage_03.png" id="pip_3"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_01_pip/stage_04.png" id="pip_4"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_01_pip/stage_05.png" id="pip_5"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_01_pip/stage_06.png" id="pip_6"]
+
+[ext_resource type="Texture2D" path="res://assets/characters/char_02_mochi/stage_01.png" id="mochi_1"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_02_mochi/stage_02.png" id="mochi_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_02_mochi/stage_03.png" id="mochi_3"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_02_mochi/stage_04.png" id="mochi_4"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_02_mochi/stage_05.png" id="mochi_5"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_02_mochi/stage_06.png" id="mochi_6"]
+
+[ext_resource type="Texture2D" path="res://assets/characters/char_03_bolt/stage_01.png" id="bolt_1"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_03_bolt/stage_02.png" id="bolt_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_03_bolt/stage_03.png" id="bolt_3"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_03_bolt/stage_04.png" id="bolt_4"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_03_bolt/stage_05.png" id="bolt_5"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_03_bolt/stage_06.png" id="bolt_6"]
+
+[ext_resource type="Texture2D" path="res://assets/characters/char_04_luma/stage_01.png" id="luma_1"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_04_luma/stage_02.png" id="luma_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_04_luma/stage_03.png" id="luma_3"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_04_luma/stage_04.png" id="luma_4"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_04_luma/stage_05.png" id="luma_5"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_04_luma/stage_06.png" id="luma_6"]
+
+[ext_resource type="Texture2D" path="res://assets/characters/char_05_ember/stage_01.png" id="ember_1"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_05_ember/stage_02.png" id="ember_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_05_ember/stage_03.png" id="ember_3"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_05_ember/stage_04.png" id="ember_4"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_05_ember/stage_05.png" id="ember_5"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_05_ember/stage_06.png" id="ember_6"]
+
+[ext_resource type="Texture2D" path="res://assets/characters/char_06_nova/stage_01.png" id="nova_1"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_06_nova/stage_02.png" id="nova_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_06_nova/stage_03.png" id="nova_3"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_06_nova/stage_04.png" id="nova_4"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_06_nova/stage_05.png" id="nova_5"]
+[ext_resource type="Texture2D" path="res://assets/characters/char_06_nova/stage_06.png" id="nova_6"]
+
+[sub_resource type="Resource" id="Pip_S1"]
+script = ExtResource("3_stage")
+stage_name = "Dewdrop Slime"
+tier_tag = "STAGE I"
+caption = "A joyful bouncy drop of morning sky dew taking its very first leap."
+stage_texture = ExtResource("pip_1")
+fallback_image_path = "res://assets/characters/char_01_pip/stage_01.png"
+min_points = 0
+min_platforms = 0
+aura_color = Color(0.30, 0.92, 0.84, 1)
+visual_scale = 0.96
+
+[sub_resource type="Resource" id="Pip_S2"]
+script = ExtResource("3_stage")
+stage_name = "Sprout Hopper"
+tier_tag = "STAGE II"
+caption = "Sunbeams sprout twin emerald leaves and a fluttering breeze scarf."
+stage_texture = ExtResource("pip_2")
+fallback_image_path = "res://assets/characters/char_01_pip/stage_02.png"
+min_points = 100
+min_platforms = 8
+aura_color = Color(0.24, 0.95, 0.72, 1)
+visual_scale = 1.0
+
+[sub_resource type="Resource" id="Pip_S3"]
+script = ExtResource("3_stage")
+stage_name = "Cloudwing Ace"
+tier_tag = "STAGE III"
+caption = "Brass goggles down and fluffy cumulus wings unfurled for high-altitude flight."
+stage_texture = ExtResource("pip_3")
+fallback_image_path = "res://assets/characters/char_01_pip/stage_03.png"
+min_points = 300
+min_platforms = 20
+aura_color = Color(0.28, 0.78, 1, 1)
+visual_scale = 1.05
+
+[sub_resource type="Resource" id="Pip_S4"]
+script = ExtResource("3_stage")
+stage_name = "Aurora Knight"
+tier_tag = "STAGE IV"
+caption = "Crystallized northern-light ribbons shimmer around a silver guardian crest."
+stage_texture = ExtResource("pip_4")
+fallback_image_path = "res://assets/characters/char_01_pip/stage_04.png"
+min_points = 650
+min_platforms = 38
+aura_color = Color(0.22, 0.96, 0.78, 1)
+visual_scale = 1.09
+
+[sub_resource type="Resource" id="Pip_S5"]
+script = ExtResource("3_stage")
+stage_name = "Starlight King"
+tier_tag = "STAGE V"
+caption = "Deep sapphire jelly swirls with miniature galaxies beneath a golden crown."
+stage_texture = ExtResource("pip_5")
+fallback_image_path = "res://assets/characters/char_01_pip/stage_05.png"
+min_points = 1200
+min_platforms = 60
+aura_color = Color(0.56, 0.44, 1, 1)
+visual_scale = 1.13
+
+[sub_resource type="Resource" id="Pip_S6"]
+script = ExtResource("3_stage")
+stage_name = "Prism Celestial"
+tier_tag = "STAGE VI"
+caption = "Ascended above the cosmos with a radiant sun-halo and iridescent seraph wings."
+stage_texture = ExtResource("pip_6")
+fallback_image_path = "res://assets/characters/char_01_pip/stage_06.png"
+min_points = 2000
+min_platforms = 90
+aura_color = Color(1, 0.85, 0.36, 1)
+visual_scale = 1.18
+
+[sub_resource type="Resource" id="Char_01"]
+script = ExtResource("2_char")
+character_id = "pip"
+display_name = "Hopper Pip"
+subtitle = "Sky Slime"
+bio = "A cheerful sky-droplet mascot with ultra-smooth air control and balanced bounce physics."
+rarity_tag = "STARTER"
+accent_color = Color(0.24, 0.92, 0.86, 1)
+unlocked_by_default = true
+unlock_cost_points = 0
+unlock_alt_platforms = 0
+perk_title = "Balanced Bounce"
+perk_description = "Smooth all-around control & crisp recovery."
+jump_multiplier = 1.0
+speed_multiplier = 1.0
+points_multiplier = 1.0
+bonus_air_hops = 0
+magnet_radius_mult = 1.0
+start_with_shield = false
+stages = Array[ExtResource("3_stage")]([SubResource("Pip_S1"), SubResource("Pip_S2"), SubResource("Pip_S3"), SubResource("Pip_S4"), SubResource("Pip_S5"), SubResource("Pip_S6")])
+
+[sub_resource type="Resource" id="Mochi_S1"]
+script = ExtResource("3_stage")
+stage_name = "Cloud Kitten"
+tier_tag = "STAGE I"
+caption = "Soft peach-cream paws ready to pounce across the lower cloud deck."
+stage_texture = ExtResource("mochi_1")
+fallback_image_path = "res://assets/characters/char_02_mochi/stage_01.png"
+min_points = 0
+min_platforms = 0
+aura_color = Color(1, 0.68, 0.78, 1)
+visual_scale = 0.98
+
+[sub_resource type="Resource" id="Mochi_S2"]
+script = ExtResource("3_stage")
+stage_name = "Breeze Scarf Cat"
+tier_tag = "STAGE II"
+caption = "A fluttering coral scarf and golden bell chime on every crisp landing."
+stage_texture = ExtResource("mochi_2")
+fallback_image_path = "res://assets/characters/char_02_mochi/stage_02.png"
+min_points = 100
+min_platforms = 8
+aura_color = Color(1, 0.45, 0.65, 1)
+visual_scale = 1.02
+
+[sub_resource type="Resource" id="Mochi_S3"]
+script = ExtResource("3_stage")
+stage_name = "Aero Tabby"
+tier_tag = "STAGE III"
+caption = "Leather pilot cap, gleaming goggles, and twin cumulus wings for soaring leaps."
+stage_texture = ExtResource("mochi_3")
+fallback_image_path = "res://assets/characters/char_02_mochi/stage_03.png"
+min_points = 300
+min_platforms = 20
+aura_color = Color(1, 0.76, 0.48, 1)
+visual_scale = 1.06
+
+[sub_resource type="Resource" id="Mochi_S4"]
+script = ExtResource("3_stage")
+stage_name = "Aurora Moon Neko"
+tier_tag = "STAGE IV"
+caption = "Crowned by a silver crescent with twin crystal tails trailing northern light."
+stage_texture = ExtResource("mochi_4")
+fallback_image_path = "res://assets/characters/char_02_mochi/stage_04.png"
+min_points = 650
+min_platforms = 38
+aura_color = Color(0.42, 0.95, 0.85, 1)
+visual_scale = 1.10
+
+[sub_resource type="Resource" id="Mochi_S5"]
+script = ExtResource("3_stage")
+stage_name = "Astro Nebula Cat"
+tier_tag = "STAGE V"
+caption = "Dressed in cosmic velvet and winged in violet stardust across the upper void."
+stage_texture = ExtResource("mochi_5")
+fallback_image_path = "res://assets/characters/char_02_mochi/stage_05.png"
+min_points = 1200
+min_platforms = 60
+aura_color = Color(0.86, 0.46, 1, 1)
+visual_scale = 1.14
+
+[sub_resource type="Resource" id="Mochi_S6"]
+script = ExtResource("3_stage")
+stage_name = "Solar Empress"
+tier_tag = "STAGE VI"
+caption = "Regal rose-gold wings and a luminous celestial ribbon encircle the sky empress."
+stage_texture = ExtResource("mochi_6")
+fallback_image_path = "res://assets/characters/char_02_mochi/stage_06.png"
+min_points = 2000
+min_platforms = 90
+aura_color = Color(1, 0.78, 0.45, 1)
+visual_scale = 1.18
+
+[sub_resource type="Resource" id="Char_02"]
+script = ExtResource("2_char")
+character_id = "mochi"
+display_name = "Mochi Neko"
+subtitle = "Cloud Cat"
+bio = "Agile pastel cloud kitty that darts effortlessly across wide horizontal gaps."
+rarity_tag = "RARE"
+accent_color = Color(1, 0.52, 0.72, 1)
+unlocked_by_default = false
+unlock_cost_points = 250
+unlock_alt_platforms = 25
+perk_title = "Nimble Stride"
+perk_description = "+14% horizontal air speed & +15% Star Magnet reach."
+jump_multiplier = 1.02
+speed_multiplier = 1.14
+points_multiplier = 1.05
+bonus_air_hops = 0
+magnet_radius_mult = 1.15
+start_with_shield = false
+stages = Array[ExtResource("3_stage")]([SubResource("Mochi_S1"), SubResource("Mochi_S2"), SubResource("Mochi_S3"), SubResource("Mochi_S4"), SubResource("Mochi_S5"), SubResource("Mochi_S6")])
+
+[sub_resource type="Resource" id="Bolt_S1"]
+script = ExtResource("3_stage")
+stage_name = "Mini-Bot B-09"
+tier_tag = "STAGE I"
+caption = "Compact amber chassis powered by a cheerful cyan LED core."
+stage_texture = ExtResource("bolt_1")
+fallback_image_path = "res://assets/characters/char_03_bolt/stage_01.png"
+min_points = 0
+min_platforms = 0
+aura_color = Color(1, 0.82, 0.28, 1)
+visual_scale = 0.98
+
+[sub_resource type="Resource" id="Bolt_S2"]
+script = ExtResource("3_stage")
+stage_name = "Jet-Coil Droid"
+tier_tag = "STAGE II"
+caption = "Dual copper micro-thrusters and coiled spring boots ignite for higher arcs."
+stage_texture = ExtResource("bolt_2")
+fallback_image_path = "res://assets/characters/char_03_bolt/stage_02.png"
+min_points = 100
+min_platforms = 8
+aura_color = Color(0.24, 0.88, 1, 1)
+visual_scale = 1.02
+
+[sub_resource type="Resource" id="Bolt_S3"]
+script = ExtResource("3_stage")
+stage_name = "Aero Turbo Mech"
+tier_tag = "STAGE III"
+caption = "Racing stripes and swept titanium jet-wings slice smoothly through thin air."
+stage_texture = ExtResource("bolt_3")
+fallback_image_path = "res://assets/characters/char_03_bolt/stage_03.png"
+min_points = 300
+min_platforms = 20
+aura_color = Color(1, 0.62, 0.22, 1)
+visual_scale = 1.06
+
+[sub_resource type="Resource" id="Bolt_S4"]
+script = ExtResource("3_stage")
+stage_name = "Storm Unit"
+tier_tag = "STAGE IV"
+caption = "Armored pauldrons and dual plasma-blade wings channel crackling aurora arcs."
+stage_texture = ExtResource("bolt_4")
+fallback_image_path = "res://assets/characters/char_03_bolt/stage_04.png"
+min_points = 650
+min_platforms = 38
+aura_color = Color(0.24, 0.95, 1, 1)
+visual_scale = 1.10
+
+[sub_resource type="Resource" id="Bolt_S5"]
+script = ExtResource("3_stage")
+stage_name = "Orbital Nova"
+tier_tag = "STAGE V"
+caption = "Void-cobalt alloy ringed by a hovering golden reactor halo above the atmosphere."
+stage_texture = ExtResource("bolt_5")
+fallback_image_path = "res://assets/characters/char_03_bolt/stage_05.png"
+min_points = 1200
+min_platforms = 60
+aura_color = Color(0.76, 0.48, 1, 1)
+visual_scale = 1.14
+
+[sub_resource type="Resource" id="Bolt_S6"]
+script = ExtResource("3_stage")
+stage_name = "Golden Prime"
+tier_tag = "STAGE VI"
+caption = "White-gold sovereign frame radiating diamond hard-light seraph thrusters."
+stage_texture = ExtResource("bolt_6")
+fallback_image_path = "res://assets/characters/char_03_bolt/stage_06.png"
+min_points = 2000
+min_platforms = 90
+aura_color = Color(0.45, 0.96, 1, 1)
+visual_scale = 1.18
+
+[sub_resource type="Resource" id="Char_03"]
+script = ExtResource("2_char")
+character_id = "bolt"
+display_name = "Bolt B-09"
+subtitle = "Turbo Bot"
+bio = "Spring-loaded retro-futuristic hopper built with high-impulse hydraulic jump legs."
+rarity_tag = "RARE"
+accent_color = Color(1, 0.80, 0.26, 1)
+unlocked_by_default = false
+unlock_cost_points = 650
+unlock_alt_platforms = 45
+perk_title = "Hydraulic Springs"
+perk_description = "+9% higher jump power on every single platform bounce."
+jump_multiplier = 1.09
+speed_multiplier = 1.02
+points_multiplier = 1.05
+bonus_air_hops = 0
+magnet_radius_mult = 1.0
+start_with_shield = false
+stages = Array[ExtResource("3_stage")]([SubResource("Bolt_S1"), SubResource("Bolt_S2"), SubResource("Bolt_S3"), SubResource("Bolt_S4"), SubResource("Bolt_S5"), SubResource("Bolt_S6")])
+
+[sub_resource type="Resource" id="Luma_S1"]
+script = ExtResource("3_stage")
+stage_name = "Kitsune Pup"
+tier_tag = "STAGE I"
+caption = "A single violet-tipped tail flicks eagerly as the little shrine fox begins its ascent."
+stage_texture = ExtResource("luma_1")
+fallback_image_path = "res://assets/characters/char_04_luma/stage_01.png"
+min_points = 0
+min_platforms = 0
+aura_color = Color(0.75, 0.56, 1, 1)
+visual_scale = 0.98
+
+[sub_resource type="Resource" id="Luma_S2"]
+script = ExtResource("3_stage")
+stage_name = "Twin-Tail Shrine"
+tier_tag = "STAGE II"
+caption = "A second luminous tail unfurls beneath a crimson ribbon and golden suzu bell."
+stage_texture = ExtResource("luma_2")
+fallback_image_path = "res://assets/characters/char_04_luma/stage_02.png"
+min_points = 100
+min_platforms = 8
+aura_color = Color(0.84, 0.48, 1, 1)
+visual_scale = 1.02
+
+[sub_resource type="Resource" id="Luma_S3"]
+script = ExtResource("3_stage")
+stage_name = "Wind Dancer"
+tier_tag = "STAGE III"
+caption = "Three lilac tails ride an ethereal turquoise silk wind-scarf into the twilight."
+stage_texture = ExtResource("luma_3")
+fallback_image_path = "res://assets/characters/char_04_luma/stage_03.png"
+min_points = 300
+min_platforms = 20
+aura_color = Color(0.45, 0.96, 0.92, 1)
+visual_scale = 1.06
+
+[sub_resource type="Resource" id="Luma_S4"]
+script = ExtResource("3_stage")
+stage_name = "Aurora Five-Tail"
+tier_tag = "STAGE IV"
+caption = "Five crystal-tipped tails shimmer in northern cyan and royal amethyst."
+stage_texture = ExtResource("luma_4")
+fallback_image_path = "res://assets/characters/char_04_luma/stage_04.png"
+min_points = 650
+min_platforms = 38
+aura_color = Color(0.56, 0.86, 1, 1)
+visual_scale = 1.10
+
+[sub_resource type="Resource" id="Luma_S5"]
+script = ExtResource("3_stage")
+stage_name = "Nebula Seven-Tail"
+tier_tag = "STAGE V"
+caption = "Seven deep-indigo tails glitter with captive constellations and magenta stardust."
+stage_texture = ExtResource("luma_5")
+fallback_image_path = "res://assets/characters/char_04_luma/stage_05.png"
+min_points = 1200
+min_platforms = 60
+aura_color = Color(0.95, 0.45, 0.90, 1)
+visual_scale = 1.14
+
+[sub_resource type="Resource" id="Luma_S6"]
+script = ExtResource("3_stage")
+stage_name = "Nine-Tail Deity"
+tier_tag = "STAGE VI"
+caption = "All nine prism-tipped celestial tails fan radiant gold around the ascended kitsune."
+stage_texture = ExtResource("luma_6")
+fallback_image_path = "res://assets/characters/char_04_luma/stage_06.png"
+min_points = 2000
+min_platforms = 90
+aura_color = Color(0.96, 0.80, 1, 1)
+visual_scale = 1.18
+
+[sub_resource type="Resource" id="Char_04"]
+script = ExtResource("2_char")
+character_id = "luma"
+display_name = "Luma Fox"
+subtitle = "Star Kitsune"
+bio = "Mystical fox whose tails multiply from 1 to 9 as you climb — attracts Star Gems effortlessly."
+rarity_tag = "EPIC"
+accent_color = Color(0.74, 0.52, 1, 1)
+unlocked_by_default = false
+unlock_cost_points = 1400
+unlock_alt_platforms = 70
+perk_title = "Starlight Fortune"
+perk_description = "+22% bonus Points from climbs & gems + 1.5x Star Magnet pull."
+jump_multiplier = 1.03
+speed_multiplier = 1.05
+points_multiplier = 1.22
+bonus_air_hops = 0
+magnet_radius_mult = 1.5
+start_with_shield = false
+stages = Array[ExtResource("3_stage")]([SubResource("Luma_S1"), SubResource("Luma_S2"), SubResource("Luma_S3"), SubResource("Luma_S4"), SubResource("Luma_S5"), SubResource("Luma_S6")])
+
+[sub_resource type="Resource" id="Ember_S1"]
+script = ExtResource("3_stage")
+stage_name = "Egg Hatchling"
+tier_tag = "STAGE I"
+caption = "Freshly hatched in tiny ivory eggshell shorts and determined to touch the stars."
+stage_texture = ExtResource("ember_1")
+fallback_image_path = "res://assets/characters/char_05_ember/stage_01.png"
+min_points = 0
+min_platforms = 0
+aura_color = Color(1, 0.58, 0.34, 1)
+visual_scale = 0.98
+
+[sub_resource type="Resource" id="Ember_S2"]
+script = ExtResource("3_stage")
+stage_name = "Spark Wyrmling"
+tier_tag = "STAGE II"
+caption = "Free from the shell with brand-new flame-orange wings and a flickering tail torch."
+stage_texture = ExtResource("ember_2")
+fallback_image_path = "res://assets/characters/char_05_ember/stage_02.png"
+min_points = 100
+min_platforms = 8
+aura_color = Color(1, 0.52, 0.22, 1)
+visual_scale = 1.02
+
+[sub_resource type="Resource" id="Ember_S3"]
+script = ExtResource("3_stage")
+stage_name = "Sky Glider Drake"
+tier_tag = "STAGE III"
+caption = "Emerald-crested wings catch soaring updrafts high above the sunlit ridge."
+stage_texture = ExtResource("ember_3")
+fallback_image_path = "res://assets/characters/char_05_ember/stage_03.png"
+min_points = 300
+min_platforms = 20
+aura_color = Color(0.28, 0.90, 0.56, 1)
+visual_scale = 1.06
+
+[sub_resource type="Resource" id="Ember_S4"]
+script = ExtResource("3_stage")
+stage_name = "Stormscale Wyvern"
+tier_tag = "STAGE IV"
+caption = "Tempered in turquoise aurora tempests with sweeping gilded scales."
+stage_texture = ExtResource("ember_4")
+fallback_image_path = "res://assets/characters/char_05_ember/stage_04.png"
+min_points = 650
+min_platforms = 38
+aura_color = Color(0.22, 0.94, 0.78, 1)
+visual_scale = 1.10
+
+[sub_resource type="Resource" id="Ember_S5"]
+script = ExtResource("3_stage")
+stage_name = "Starfire Dragon"
+tier_tag = "STAGE V"
+caption = "Molten obsidian plates blaze with solar-phoenix wings across the dark cosmos."
+stage_texture = ExtResource("ember_5")
+fallback_image_path = "res://assets/characters/char_05_ember/stage_05.png"
+min_points = 1200
+min_platforms = 60
+aura_color = Color(1, 0.44, 0.24, 1)
+visual_scale = 1.14
+
+[sub_resource type="Resource" id="Ember_S6"]
+script = ExtResource("3_stage")
+stage_name = "Radiant Sovereign"
+tier_tag = "STAGE VI"
+caption = "Crowned in solar horns and layered phoenix pinions — ruler of the endless tower."
+stage_texture = ExtResource("ember_6")
+fallback_image_path = "res://assets/characters/char_05_ember/stage_06.png"
+min_points = 2000
+min_platforms = 90
+aura_color = Color(1, 0.80, 0.28, 1)
+visual_scale = 1.18
+
+[sub_resource type="Resource" id="Char_05"]
+script = ExtResource("2_char")
+character_id = "ember"
+display_name = "Ember Drake"
+subtitle = "Sky Dragon"
+bio = "Fiery young dragon that evolves from eggshell hatchling to solar sovereign — holds an extra mid-air wing flap!"
+rarity_tag = "EPIC"
+accent_color = Color(1, 0.54, 0.24, 1)
+unlocked_by_default = false
+unlock_cost_points = 2600
+unlock_alt_platforms = 100
+perk_title = "Twin Wing-Flap"
+perk_description = "+1 extra mid-air Air-Hop charge (2 total!) & +10% Points."
+jump_multiplier = 1.05
+speed_multiplier = 1.06
+points_multiplier = 1.10
+bonus_air_hops = 1
+magnet_radius_mult = 1.1
+start_with_shield = false
+stages = Array[ExtResource("3_stage")]([SubResource("Ember_S1"), SubResource("Ember_S2"), SubResource("Ember_S3"), SubResource("Ember_S4"), SubResource("Ember_S5"), SubResource("Ember_S6")])
+
+[sub_resource type="Resource" id="Nova_S1"]
+script = ExtResource("3_stage")
+stage_name = "Star Wisp"
+tier_tag = "STAGE I"
+caption = "A tiny smiling star fallen from heaven, eager to bounce all the way back home."
+stage_texture = ExtResource("nova_1")
+fallback_image_path = "res://assets/characters/char_06_nova/stage_01.png"
+min_points = 0
+min_platforms = 0
+aura_color = Color(1, 0.90, 0.45, 1)
+visual_scale = 0.98
+
+[sub_resource type="Resource" id="Nova_S2"]
+script = ExtResource("3_stage")
+stage_name = "Lantern Fairy"
+tier_tag = "STAGE II"
+caption = "Cloaked in a rosy star-hood with translucent butterfly wings catching warm breezes."
+stage_texture = ExtResource("nova_2")
+fallback_image_path = "res://assets/characters/char_06_nova/stage_02.png"
+min_points = 100
+min_platforms = 8
+aura_color = Color(1, 0.62, 0.84, 1)
+visual_scale = 1.02
+
+[sub_resource type="Resource" id="Nova_S3"]
+script = ExtResource("3_stage")
+stage_name = "Halo Sky-Sprite"
+tier_tag = "STAGE III"
+caption = "A golden ring illuminates pearl-feathered wings soaring past the cloud canopy."
+stage_texture = ExtResource("nova_3")
+fallback_image_path = "res://assets/characters/char_06_nova/stage_03.png"
+min_points = 300
+min_platforms = 20
+aura_color = Color(0.45, 0.94, 1, 1)
+visual_scale = 1.06
+
+[sub_resource type="Resource" id="Nova_S4"]
+script = ExtResource("3_stage")
+stage_name = "Aurora Valkyrie"
+tier_tag = "STAGE IV"
+caption = "Wielding a crystalline star-wand with four shimmering opal-tinted pinions."
+stage_texture = ExtResource("nova_4")
+fallback_image_path = "res://assets/characters/char_06_nova/stage_04.png"
+min_points = 650
+min_platforms = 38
+aura_color = Color(1, 0.56, 0.86, 1)
+visual_scale = 1.10
+
+[sub_resource type="Resource" id="Nova_S5"]
+script = ExtResource("3_stage")
+stage_name = "Galaxy Arch-Sprite"
+tier_tag = "STAGE V"
+caption = "Interlocking golden rings orbit a star-woven cloak across deep midnight space."
+stage_texture = ExtResource("nova_5")
+fallback_image_path = "res://assets/characters/char_06_nova/stage_05.png"
+min_points = 1200
+min_platforms = 60
+aura_color = Color(0.68, 0.56, 1, 1)
+visual_scale = 1.14
+
+[sub_resource type="Resource" id="Nova_S6"]
+script = ExtResource("3_stage")
+stage_name = "Astral Seraph"
+tier_tag = "STAGE VI"
+caption = "Six radiant prism wings and a sunburst cathedral crown shine at the summit of infinity."
+stage_texture = ExtResource("nova_6")
+fallback_image_path = "res://assets/characters/char_06_nova/stage_06.png"
+min_points = 2000
+min_platforms = 90
+aura_color = Color(1, 0.72, 0.92, 1)
+visual_scale = 1.18
+
+[sub_resource type="Resource" id="Char_06"]
+script = ExtResource("2_char")
+character_id = "nova"
+display_name = "Nova Seraph"
+subtitle = "Astral Sprite"
+bio = "Celestial legend that begins every ascent protected by an automatic Cloud Shield."
+rarity_tag = "LEGENDARY"
+accent_color = Color(1, 0.72, 0.92, 1)
+unlocked_by_default = false
+unlock_cost_points = 4200
+unlock_alt_platforms = 140
+perk_title = "Celestial Aegis"
+perk_description = "Starts every run with a Cloud Shield + +25% Points + +5% Jump."
+jump_multiplier = 1.05
+speed_multiplier = 1.08
+points_multiplier = 1.25
+bonus_air_hops = 1
+magnet_radius_mult = 1.35
+start_with_shield = true
+stages = Array[ExtResource("3_stage")]([SubResource("Nova_S1"), SubResource("Nova_S2"), SubResource("Nova_S3"), SubResource("Nova_S4"), SubResource("Nova_S5"), SubResource("Nova_S6")])
+
+[resource]
+script = ExtResource("1_pack")
+pack_id = "sky_ascend_v1"
+pack_title = "SKY ASCEND"
+pack_subtitle = "Infinite Evolution Jumper"
+default_evolution_mode = 0
+default_frame_style = 0
+characters = Array[ExtResource("2_char")]([SubResource("Char_01"), SubResource("Char_02"), SubResource("Char_03"), SubResource("Char_04"), SubResource("Char_05"), SubResource("Char_06")])
