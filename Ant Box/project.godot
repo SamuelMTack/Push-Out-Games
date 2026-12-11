@@ -1,0 +1,38 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Ant Box"
+config/description="Ant Box — A living Tamagotchi-inspired Ant Terrarium & Bug Battler for Godot 4.8. Summon, care for, battle, and lose expressive ants with bored, hungry, and tired thought bubbles as you drop flowers and food snacks into their simulated terrarium and swarm giant centipedes, cockroaches, horned beetles, praying mantises, and wolf spiders."
+run/main_scene="res://scenes/main_menu.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+boot_splash/bg_color=Color(1, 1, 1, 1)
+boot_splash/image="res://assets/branding/PushOutGames Logo.png"
+config/icon="res://assets/branding/PushOutGames Logo.png"
+boot_splash/minimum_display_time=1500
+
+[autoload]
+
+GameState="*res://scripts/game_state.gd"
+SfxPlayer="*res://scripts/sfx_player.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+anti_aliasing/quality/msaa_2d=2
