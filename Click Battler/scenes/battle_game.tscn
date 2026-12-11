@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c4r0sny2dgyt"]
+
+[ext_resource type="Script" uid="uid://hpdv6sh8yj1q" path="res://scripts/battle_game.gd" id="1_battle_game"]
+
+[node name="BattleGame" type="Control" unique_id=673365236]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_battle_game")
