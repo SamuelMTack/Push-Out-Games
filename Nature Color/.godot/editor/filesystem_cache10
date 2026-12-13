@@ -1,0 +1,26 @@
+6d3b77f294a95ad2bb592a87da89201d
+::res://::1797131957
+README.md::TextFile::-1::1797131577::0::1::::<><><>0<>0<><>::
+::res://assets/::1797130654
+::res://assets/branding/::1797131618
+PushOutGames Logo.png::CompressedTexture2D::2907429566429490474::1796609317::1797131618::1::::<><><>0<>0<>89ad4dfa7af87029cca213c7b8d138b4<>res://.godot/imported/PushOutGames Logo.png-c66f9b0064aa4a3ae771155017fbe70b.ctex::
+::res://scenes/::1797130666
+coloring_studio.tscn::PackedScene::-1::1797130666::0::1::::<><><>0<>0<><>::res://scripts/coloring_studio.gd
+main_menu.tscn::PackedScene::-1::1797130666::0::1::::<><><>0<>0<><>::res://scripts/main_menu.gd
+::res://scripts/::1797131617
+coloring_canvas.gd::GDScript::8042900008946664371::1797131432::0::1::::ColoringCanvas<>Control<><>0<>0<><>::
+coloring_studio.gd::GDScript::7663843997922186576::1797131554::0::1::::<>Control<><>0<>0<><>::
+game_state.gd::GDScript::6597457950936731118::1797130707::0::1::::<>Node<><>0<>0<><>::
+level_catalog.gd::GDScript::7359389673007822920::1797130794::0::1::::LevelCatalog<>RefCounted<><>0<>0<><>::
+level_preview_thumb.gd::GDScript::2515648595456540719::1797131432::0::1::::LevelPreviewThumb<>Control<><>0<>0<><>::
+main_menu.gd::GDScript::7095659967711841114::1797131553::0::1::::<>Control<><>0<>0<><>::
+nature_scene_factory.gd::GDScript::7965921610023205255::1797131375::0::1::::NatureSceneFactory<>RefCounted<><>0<>0<><>::
+scene_gen_ch1_ch2.gd::GDScript::8494986878378681597::1797131652::0::1::::SceneGenCh1Ch2<>RefCounted<><>0<>0<><>::
+scene_gen_ch3_ch4.gd::GDScript::3923311888070741861::1797131701::0::1::::SceneGenCh3Ch4<>RefCounted<><>0<>0<><>::
+scene_gen_ch5_ch6.gd::GDScript::6690437226388243247::1797131772::0::1::::SceneGenCh5Ch6<>RefCounted<><>0<>0<><>::
+settings_modal.gd::GDScript::9195875662120361620::1797131553::0::1::::SettingsModal<>Control<><>0<>0<><>::
+sfx_player.gd::GDScript::9165927688538046427::1797130707::0::1::::<>Node<><>0<>0<><>::
+shape_builder.gd::GDScript::4358304989897815159::1797131652::0::1::::ShapeBuilder<>RefCounted<><>0<>0<><>::
+ui_theme_factory.gd::GDScript::3778358133663365793::1797130708::0::1::::UIThemeFactory<>RefCounted<><>0<>0<><>::
+::res://shaders/::1797131617
+studio_paper_bg.gdshader::Shader::8677380593798500011::1797130666::0::1::::<><><>0<>0<><>::
