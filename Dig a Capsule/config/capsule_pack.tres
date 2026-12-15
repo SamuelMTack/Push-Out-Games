@@ -1,0 +1,134 @@
+[gd_resource type="Resource" script_class="CapsulePackConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/capsule_pack_config.gd" id="1_pack"]
+[ext_resource type="Script" path="res://scripts/gallery_image_data.gd" id="2_item"]
+[ext_resource type="Texture2D" path="res://assets/gallery/capsule_01.png" id="tex_01"]
+[ext_resource type="Texture2D" path="res://assets/gallery/capsule_02.png" id="tex_02"]
+[ext_resource type="Texture2D" path="res://assets/gallery/capsule_03.png" id="tex_03"]
+[ext_resource type="Texture2D" path="res://assets/gallery/capsule_04.png" id="tex_04"]
+[ext_resource type="Texture2D" path="res://assets/gallery/capsule_05.png" id="tex_05"]
+[ext_resource type="Texture2D" path="res://assets/gallery/capsule_06.png" id="tex_06"]
+[ext_resource type="Texture2D" path="res://assets/gallery/capsule_07.png" id="tex_07"]
+[ext_resource type="Texture2D" path="res://assets/gallery/capsule_08.png" id="tex_08"]
+[ext_resource type="Texture2D" path="res://assets/gallery/capsule_09.png" id="tex_09"]
+[ext_resource type="Texture2D" path="res://assets/gallery/capsule_10.png" id="tex_10"]
+
+[sub_resource type="Resource" id="Capsule_01"]
+script = ExtResource("2_item")
+image_title = "Sunlit Clover Burrow"
+stratum_subtitle = "Stratum 01 • Sunlit Topsoil (~11m)"
+caption = "Golden roots shelter a cozy meadow burrow lit by glowing dewdrop lanterns, blooming four-leaf clovers, and an antique brass chest nestled in mossy earth."
+image_texture = ExtResource("tex_01")
+burial_depth_m = 11.0
+discovery_bounty = 100.0
+rarity_tag = "COMMON"
+accent_color = Color(0.32, 0.88, 0.61, 1)
+
+[sub_resource type="Resource" id="Capsule_02"]
+script = ExtResource("2_item")
+image_title = "Terracotta Fossil Arch"
+stratum_subtitle = "Stratum 02 • Ochre Clay (~24m)"
+caption = "Pearlescent ammonite spirals slumber within sun-baked sandstone arches as dusty rays of daylight dance across ancient silver coins."
+image_texture = ExtResource("tex_02")
+burial_depth_m = 24.0
+discovery_bounty = 350.0
+rarity_tag = "COMMON"
+accent_color = Color(1, 0.67, 0.32, 1)
+
+[sub_resource type="Resource" id="Capsule_03"]
+script = ExtResource("2_item")
+image_title = "Clockwork Relic Vault"
+stratum_subtitle = "Stratum 02 • Deep Sandstone (~39m)"
+caption = "Giant gilded cogwheels and spinning celestial astrolabes tick quietly inside a forgotten subterranean observatory brimming with gleaming treasure."
+image_texture = ExtResource("tex_03")
+burial_depth_m = 39.0
+discovery_bounty = 1100.0
+rarity_tag = "UNCOMMON"
+accent_color = Color(1, 0.82, 0.36, 1)
+
+[sub_resource type="Resource" id="Capsule_04"]
+script = ExtResource("2_item")
+image_title = "Lantern Mushroom Grotto"
+stratum_subtitle = "Stratum 03 • Slate Shale (~54m)"
+caption = "Towering turquoise and coral bioluminescent mushrooms illuminate a mirror-calm underground spring beneath carved slate stalactites."
+image_texture = ExtResource("tex_04")
+burial_depth_m = 54.0
+discovery_bounty = 3200.0
+rarity_tag = "UNCOMMON"
+accent_color = Color(0.30, 0.89, 0.91, 1)
+
+[sub_resource type="Resource" id="Capsule_05"]
+script = ExtResource("2_item")
+image_title = "Sunken Pirate Galleon"
+stratum_subtitle = "Stratum 03 • Limestone Cavern (~70m)"
+caption = "A weathered wooden treasure galleon rests untouched inside a luminous aquamarine sea-cave surrounded by pearl shells and gold doubloons."
+image_texture = ExtResource("tex_05")
+burial_depth_m = 70.0
+discovery_bounty = 8500.0
+rarity_tag = "RARE"
+accent_color = Color(0.36, 0.66, 1, 1)
+
+[sub_resource type="Resource" id="Capsule_06"]
+script = ExtResource("2_item")
+image_title = "Copper Forge Sanctum"
+stratum_subtitle = "Stratum 04 • Basalt Cavern (~87m)"
+caption = "Rivers of molten copper flow beside ornate brass anvils and soaring hexagonal basalt pillars inside an ancient subterranean foundry."
+image_texture = ExtResource("tex_06")
+burial_depth_m = 87.0
+discovery_bounty = 22000.0
+rarity_tag = "RARE"
+accent_color = Color(1, 0.48, 0.27, 1)
+
+[sub_resource type="Resource" id="Capsule_07"]
+script = ExtResource("2_item")
+image_title = "Emerald Dragon Geode"
+stratum_subtitle = "Stratum 05 • Crystal Geode (~105m)"
+caption = "Translucent emerald crystal spires refract dazzling prism beams over a tranquil underground jewel lake hidden inside a giant geode."
+image_texture = ExtResource("tex_07")
+burial_depth_m = 105.0
+discovery_bounty = 54000.0
+rarity_tag = "EPIC"
+accent_color = Color(0.24, 0.90, 0.60, 1)
+
+[sub_resource type="Resource" id="Capsule_08"]
+script = ExtResource("2_item")
+image_title = "Amethyst Starlight Cathedral"
+stratum_subtitle = "Stratum 05 • Deep Amethyst (~124m)"
+caption = "Soaring lavender amethyst arches cradle floating crystal lanterns that shimmer like constellations across a tranquil midnight cavern."
+image_texture = ExtResource("tex_08")
+burial_depth_m = 124.0
+discovery_bounty = 125000.0
+rarity_tag = "EPIC"
+accent_color = Color(0.71, 0.52, 1, 1)
+
+[sub_resource type="Resource" id="Capsule_09"]
+script = ExtResource("2_item")
+image_title = "Obsidian Magma Falls"
+stratum_subtitle = "Stratum 06 • Molten Core (~144m)"
+caption = "Waterfalls of luminous liquid gold spill over glossy black obsidian terraces framed by ancient gilded pillars deep within the mantle."
+image_texture = ExtResource("tex_09")
+burial_depth_m = 144.0
+discovery_bounty = 280000.0
+rarity_tag = "LEGENDARY"
+accent_color = Color(1, 0.37, 0.42, 1)
+
+[sub_resource type="Resource" id="Capsule_10"]
+script = ExtResource("2_item")
+image_title = "Heart of the Earth Crown"
+stratum_subtitle = "Stratum 06 • Golden Vault (~164m)"
+caption = "At the very heart of the earth floats a radiant prismatic orb encircled by sun-gold filigree rings, crowning the ultimate underground sanctuary."
+image_texture = ExtResource("tex_10")
+burial_depth_m = 164.0
+discovery_bounty = 650000.0
+rarity_tag = "MYTHIC"
+accent_color = Color(1, 0.88, 0.41, 1)
+
+[resource]
+script = ExtResource("1_pack")
+game_title = "Dig a Capsule"
+game_subtitle = "2D Physics Excavation • 10 Buried Gallery Capsules"
+pack_id = "dig_a_capsule_default"
+quick_gallery_images = Array[Texture2D]([null, null, null, null, null, null, null, null, null, null])
+crop_to_fill_gallery = false
+debug_unlock_all_gallery = false
+gallery_items = Array[ExtResource("2_item")]([SubResource("Capsule_01"), SubResource("Capsule_02"), SubResource("Capsule_03"), SubResource("Capsule_04"), SubResource("Capsule_05"), SubResource("Capsule_06"), SubResource("Capsule_07"), SubResource("Capsule_08"), SubResource("Capsule_09"), SubResource("Capsule_10")])
