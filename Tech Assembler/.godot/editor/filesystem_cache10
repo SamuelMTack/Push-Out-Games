@@ -1,0 +1,22 @@
+6d3b77f294a95ad2bb592a87da89201d
+::res://::1797130382
+README.md::TextFile::-1::1797129967::0::1::::<><><>0<>0<><>::
+::res://assets/::1797129461
+::res://assets/branding/::1797130026
+PushOutGames Logo.png::CompressedTexture2D::4352372524957137631::1796609317::1797130026::1::::<><><>0<>0<>46463f9a215b6252ff7acc2b0a09c755<>res://.godot/imported/PushOutGames Logo.png-c66f9b0064aa4a3ae771155017fbe70b.ctex::
+::res://scenes/::1797129967
+main_menu.tscn::PackedScene::-1::1797129967::0::1::::<><><>0<>0<><>::res://scripts/main_menu.gd
+workbench_game.tscn::PackedScene::-1::1797129885::0::1::::<><><>0<>0<><>::res://scripts/workbench_game.gd
+::res://scripts/::1797130025
+bench_shop_modal.gd::GDScript::2998781381093534748::1797130041::0::1::::BenchShopModal<>Control<><>0<>0<><>::
+component_renderer.gd::GDScript::4554957953147689054::1797129725::0::1::::ComponentRenderer<>RefCounted<><>0<>0<><>::
+game_state.gd::GDScript::5534591509890849393::1797129510::0::1::::<>Node<><>0<>0<><>::
+main_menu.gd::GDScript::4924493388126981954::1797129967::0::1::::<>Control<><>0<>0<><>::
+pcb_editor_modal.gd::GDScript::4286227119796935661::1797129787::0::1::::PCBEditorModal<>Control<><>0<>0<><>::
+settings_modal.gd::GDScript::6767207665940790527::1797129967::0::1::::SettingsModal<>Control<><>0<>0<><>::
+sfx_player.gd::GDScript::12536154237658708::1797129510::0::1::::<>Node<><>0<>0<><>::
+tech_data.gd::GDScript::5201904886989036388::1797129636::0::1::::TechData<>RefCounted<><>0<>0<><>::
+ui_theme_factory.gd::GDScript::6088625708777165684::1797129510::0::1::::UIThemeFactory<>RefCounted<><>0<>0<><>::
+workbench_game.gd::GDScript::5845397811147705181::1797130087::0::1::::<>Control<><>0<>0<><>::
+::res://shaders/::1797130025
+workbench_bg.gdshader::Shader::664394900170195332::1797129510::0::1::::<><><>0<>0<><>::
