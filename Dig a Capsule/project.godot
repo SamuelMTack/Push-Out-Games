@@ -16,7 +16,9 @@ run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/bg_color=Color(1, 1, 1, 1)
 boot_splash/image="res://assets/branding/PushOutGames Logo.png"
-config/icon="res://assets/branding/PushOutGames Logo.png"
+config/icon="res://assets/branding/dig_a_capsule_icon.png"
+config/macos_native_icon="res://assets/branding/dig_a_capsule_icon.icns"
+config/windows_native_icon="res://assets/branding/dig_a_capsule_icon.ico"
 boot_splash/minimum_display_time=1500
 
 [autoload]
