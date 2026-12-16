@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Spiders Web"
 run/main_scene="uid://bm5i0aigixh3j"
-config/features=PackedStringArray("4.5", "Forward Plus")
+config/features=PackedStringArray("4.8", "Forward Plus")
 boot_splash/bg_color=Color(1, 1, 1, 1)
 boot_splash/image="uid://2g0eiselw1th"
 config/icon="uid://bmc533aheafjx"
