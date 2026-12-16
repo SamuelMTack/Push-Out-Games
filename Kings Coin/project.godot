@@ -30,11 +30,8 @@ DisplaySettings="*res://Scripts/display_settings.gd"
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
-window/size/resizable=true
-window/dpi/allow_hidpi=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-window/stretch/scale_mode="fractional"
 mouse_cursor/custom_image="uid://cr0ms0006tinh"
 
 [rendering]
