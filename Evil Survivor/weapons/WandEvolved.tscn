@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://weapons/wand.gd" id="1_wand"]
+[ext_resource type="Texture2D" path="res://Assets/Sprite Assets/crawl-tiles Oct-5-2010/crawl-tiles Oct-5-2010/UNUSED/other/wand_brass.png" id="2_wand_tex"]
+
+[node name="WandEvolved" type="Node2D"]
+script = ExtResource("1_wand")
+weapon_name = "Holy Wand"
+weapon_id = "weapon_wand"
+is_evolved = true
+icon = ExtResource("2_wand_tex")
+damage = 32.0
+cooldown = 0.45
+projectile_count = 2

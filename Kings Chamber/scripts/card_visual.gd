@@ -29,7 +29,7 @@ func _draw() -> void:
 
 	# Medallion frame
 	draw_circle(c, r * 1.12, glow)
-	draw_arc(c, r * 1.02, 0.0, TAU, 28, Color(accent.r, accent.g, accent.b, 0.55), 1.6, true)
+	draw_arc(c, r * 1.02, 0.0, TAU, 48, Color(accent.r, accent.g, accent.b, 0.55), 1.6, true)
 
 	match sigil:
 		"spark":
@@ -71,8 +71,8 @@ func _draw() -> void:
 			for p in [Vector2(-0.34, -0.34), Vector2(0.34, -0.34), Vector2(0.0, 0.0), Vector2(-0.34, 0.34), Vector2(0.34, 0.34)]:
 				draw_circle(c + p * r, r * 0.13, hi)
 		"chain":
-			draw_arc(c + Vector2(-r * 0.28, 0), r * 0.42, 0.0, TAU, 20, hi, 2.6, true)
-			draw_arc(c + Vector2(r * 0.28, 0), r * 0.42, 0.0, TAU, 20, accent, 2.6, true)
+			draw_arc(c + Vector2(-r * 0.28, 0), r * 0.42, 0.0, TAU, 36, hi, 2.6, true)
+			draw_arc(c + Vector2(r * 0.28, 0), r * 0.42, 0.0, TAU, 36, accent, 2.6, true)
 		"eye":
 			var top_pts := PackedVector2Array()
 			var bot_pts := PackedVector2Array()
@@ -89,7 +89,7 @@ func _draw() -> void:
 			draw_circle(c + Vector2(-r * 0.1, -r * 0.1), r * 0.08, Color.WHITE)
 		"coin":
 			draw_circle(c, r * 0.82, accent)
-			draw_arc(c, r * 0.62, 0.0, TAU, 24, hi, 1.8, true)
+			draw_arc(c, r * 0.62, 0.0, TAU, 40, hi, 1.8, true)
 			draw_line(c + Vector2(-r * 0.26, -r * 0.18), c + Vector2(r * 0.26, -r * 0.18), Color(0.2, 0.12, 0.04), 2.2, true)
 			draw_line(c + Vector2(0, -r * 0.40), c + Vector2(0, r * 0.40), Color(0.2, 0.12, 0.04), 2.2, true)
 		"flame":
@@ -144,8 +144,8 @@ func _draw() -> void:
 			draw_circle(c + Vector2(-r * 0.38, r * 0.30), r * 0.28, hi)
 			draw_line(c + Vector2(-r * 0.12, r * 0.30), c + Vector2(r * 0.76, r * 0.30), hi, 2.5, true)
 		"mirror":
-			draw_arc(c + Vector2(-r * 0.24, 0), r * 0.55, 0.0, TAU, 20, accent, 2.2, true)
-			draw_arc(c + Vector2(r * 0.24, 0), r * 0.55, 0.0, TAU, 20, hi, 2.2, true)
+			draw_arc(c + Vector2(-r * 0.24, 0), r * 0.55, 0.0, TAU, 36, accent, 2.2, true)
+			draw_arc(c + Vector2(r * 0.24, 0), r * 0.55, 0.0, TAU, 36, hi, 2.2, true)
 		_:
 			# Star
 			var pts := PackedVector2Array()

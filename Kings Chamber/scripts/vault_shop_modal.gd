@@ -4,6 +4,7 @@ extends Control
 
 signal closed()
 
+var _panel: PanelContainer
 var _tokens_label: Label
 var _grid: GridContainer
 var _status_label: Label
@@ -13,9 +14,34 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_build_ui()
+	_update_panel_size()
 	_refresh()
+	resized.connect(_update_panel_size)
 	GameState.tokens_changed.connect(_on_state_changed)
 	GameState.upgrades_changed.connect(_on_upgrades_changed)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+		SfxPlayer.play_ui_click()
+		closed.emit()
+		queue_free()
+		var vp := get_viewport()
+		if vp != null:
+			vp.set_input_as_handled()
+
+
+func _update_panel_size() -> void:
+	if _panel == null:
+		return
+	var vp := get_viewport_rect().size
+	if vp.x <= 1.0 or vp.y <= 1.0:
+		return
+	var max_w := maxf(480.0, vp.x - 32.0)
+	var max_h := maxf(360.0, vp.y - 32.0)
+	var target_w := clampf(vp.x * 0.78, minf(660.0, max_w), minf(1260.0, max_w))
+	var target_h := clampf(vp.y * 0.85, minf(440.0, max_h), minf(840.0, max_h))
+	_panel.custom_minimum_size = Vector2(target_w, target_h)
 
 
 func _exit_tree() -> void:
@@ -43,16 +69,16 @@ func _build_ui() -> void:
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
 
-	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(960, 610)
-	panel.add_theme_stylebox_override("panel", UiThemeFactory.make_panel(
+	_panel = PanelContainer.new()
+	_panel.custom_minimum_size = Vector2(960, 610)
+	_panel.add_theme_stylebox_override("panel", UiThemeFactory.make_panel(
 		UiThemeFactory.BG_OBSIDIAN, UiThemeFactory.BORDER_GOLD, 16, 2, 18, 22, 18
 	))
-	center.add_child(panel)
+	center.add_child(_panel)
 
 	var root_v := VBoxContainer.new()
 	root_v.add_theme_constant_override("separation", 12)
-	panel.add_child(root_v)
+	_panel.add_child(root_v)
 
 	# Header
 	var hdr := HBoxContainer.new()

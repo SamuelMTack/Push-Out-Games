@@ -1,10 +1,11 @@
-[gd_scene load_steps=18 format=3 uid="uid://bn7bcymv1b1dm"]
+[gd_scene load_steps=19 format=3 uid="uid://bn7bcymv1b1dm"]
 
 [ext_resource type="Script" uid="uid://11o42lhqb5tm" path="res://Scripts/main_ui.gd" id="1_4uoxc"]
 [ext_resource type="Texture2D" uid="uid://dyaktjn5d1c7p" path="res://Sprites/Falling_Egg_Sprite.png" id="2_4uoxc"]
 [ext_resource type="Script" uid="uid://b4s8j5r0tjtj4" path="res://Scripts/button_click_me.gd" id="2_llbac"]
 [ext_resource type="Theme" uid="uid://b26pfekpoe4fs" path="res://Themes/UI_Theme.tres" id="2_n1q3t"]
 [ext_resource type="Texture2D" uid="uid://cvqltc5pc1mn5" path="res://Sprites/Chicken_Sprite.png" id="3_llbac"]
+[ext_resource type="Texture2D" uid="uid://5wyxn05cdg7p" path="res://Sprites/coin_01.png" id="6_coin"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n1q3t"]
 atlas = ExtResource("2_4uoxc")
@@ -102,9 +103,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_n1q3t")
 script = ExtResource("1_4uoxc")
 
-[node name="TextureRect" type="Panel" parent="."]
+[node name="BackgroundPanel" type="Panel" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -113,66 +115,103 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_n1q3t")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
-custom_minimum_size = Vector2(400, 400)
+[node name="CenterContainer" type="CenterContainer" parent="."]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -200.0
-offset_top = -90.0
-offset_right = 200.0
-offset_bottom = 90.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 24
 
-[node name="Button_Start" type="Button" parent="VBoxContainer"]
-custom_minimum_size = Vector2(0, 50)
+[node name="MenuVBox" type="VBoxContainer" parent="CenterContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 0)
 layout_mode = 2
-size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="TitleRow" type="HBoxContainer" parent="CenterContainer/MenuVBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="CenterContainer/MenuVBox/TitleRow"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+texture = ExtResource("6_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/MenuVBox/TitleRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.960784, 0.784314, 0.294118, 1)
+theme_override_font_sizes/font_size = 46
+text = "KING'S COIN"
+vertical_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/MenuVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87, 0.79, 0.7, 1)
+theme_override_font_sizes/font_size = 15
+text = "Mine Gold • Pay the King's Tax • Fill the Royal Vault"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="CenterContainer/MenuVBox"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+
+[node name="Button_Start" type="Button" parent="CenterContainer/MenuVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 70)
+layout_mode = 2
 theme = ExtResource("2_n1q3t")
+theme_override_font_sizes/font_size = 20
 text = "Start Game"
 script = ExtResource("2_llbac")
 
-[node name="Button_Options" type="Button" parent="VBoxContainer"]
+[node name="Button_Options" type="Button" parent="CenterContainer/MenuVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 64)
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
 theme = ExtResource("2_n1q3t")
+theme_override_font_sizes/font_size = 18
 text = "Options"
 
-[node name="Button_Exit" type="Button" parent="VBoxContainer"]
+[node name="Button_Exit" type="Button" parent="CenterContainer/MenuVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 64)
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
 theme = ExtResource("2_n1q3t")
+theme_override_font_sizes/font_size = 18
 text = "Exit"
+
+[node name="HintLabel" type="Label" parent="CenterContainer/MenuVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.67, 0.6, 0.85)
+theme_override_font_sizes/font_size = 12
+text = "F11 / Alt+Enter: Fullscreen  •  Scaleable up to 4K"
+horizontal_alignment = 1
 
 [node name="Timer" type="Timer" parent="."]
 wait_time = 1.5
+one_shot = true
 
 [node name="Eggs" type="AnimatedSprite2D" parent="."]
-position = Vector2(942.56, 498.56)
-scale = Vector2(2.29, 2.29)
+unique_name_in_owner = true
+position = Vector2(1018, 520)
+scale = Vector2(2.4, 2.4)
 sprite_frames = SubResource("SpriteFrames_sd2ej")
 animation = &"Falling_eggs"
-frame = 8
-frame_progress = 1.0
 
 [node name="Chicken" type="AnimatedSprite2D" parent="."]
-position = Vector2(935, 466)
-scale = Vector2(2.29, 2.29)
+unique_name_in_owner = true
+position = Vector2(1010, 486)
+scale = Vector2(2.4, 2.4)
 sprite_frames = SubResource("SpriteFrames_yubjs")
 animation = &"Chicken_poop"
 
-[connection signal="button_down" from="VBoxContainer/Button_Start" to="VBoxContainer/Button_Start" method="_on_button_down"]
-[connection signal="button_up" from="VBoxContainer/Button_Start" to="VBoxContainer/Button_Start" method="_on_button_up"]
-[connection signal="pressed" from="VBoxContainer/Button_Start" to="." method="_on_button_start_pressed"]
-[connection signal="pressed" from="VBoxContainer/Button_Start" to="VBoxContainer/Button_Start" method="_on_pressed"]
-[connection signal="pressed" from="VBoxContainer/Button_Options" to="." method="_on_button_options_pressed"]
-[connection signal="pressed" from="VBoxContainer/Button_Exit" to="." method="_on_button_exit_pressed"]
+[connection signal="button_down" from="CenterContainer/MenuVBox/Button_Start" to="CenterContainer/MenuVBox/Button_Start" method="_on_button_down"]
+[connection signal="button_up" from="CenterContainer/MenuVBox/Button_Start" to="CenterContainer/MenuVBox/Button_Start" method="_on_button_up"]
+[connection signal="pressed" from="CenterContainer/MenuVBox/Button_Start" to="." method="_on_button_start_pressed"]
+[connection signal="pressed" from="CenterContainer/MenuVBox/Button_Options" to="." method="_on_button_options_pressed"]
+[connection signal="pressed" from="CenterContainer/MenuVBox/Button_Exit" to="." method="_on_button_exit_pressed"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
-[connection signal="animation_finished" from="Eggs" to="VBoxContainer/Button_Start" method="_on_eggs_animation_finished"]

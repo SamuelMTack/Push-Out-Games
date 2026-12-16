@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://boycwgpu048yy"]
+[gd_scene load_steps=10 format=3 uid="uid://boycwgpu048yy"]
 
 [ext_resource type="Script" uid="uid://q7ri5gs0vl3l" path="res://Scripts/node_2d.gd" id="1_6whob"]
 [ext_resource type="Texture2D" uid="uid://opo75xv2cn43" path="res://backgrounds/background_0.png" id="2_d21ai"]
@@ -29,49 +29,38 @@ scale_max = 2.0
 anim_speed_min = 4.42
 anim_speed_max = 5.49
 
-[sub_resource type="Theme" id="Theme_d21ai"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d21ai"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rj586"]
-
 [node name="Node2D" type="Control"]
-custom_minimum_size = Vector2(1150, 0)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
+theme = ExtResource("4_q6r6c")
 script = ExtResource("1_6whob")
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="."]
 unique_name_in_owner = true
-z_index = -1
-material = SubResource("CanvasItemMaterial_d21ai")
-position = Vector2(289.00003, 56)
-scale = Vector2(6.92, 6.92)
-amount = 1500
-amount_ratio = 0.0
-texture = ExtResource("4_kdubu")
-lifetime = 7.0
-process_material = SubResource("ParticleProcessMaterial_rj586")
-
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
-position = Vector2(-76, 19)
 stream = ExtResource("4_wjtap")
 autoplay = true
 parameters/looping = true
 
+[node name="ButtonClickSFXCoinButton" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("3_tx0tn")
+
+[node name="TimerLastClick" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 2.0
+one_shot = true
+
 [node name="Main_UI_Background" type="Panel" parent="."]
-z_index = -11
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-size_flags_horizontal = 3
+grow_horizontal = 2
+grow_vertical = 2
 theme = ExtResource("4_q6r6c")
 
 [node name="MarginContainer" type="MarginContainer" parent="Main_UI_Background"]
@@ -81,494 +70,527 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 26
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Main_UI_Background/MarginContainer"]
+[node name="RootHBox" type="HBoxContainer" parent="Main_UI_Background/MarginContainer"]
 layout_mode = 2
-theme = SubResource("Theme_d21ai")
+theme_override_constants/separation = 18
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Main_UI_Background/MarginContainer/HBoxContainer"]
-custom_minimum_size = Vector2(0, 550)
+[node name="LeftColumn" type="VBoxContainer" parent="Main_UI_Background/MarginContainer/RootHBox"]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.12
+theme_override_constants/separation = 12
 
-[node name="MarginContainer" type="MarginContainer" parent="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer"]
-layout_mode = 2
-size_flags_vertical = 0
-theme_override_constants/margin_top = 10
-
-[node name="QuestPanel" type="HBoxContainer" parent="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer/MarginContainer"]
+[node name="QuestPanel" type="HBoxContainer" parent="Main_UI_Background/MarginContainer/RootHBox/LeftColumn"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 125)
 layout_mode = 2
-size_flags_vertical = 2
+theme_override_constants/separation = 12
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer/MarginContainer/QuestPanel"]
+[node name="QuestInfoVBox" type="VBoxContainer" parent="Main_UI_Background/MarginContainer/RootHBox/LeftColumn/QuestPanel"]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 4
 
-[node name="QuestTitleLabel" type="Label" parent="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer/MarginContainer/QuestPanel/VBoxContainer"]
+[node name="QuestTitleLabel" type="Label" parent="Main_UI_Background/MarginContainer/RootHBox/LeftColumn/QuestPanel/QuestInfoVBox"]
 unique_name_in_owner = true
-z_index = 10
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.960784, 0.784314, 0.294118, 1)
+theme_override_font_sizes/font_size = 18
 text = "Quest Title"
 vertical_alignment = 1
 
-[node name="QuestDescriptionLabel" type="Label" parent="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer/MarginContainer/QuestPanel/VBoxContainer"]
+[node name="QuestDescriptionLabel" type="Label" parent="Main_UI_Background/MarginContainer/RootHBox/LeftColumn/QuestPanel/QuestInfoVBox"]
 unique_name_in_owner = true
-z_index = 10
-custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 3
-text = "Quest Description Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem "
-autowrap_mode = 2
-clip_text = true
+theme_override_font_sizes/font_size = 14
+text = "Quest Description"
+autowrap_mode = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer/MarginContainer/QuestPanel/VBoxContainer"]
+[node name="QuestActionVBox" type="VBoxContainer" parent="Main_UI_Background/MarginContainer/RootHBox/LeftColumn/QuestPanel"]
 layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer/MarginContainer/QuestPanel"]
-layout_mode = 2
-
-[node name="CostLabel" type="Label" parent="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer/MarginContainer/QuestPanel/HBoxContainer"]
+[node name="CostLabel" type="Label" parent="Main_UI_Background/MarginContainer/RootHBox/LeftColumn/QuestPanel/QuestActionVBox"]
 unique_name_in_owner = true
-z_index = 10
-custom_minimum_size = Vector2(75, 0)
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-text = "Price"
-horizontal_alignment = 2
-vertical_alignment = 1
+theme_override_colors/font_color = Color(0.960784, 0.784314, 0.294118, 1)
+theme_override_font_sizes/font_size = 14
+text = "50 pts"
+horizontal_alignment = 1
 
-[node name="CompleteQuestButton" type="Button" parent="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer/MarginContainer/QuestPanel/HBoxContainer"]
+[node name="CompleteQuestButton" type="Button" parent="Main_UI_Background/MarginContainer/RootHBox/LeftColumn/QuestPanel/QuestActionVBox"]
 unique_name_in_owner = true
-z_index = 10
+custom_minimum_size = Vector2(168, 50)
 layout_mode = 2
-size_flags_vertical = 4
-theme_override_styles/focus = SubResource("StyleBoxEmpty_d21ai")
 text = "Complete Quest"
 
-[node name="Clickarea" type="Control" parent="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer"]
+[node name="Clickarea" type="Control" parent="Main_UI_Background/MarginContainer/RootHBox/LeftColumn"]
+unique_name_in_owner = true
+clip_contents = true
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Backgroundarea" type="TextureRect" parent="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer/Clickarea"]
+[node name="Backgroundarea" type="TextureRect" parent="Main_UI_Background/MarginContainer/RootHBox/LeftColumn/Clickarea"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(500, 350)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("2_d21ai")
 expand_mode = 1
 
-[node name="BackgroundSprite" type="Sprite2D" parent="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer/Clickarea/Backgroundarea"]
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Main_UI_Background/MarginContainer/RootHBox/LeftColumn/Clickarea"]
 unique_name_in_owner = true
-z_index = -11
-position = Vector2(294, 269.50003)
-scale = Vector2(0.26302084, 0.5007716)
-texture = ExtResource("2_d21ai")
+material = SubResource("CanvasItemMaterial_d21ai")
+position = Vector2(320, 16)
+scale = Vector2(7.0, 7.0)
+amount = 1500
+amount_ratio = 0.0
+texture = ExtResource("4_kdubu")
+lifetime = 7.0
+process_material = SubResource("ParticleProcessMaterial_rj586")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer/Clickarea"]
+[node name="HudTopMargin" type="MarginContainer" parent="Main_UI_Background/MarginContainer/RootHBox/LeftColumn/Clickarea"]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.1
-anchor_top = 0.125
-anchor_right = 0.9
-anchor_bottom = 0.125
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer/Clickarea/HBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 0
-
-[node name="PointsLabel" type="Label" parent="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer/Clickarea/HBoxContainer/VBoxContainer"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 1
-text = "Points:"
-vertical_alignment = 1
-
-[node name="PointsPerSecLabel" type="Label" parent="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer/Clickarea/HBoxContainer/VBoxContainer"]
-unique_name_in_owner = true
-z_index = 10
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 1
-text = "Per sec:"
-vertical_alignment = 1
-
-[node name="QuestProgressLabel" type="Label" parent="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer/Clickarea/HBoxContainer"]
-unique_name_in_owner = true
-z_index = 10
-layout_mode = 2
-size_flags_horizontal = 10
-size_flags_vertical = 2
-text = "Quest Progress"
-horizontal_alignment = 2
-vertical_alignment = 1
-
-[node name="MarginContainer" type="MarginContainer" parent="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer/Clickarea"]
-layout_mode = 1
-anchors_preset = 15
+anchors_preset = 10
 anchor_right = 1.0
-anchor_bottom = 1.0
+offset_bottom = 86.0
 grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 25
-theme_override_constants/margin_bottom = 15
+mouse_filter = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 30
 
-[node name="SaveStatusLabel" type="Label" parent="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer/Clickarea/MarginContainer"]
-unique_name_in_owner = true
+[node name="HudTopRow" type="HBoxContainer" parent="Main_UI_Background/MarginContainer/RootHBox/LeftColumn/Clickarea/HudTopMargin"]
 layout_mode = 2
-size_flags_vertical = 10
-text = "Save Status"
+mouse_filter = 2
+theme_override_constants/separation = 12
 
-[node name="Control" type="Control" parent="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer/Clickarea"]
-layout_mode = 1
-anchor_left = 0.25
-anchor_top = 0.25
-anchor_right = 0.75
-anchor_bottom = 0.75
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="ClickButton" type="TextureButton" parent="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer/Clickarea/Control"]
-unique_name_in_owner = true
-z_index = 50
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset = Vector2(137, 92)
-size_flags_stretch_ratio = 0.0
-texture_normal = ExtResource("2_u7krg")
-stretch_mode = 5
-
-[node name="ButtonClickSFXCoinButton" type="AudioStreamPlayer2D" parent="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer/Clickarea/Control/ClickButton"]
-unique_name_in_owner = true
-stream = ExtResource("3_tx0tn")
-
-[node name="TimerLastClick" type="Timer" parent="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer/Clickarea/Control/ClickButton"]
-unique_name_in_owner = true
-wait_time = 2.0
-one_shot = true
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer"]
-layout_mode = 2
-size_flags_vertical = 8
-
-[node name="SaveLoadButtons" type="HBoxContainer" parent="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer"]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 19
-
-[node name="SaveButton" type="Button" parent="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/SaveLoadButtons"]
-unique_name_in_owner = true
-z_index = 10
-custom_minimum_size = Vector2(250, 0)
-layout_mode = 2
-size_flags_horizontal = 6
-theme = ExtResource("4_q6r6c")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_d21ai")
-text = "Save Game"
-
-[node name="LoadButton" type="Button" parent="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/SaveLoadButtons"]
-unique_name_in_owner = true
-z_index = 10
-custom_minimum_size = Vector2(250, 0)
-layout_mode = 2
-size_flags_horizontal = 6
-theme = ExtResource("4_q6r6c")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_d21ai")
-text = "Load Game
-"
-
-[node name="MarginContainer" type="MarginContainer" parent="Main_UI_Background/MarginContainer/HBoxContainer"]
+[node name="PointsVBox" type="VBoxContainer" parent="Main_UI_Background/MarginContainer/RootHBox/LeftColumn/Clickarea/HudTopMargin/HudTopRow"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/margin_left = 10
+mouse_filter = 2
 
-[node name="ShopPanel" type="Control" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer"]
+[node name="PointsLabel" type="Label" parent="Main_UI_Background/MarginContainer/RootHBox/LeftColumn/Clickarea/HudTopMargin/HudTopRow/PointsVBox"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(550, 0)
 layout_mode = 2
-size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.878431, 0.4, 1)
+theme_override_font_sizes/font_size = 24
+text = "Points: 0"
+vertical_alignment = 1
 
-[node name="ShopItems" type="VBoxContainer" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-alignment = 1
+[node name="PointsPerSecLabel" type="Label" parent="Main_UI_Background/MarginContainer/RootHBox/LeftColumn/Clickarea/HudTopMargin/HudTopRow/PointsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Per second: 0.0"
+vertical_alignment = 1
 
-[node name="Shop" type="Label" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems"]
-custom_minimum_size = Vector2(0, 40)
+[node name="QuestProgressLabel" type="Label" parent="Main_UI_Background/MarginContainer/RootHBox/LeftColumn/Clickarea/HudTopMargin/HudTopRow"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 0
-text = "Shop"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="HBoxContainer6" type="HBoxContainer" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems"]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6"]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-
-[node name="PriceLabel" type="Label" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6/VBoxContainer"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-text = "Price"
+theme_override_font_sizes/font_size = 14
+text = "Progress: 0 / 50 points"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="PriceLabelMulti" type="Label" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6/VBoxContainer"]
+[node name="CoinAnchor" type="Control" parent="Main_UI_Background/MarginContainer/RootHBox/LeftColumn/Clickarea"]
+layout_mode = 1
+anchor_left = 0.24
+anchor_top = 0.24
+anchor_right = 0.76
+anchor_bottom = 0.78
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ClickButton" type="TextureButton" parent="Main_UI_Background/MarginContainer/RootHBox/LeftColumn/Clickarea/CoinAnchor"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("2_u7krg")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="StatusMargin" type="MarginContainer" parent="Main_UI_Background/MarginContainer/RootHBox/LeftColumn/Clickarea"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 20
+
+[node name="SaveStatusLabel" type="Label" parent="Main_UI_Background/MarginContainer/RootHBox/LeftColumn/Clickarea/StatusMargin"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-text = "Price"
-horizontal_alignment = 2
-vertical_alignment = 1
-
-[node name="PriceLabelAuto" type="Label" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6/VBoxContainer"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-text = "Price"
-horizontal_alignment = 2
-vertical_alignment = 1
-
-[node name="PriceLabelGoldenTouch" type="Label" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6/VBoxContainer"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-text = "Price"
-horizontal_alignment = 2
-vertical_alignment = 1
-
-[node name="PriceLabelFactory" type="Label" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6/VBoxContainer"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-text = "Price"
-horizontal_alignment = 2
-vertical_alignment = 1
-
-[node name="VBoxContainer2" type="VBoxContainer" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6"]
-layout_mode = 2
-size_flags_horizontal = 4
-
-[node name="BuyClickerButton" type="Button" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6/VBoxContainer2"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(280, 0)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_styles/focus = SubResource("StyleBoxEmpty_rj586")
-text = "Buy Auto Clicker"
-
-[node name="BuyClickMultiplierButton" type="Button" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6/VBoxContainer2"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(280, 0)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 6
-theme_override_styles/focus = SubResource("StyleBoxEmpty_rj586")
-text = "Buy Click Power"
-
-[node name="BuyAutoClickerButton" type="Button" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6/VBoxContainer2"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(280, 0)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 6
-theme_override_styles/focus = SubResource("StyleBoxEmpty_rj586")
-text = "Buy Super Auto Clicker"
-
-[node name="BuyGoldenTouchButton" type="Button" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6/VBoxContainer2"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(280, 0)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 6
-theme_override_styles/focus = SubResource("StyleBoxEmpty_rj586")
-text = "Buy Golden Touch"
-
-[node name="BuyMegaFactoryButton" type="Button" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6/VBoxContainer2"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(280, 0)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 6
-theme_override_styles/focus = SubResource("StyleBoxEmpty_rj586")
-text = "Buy MegaFactory
-"
-
-[node name="VBoxContainer3" type="VBoxContainer" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6"]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6/VBoxContainer3"]
-layout_mode = 2
-size_flags_vertical = 6
-
-[node name="Label" type="Label" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6/VBoxContainer3/VBoxContainer"]
-layout_mode = 2
-text = "Clickers:"
-horizontal_alignment = 1
+theme_override_font_sizes/font_size = 14
 vertical_alignment = 2
 
-[node name="ClickersOwnedLabel" type="Label" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6/VBoxContainer3/VBoxContainer"]
+[node name="SaveLoadButtons" type="HBoxContainer" parent="Main_UI_Background/MarginContainer/RootHBox/LeftColumn"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SaveButton" type="Button" parent="Main_UI_Background/MarginContainer/RootHBox/LeftColumn/SaveLoadButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Save Game"
+
+[node name="LoadButton" type="Button" parent="Main_UI_Background/MarginContainer/RootHBox/LeftColumn/SaveLoadButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Load Game"
+
+[node name="OptionsButton" type="Button" parent="Main_UI_Background/MarginContainer/RootHBox/LeftColumn/SaveLoadButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Options"
+
+[node name="MenuButton" type="Button" parent="Main_UI_Background/MarginContainer/RootHBox/LeftColumn/SaveLoadButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Menu"
+
+[node name="ShopPanel" type="Control" parent="Main_UI_Background/MarginContainer/RootHBox"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.96
+
+[node name="ShopItems" type="VBoxContainer" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="Shop" type="Label" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.960784, 0.784314, 0.294118, 1)
+theme_override_font_sizes/font_size = 24
+text = "ROYAL SHOP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RowClicker" type="HBoxContainer" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems"]
+layout_mode = 2
 size_flags_vertical = 3
-text = "ClickersOwnedLabel"
+theme_override_constants/separation = 10
+
+[node name="PriceLabel" type="Label" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems/RowClicker"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.960784, 0.784314, 0.294118, 1)
+theme_override_font_sizes/font_size = 14
+text = "10 pts"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="BuyClickerButton" type="Button" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems/RowClicker"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(185, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.25
+text = "Buy Auto Clicker"
+
+[node name="InfoVBox" type="VBoxContainer" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems/RowClicker"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Label" type="Label" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems/RowClicker/InfoVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.77, 0.68, 1)
+theme_override_font_sizes/font_size = 12
+text = "Clickers:"
 horizontal_alignment = 1
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6/VBoxContainer3"]
+[node name="ClickersOwnedLabel" type="Label" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems/RowClicker/InfoVBox"]
+unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 6
+theme_override_font_sizes/font_size = 14
+text = "0"
+horizontal_alignment = 1
+autowrap_mode = 3
 
-[node name="Label" type="Label" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6/VBoxContainer3/VBoxContainer2"]
+[node name="RowClickPower" type="HBoxContainer" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems"]
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="PriceLabelMulti" type="Label" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems/RowClickPower"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.960784, 0.784314, 0.294118, 1)
+theme_override_font_sizes/font_size = 14
+text = "50 pts"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="BuyClickMultiplierButton" type="Button" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems/RowClickPower"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(185, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.25
+text = "Buy Click Power"
+
+[node name="InfoVBox" type="VBoxContainer" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems/RowClickPower"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Label" type="Label" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems/RowClickPower/InfoVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.77, 0.68, 1)
+theme_override_font_sizes/font_size = 12
 text = "Click Power:"
+horizontal_alignment = 1
 
-[node name="ClickMultiplierLevel" type="Label" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6/VBoxContainer3/VBoxContainer2"]
+[node name="ClickMultiplierLevel" type="Label" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems/RowClickPower/InfoVBox"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 6
+theme_override_font_sizes/font_size = 13
+text = "(Lv 0) 1.0x per click"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="RowSuperAuto" type="HBoxContainer" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems"]
+layout_mode = 2
 size_flags_vertical = 3
-text = "ClickMultiplierLevel"
+theme_override_constants/separation = 10
+
+[node name="PriceLabelAuto" type="Label" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems/RowSuperAuto"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.960784, 0.784314, 0.294118, 1)
+theme_override_font_sizes/font_size = 14
+text = "100 pts"
+horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="VBoxContainer3" type="VBoxContainer" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6/VBoxContainer3"]
+[node name="BuyAutoClickerButton" type="Button" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems/RowSuperAuto"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(185, 54)
 layout_mode = 2
-size_flags_vertical = 6
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.25
+text = "Buy Super Auto Clicker"
 
-[node name="Label" type="Label" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6/VBoxContainer3/VBoxContainer3"]
+[node name="InfoVBox" type="VBoxContainer" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems/RowSuperAuto"]
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Label" type="Label" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems/RowSuperAuto/InfoVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.77, 0.68, 1)
+theme_override_font_sizes/font_size = 12
 text = "Auto Clicker:"
+horizontal_alignment = 1
 
-[node name="AutoClickerLevel" type="Label" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6/VBoxContainer3/VBoxContainer3"]
+[node name="AutoClickerLevel" type="Label" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems/RowSuperAuto/InfoVBox"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 6
+theme_override_font_sizes/font_size = 13
+text = "(Lv 0) +0 pts/sec"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="RowGoldenTouch" type="HBoxContainer" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems"]
+layout_mode = 2
 size_flags_vertical = 3
-text = "AutoClickerLevel"
+theme_override_constants/separation = 10
+
+[node name="PriceLabelGoldenTouch" type="Label" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems/RowGoldenTouch"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.960784, 0.784314, 0.294118, 1)
+theme_override_font_sizes/font_size = 14
+text = "250 pts"
+horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="VBoxContainer4" type="VBoxContainer" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6/VBoxContainer3"]
+[node name="BuyGoldenTouchButton" type="Button" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems/RowGoldenTouch"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(185, 54)
 layout_mode = 2
-size_flags_vertical = 6
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.25
+text = "Buy Golden Touch"
 
-[node name="Label" type="Label" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6/VBoxContainer3/VBoxContainer4"]
+[node name="InfoVBox" type="VBoxContainer" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems/RowGoldenTouch"]
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Label" type="Label" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems/RowGoldenTouch/InfoVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.77, 0.68, 1)
+theme_override_font_sizes/font_size = 12
 text = "Golden Touch:"
+horizontal_alignment = 1
 
-[node name="GoldenTouchLevel" type="Label" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6/VBoxContainer3/VBoxContainer4"]
+[node name="GoldenTouchLevel" type="Label" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems/RowGoldenTouch/InfoVBox"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 6
+theme_override_font_sizes/font_size = 13
+text = "(Lv 0) 1.0x click value"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="RowMegaFactory" type="HBoxContainer" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems"]
+layout_mode = 2
 size_flags_vertical = 3
-text = "GoldenTouchLevel"
+theme_override_constants/separation = 10
+
+[node name="PriceLabelFactory" type="Label" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems/RowMegaFactory"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.960784, 0.784314, 0.294118, 1)
+theme_override_font_sizes/font_size = 14
+text = "500 pts"
+horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="VBoxContainer5" type="VBoxContainer" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6/VBoxContainer3"]
+[node name="BuyMegaFactoryButton" type="Button" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems/RowMegaFactory"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(185, 54)
 layout_mode = 2
-size_flags_vertical = 6
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.25
+text = "Buy Mega Factory"
 
-[node name="Label" type="Label" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6/VBoxContainer3/VBoxContainer5"]
+[node name="InfoVBox" type="VBoxContainer" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems/RowMegaFactory"]
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Label" type="Label" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems/RowMegaFactory/InfoVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.77, 0.68, 1)
+theme_override_font_sizes/font_size = 12
 text = "Mega Factory:"
+horizontal_alignment = 1
 
-[node name="MegaFactoryLevel" type="Label" parent="Main_UI_Background/MarginContainer/HBoxContainer/MarginContainer/ShopPanel/ShopItems/HBoxContainer6/VBoxContainer3/VBoxContainer5"]
+[node name="MegaFactoryLevel" type="Label" parent="Main_UI_Background/MarginContainer/RootHBox/ShopPanel/ShopItems/RowMegaFactory/InfoVBox"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 3
-text = "MegaFactoryLevel"
-vertical_alignment = 1
+theme_override_font_sizes/font_size = 13
+text = "(Lv 0) 1.00x idle production"
+horizontal_alignment = 1
+autowrap_mode = 3
 
-[node name="QuestCompletionPopup" type="Panel" parent="."]
+[node name="QuestCompletionPopup" type="Control" parent="."]
+unique_name_in_owner = true
 visible = false
+z_index = 80
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PopupVBox" type="VBoxContainer" parent="QuestCompletionPopup"]
-custom_minimum_size = Vector2(400, 250)
+[node name="Backdrop" type="ColorRect" parent="QuestCompletionPopup"]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.25
-anchor_top = 0.25
-anchor_right = 0.75
-anchor_bottom = 0.75
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.01, 0.01, 0.78)
+
+[node name="CenterContainer" type="CenterContainer" parent="QuestCompletionPopup"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PopupTitle" type="Label" parent="QuestCompletionPopup/PopupVBox"]
+[node name="PopupCard" type="PanelContainer" parent="QuestCompletionPopup/CenterContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(480, 300)
 layout_mode = 2
-size_flags_vertical = 3
+theme = ExtResource("4_q6r6c")
+
+[node name="PopupVBox" type="VBoxContainer" parent="QuestCompletionPopup/CenterContainer/PopupCard"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="PopupTitle" type="Label" parent="QuestCompletionPopup/CenterContainer/PopupCard/PopupVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.960784, 0.784314, 0.294118, 1)
+theme_override_font_sizes/font_size = 26
 text = "Quest Complete"
 horizontal_alignment = 1
 vertical_alignment = 1
 uppercase = true
 
-[node name="PopupMessage" type="Label" parent="QuestCompletionPopup/PopupVBox"]
-custom_minimum_size = Vector2(300, 0)
+[node name="PopupMessage" type="Label" parent="QuestCompletionPopup/CenterContainer/PopupCard/PopupVBox"]
+unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 3
+theme_override_font_sizes/font_size = 17
 text = "Message"
 horizontal_alignment = 1
 vertical_alignment = 1
-autowrap_mode = 2
+autowrap_mode = 3
 
-[node name="PopupReward" type="Label" parent="QuestCompletionPopup/PopupVBox"]
+[node name="PopupReward" type="Label" parent="QuestCompletionPopup/CenterContainer/PopupCard/PopupVBox"]
+unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.478431, 0.909804, 0.619608, 1)
+theme_override_font_sizes/font_size = 16
 text = "Reward"
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
 
-[node name="CloseButton" type="Button" parent="QuestCompletionPopup/PopupVBox"]
-custom_minimum_size = Vector2(200, 0)
+[node name="CloseButton" type="Button" parent="QuestCompletionPopup/CenterContainer/PopupCard/PopupVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 54)
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 8
-theme = ExtResource("4_q6r6c")
 text = "Continue"
 
-[connection signal="timeout" from="Main_UI_Background/MarginContainer/HBoxContainer/VBoxContainer/Clickarea/Control/ClickButton/TimerLastClick" to="." method="_on_timer_last_click_timeout"]
+[connection signal="timeout" from="TimerLastClick" to="." method="_on_timer_last_click_timeout"]

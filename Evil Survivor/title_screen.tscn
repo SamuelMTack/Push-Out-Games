@@ -1,0 +1,120 @@
+[gd_scene load_steps=4 format=3 uid="uid://d12lstxneq2hh"]
+
+[ext_resource type="Script" uid="uid://4yqukp10sacw" path="res://title_screen.gd" id="1_v6p8y"]
+[ext_resource type="Theme" uid="uid://cylymafaxyj0j" path="res://UI_Theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" uid="uid://coggy5ru7w5er" path="res://Assets/Backgrounds/Vampire Survivor Background.jpg" id="3_bg"]
+
+[node name="title_screen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_v6p8y")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="DimOverlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.01, 0.06, 0.42)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuPanel" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/MenuPanel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/MenuPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.02, 0.08, 0.95)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 44
+text = "EVIL SURVIVOR"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/MenuPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.78, 0.84, 0.95)
+theme_override_font_sizes/font_size = 14
+text = "Survive the Endless Horde"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="CenterContainer/MenuPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Start Game"
+
+[node name="ShopButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Power-Up Shop"
+
+[node name="OptionsButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Options & 4K Display"
+
+[node name="ExitButton" type="Button" parent="CenterContainer/MenuPanel/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Exit"
+
+[node name="DisplayInfoLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -420.0
+offset_top = -34.0
+offset_right = -16.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.85, 0.8, 0.88, 0.85)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "F11 / Alt+Enter: Fullscreen"
+horizontal_alignment = 2
+vertical_alignment = 2

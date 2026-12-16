@@ -55,6 +55,12 @@ var _keyring_row: HBoxContainer
 var _hand_title_lbl: Label
 var _hand_row: HBoxContainer
 
+var _left_panel: PanelContainer
+var _right_panel: PanelContainer
+var _bot_row: HBoxContainer
+var _active_modal_panel: PanelContainer
+var _active_modal_kind: String = ""
+
 var _overlay_layer: Control
 var _modal_open: bool = false
 var _last_key_click_uid: int = -1
@@ -63,6 +69,8 @@ var _last_key_click_ms: int = 0
 
 func _ready() -> void:
 	_build_ui()
+	_update_responsive_layout()
+	resized.connect(_update_responsive_layout)
 	GameState.tokens_changed.connect(_on_tokens_changed)
 	_start_new_run()
 
@@ -92,9 +100,42 @@ func _unhandled_input(event: InputEvent) -> void:
 			_targeting_card_uid = -1
 			SfxPlayer.play_ui_click()
 			_refresh_all()
-		elif (event.keycode == KEY_SPACE or event.keycode == KEY_ENTER) and _targeting_card_uid == -1:
+		elif (event.keycode == KEY_SPACE or event.keycode == KEY_ENTER) and not event.alt_pressed and not event.ctrl_pressed and not event.meta_pressed and _targeting_card_uid == -1:
 			if _door_stage != null and not _door_stage.is_animating():
 				_on_turn_key_pressed()
+
+
+func _update_responsive_layout() -> void:
+	var vp := get_viewport_rect().size
+	if vp.x <= 1.0 or vp.y <= 1.0:
+		return
+	var side_w := clampf(vp.x * 0.215, 240.0, 360.0)
+	if _left_panel != null:
+		_left_panel.custom_minimum_size = Vector2(side_w, 0.0)
+	if _right_panel != null:
+		_right_panel.custom_minimum_size = Vector2(side_w + 6.0, 0.0)
+	if _bot_row != null:
+		var bot_h := clampf(vp.y * 0.295, 198.0, 236.0)
+		_bot_row.custom_minimum_size = Vector2(0.0, bot_h)
+	_update_active_modal_size()
+
+
+func _update_active_modal_size() -> void:
+	if _active_modal_panel == null or not is_instance_valid(_active_modal_panel):
+		return
+	var vp := get_viewport_rect().size
+	if vp.x <= 1.0 or vp.y <= 1.0:
+		return
+	var max_w := maxf(440.0, vp.x - 32.0)
+	var max_h := maxf(360.0, vp.y - 32.0)
+	if _active_modal_kind == "spoils":
+		var w := clampf(vp.x * 0.68, minf(740.0, max_w), minf(980.0, max_w))
+		var h := clampf(vp.y * 0.78, minf(480.0, max_h), minf(660.0, max_h))
+		_active_modal_panel.custom_minimum_size = Vector2(w, h)
+	elif _active_modal_kind == "run_over":
+		var w := clampf(vp.x * 0.48, minf(520.0, max_w), minf(660.0, max_w))
+		var h := clampf(vp.y * 0.68, minf(420.0, max_h), minf(540.0, max_h))
+		_active_modal_panel.custom_minimum_size = Vector2(w, h)
 
 
 # ============================================================================
@@ -184,16 +225,16 @@ func _build_ui() -> void:
 	main_v.add_child(mid_row)
 
 	# LEFT COLUMN: Lock Intel & Chronicle
-	var left_panel := PanelContainer.new()
-	left_panel.custom_minimum_size = Vector2(276, 0)
-	left_panel.add_theme_stylebox_override("panel", UiThemeFactory.make_panel(
+	_left_panel = PanelContainer.new()
+	_left_panel.custom_minimum_size = Vector2(276, 0)
+	_left_panel.add_theme_stylebox_override("panel", UiThemeFactory.make_panel(
 		UiThemeFactory.BG_PANEL, UiThemeFactory.BORDER_IRON, 12, 2, 8, 13, 11
 	))
-	mid_row.add_child(left_panel)
+	mid_row.add_child(_left_panel)
 
 	var left_v := VBoxContainer.new()
 	left_v.add_theme_constant_override("separation", 8)
-	left_panel.add_child(left_v)
+	_left_panel.add_child(left_v)
 
 	left_v.add_child(UiThemeFactory.make_label("CHAMBER LOCK INTEL", 12, UiThemeFactory.ACCENT_GOLD, true))
 	_lock_name_lbl = UiThemeFactory.make_label("Oak Vault Door", 17, UiThemeFactory.TEXT_IVORY, true)
@@ -259,7 +300,7 @@ func _build_ui() -> void:
 
 	_turn_key_btn = Button.new()
 	_turn_key_btn.text = "TURN KEY"
-	_turn_key_btn.custom_minimum_size = Vector2(280, 42)
+	_turn_key_btn.custom_minimum_size = Vector2(240, 42)
 	UiThemeFactory.style_primary_button(_turn_key_btn, UiThemeFactory.ACCENT_GOLD, 16, 10, 20, 8)
 	_turn_key_btn.pressed.connect(_on_turn_key_pressed)
 	act_btn_row.add_child(_turn_key_btn)
@@ -277,16 +318,16 @@ func _build_ui() -> void:
 	act_btn_row.add_child(_cancel_target_btn)
 
 	# RIGHT COLUMN: Selected Key Inspector & Odds Math
-	var right_panel := PanelContainer.new()
-	right_panel.custom_minimum_size = Vector2(282, 0)
-	right_panel.add_theme_stylebox_override("panel", UiThemeFactory.make_panel(
+	_right_panel = PanelContainer.new()
+	_right_panel.custom_minimum_size = Vector2(282, 0)
+	_right_panel.add_theme_stylebox_override("panel", UiThemeFactory.make_panel(
 		UiThemeFactory.BG_PANEL, UiThemeFactory.BORDER_IRON, 12, 2, 8, 13, 11
 	))
-	mid_row.add_child(right_panel)
+	mid_row.add_child(_right_panel)
 
 	var right_v := VBoxContainer.new()
 	right_v.add_theme_constant_override("separation", 7)
-	right_panel.add_child(right_v)
+	_right_panel.add_child(right_v)
 
 	right_v.add_child(UiThemeFactory.make_label("SELECTED KEY ODDS", 12, UiThemeFactory.ACCENT_GOLD, true))
 
@@ -320,10 +361,10 @@ func _build_ui() -> void:
 	right_v.add_child(_insp_odds_box)
 
 	# --- 3. BOTTOM TRAY: KEYRING (LEFT) + BUFF CARDS (RIGHT) ---
-	var bot_row := HBoxContainer.new()
-	bot_row.custom_minimum_size = Vector2(0, 212)
-	bot_row.add_theme_constant_override("separation", 12)
-	main_v.add_child(bot_row)
+	_bot_row = HBoxContainer.new()
+	_bot_row.custom_minimum_size = Vector2(0, 212)
+	_bot_row.add_theme_constant_override("separation", 12)
+	main_v.add_child(_bot_row)
 
 	# Keyring Tray
 	var key_panel := PanelContainer.new()
@@ -332,7 +373,7 @@ func _build_ui() -> void:
 	key_panel.add_theme_stylebox_override("panel", UiThemeFactory.make_panel(
 		UiThemeFactory.BG_OBSIDIAN, UiThemeFactory.BORDER_GOLD.darkened(0.25), 12, 2, 8, 12, 8
 	))
-	bot_row.add_child(key_panel)
+	_bot_row.add_child(key_panel)
 
 	var key_v := VBoxContainer.new()
 	key_v.add_theme_constant_override("separation", 6)
@@ -358,7 +399,7 @@ func _build_ui() -> void:
 	card_panel.add_theme_stylebox_override("panel", UiThemeFactory.make_panel(
 		UiThemeFactory.BG_OBSIDIAN, UiThemeFactory.ACCENT_VIOLET.darkened(0.25), 12, 2, 8, 12, 8
 	))
-	bot_row.add_child(card_panel)
+	_bot_row.add_child(card_panel)
 
 	var card_v := VBoxContainer.new()
 	card_v.add_theme_constant_override("separation", 6)
@@ -1280,6 +1321,9 @@ func _show_spoils_modal(tok_info: Dictionary, jester_bonus_card: bool) -> void:
 		UiThemeFactory.BG_OBSIDIAN, UiThemeFactory.BORDER_GOLD, 16, 2, 20, 24, 20
 	))
 	center.add_child(panel)
+	_active_modal_panel = panel
+	_active_modal_kind = "spoils"
+	_update_active_modal_size()
 
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
@@ -1308,9 +1352,10 @@ func _show_spoils_modal(tok_info: Dictionary, jester_bonus_card: bool) -> void:
 	keys_hdr.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(keys_hdr)
 
-	var keys_row := HBoxContainer.new()
-	keys_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	keys_row.add_theme_constant_override("separation", 10)
+	var keys_row := HFlowContainer.new()
+	keys_row.alignment = FlowContainer.ALIGNMENT_CENTER
+	keys_row.add_theme_constant_override("h_separation", 10)
+	keys_row.add_theme_constant_override("v_separation", 8)
 	v.add_child(keys_row)
 
 	for nk in new_keys:
@@ -1356,7 +1401,8 @@ func _show_spoils_modal(tok_info: Dictionary, jester_bonus_card: bool) -> void:
 		var acc: Color = c["accent"]
 		var rcol: Color = GameData.RARITY_COLORS[int(c["rarity"])]
 		var cbtn := Button.new()
-		cbtn.custom_minimum_size = Vector2(220, 195)
+		cbtn.custom_minimum_size = Vector2(200, 185)
+		cbtn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		cbtn.disabled = hand_full
 		cbtn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		cbtn.add_theme_stylebox_override("normal", UiThemeFactory.make_panel(UiThemeFactory.BG_CARD, acc, 12, 2, 8, 12, 10))
@@ -1450,6 +1496,9 @@ func _trigger_run_over() -> void:
 		UiThemeFactory.BG_OBSIDIAN, UiThemeFactory.ACCENT_CRIMSON, 16, 2, 22, 26, 22
 	))
 	center.add_child(panel)
+	_active_modal_panel = panel
+	_active_modal_kind = "run_over"
+	_update_active_modal_size()
 
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
@@ -1577,5 +1626,7 @@ func _open_settings() -> void:
 func _clear_overlays() -> void:
 	for ch in _overlay_layer.get_children():
 		ch.queue_free()
+	_active_modal_panel = null
+	_active_modal_kind = ""
 	_modal_open = false
 	_overlay_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE

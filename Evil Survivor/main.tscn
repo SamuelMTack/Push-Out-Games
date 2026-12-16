@@ -1,0 +1,313 @@
+[gd_scene load_steps=10 format=3 uid="uid://20fs7i4d8tk1"]
+
+[ext_resource type="Script" uid="uid://bj86rpdk18oqb" path="res://main.gd" id="1_4c57u"]
+[ext_resource type="Script" uid="uid://b2wgt2u1ktxwa" path="res://player.gd" id="1_7mycd"]
+[ext_resource type="Texture2D" uid="uid://beuoswje5bwf1" path="res://Assets/Sprite Assets/crawl-tiles Oct-5-2010/crawl-tiles Oct-5-2010/dc-mon/angel.png" id="2_4c57u"]
+[ext_resource type="Script" uid="uid://b783p6e1ovwil" path="res://enemy_spawner.gd" id="3_5vw27"]
+[ext_resource type="Script" uid="uid://doc1f2lvhpa45" path="res://ui.gd" id="4_kek77"]
+[ext_resource type="Texture2D" uid="uid://dchftjpvje3lf" path="res://Assets/Backgrounds/battleback1.png" id="8_5vw27"]
+[ext_resource type="Theme" uid="uid://cylymafaxyj0j" path="res://UI_Theme.tres" id="9_kek77"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dg77c"]
+size = Vector2(26, 34)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xp_fill"]
+bg_color = Color(0.24, 0.62, 0.96, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 10
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_4c57u")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(2208, 1242)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+texture_repeat = 3
+texture = ExtResource("8_5vw27")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2208, 1242)
+
+[node name="Player" type="CharacterBody2D" parent="."]
+script = ExtResource("1_7mycd")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("2_4c57u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("RectangleShape2D_dg77c")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+
+[node name="EnemySpawner" type="Node2D" parent="."]
+script = ExtResource("3_5vw27")
+
+[node name="UI" type="CanvasLayer" parent="."]
+script = ExtResource("4_kek77")
+
+[node name="HudRoot" type="MarginContainer" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("9_kek77")
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
+
+[node name="TopBar" type="HBoxContainer" parent="UI/HudRoot"]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="StatsPanel" type="PanelContainer" parent="UI/HudRoot/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="StatsVBox" type="VBoxContainer" parent="UI/HudRoot/TopBar/StatsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BarsGrid" type="GridContainer" parent="UI/HudRoot/TopBar/StatsPanel/StatsVBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="HpText" type="Label" parent="UI/HudRoot/TopBar/StatsPanel/StatsVBox/BarsGrid"]
+custom_minimum_size = Vector2(88, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Health:"
+vertical_alignment = 1
+
+[node name="HealthBar" type="ProgressBar" parent="UI/HudRoot/TopBar/StatsPanel/StatsVBox/BarsGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 22)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="HealthValueLabel" type="Label" parent="UI/HudRoot/TopBar/StatsPanel/StatsVBox/BarsGrid/HealthBar"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
+text = "100 / 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="XpText" type="Label" parent="UI/HudRoot/TopBar/StatsPanel/StatsVBox/BarsGrid"]
+custom_minimum_size = Vector2(88, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Experience:"
+vertical_alignment = 1
+
+[node name="ExperienceBar" type="ProgressBar" parent="UI/HudRoot/TopBar/StatsPanel/StatsVBox/BarsGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 18)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_xp_fill")
+show_percentage = false
+
+[node name="LevelLabel" type="Label" parent="UI/HudRoot/TopBar/StatsPanel/StatsVBox/BarsGrid/ExperienceBar"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
+text = "Level 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LoadoutLabel" type="Label" parent="UI/HudRoot/TopBar/StatsPanel/StatsVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(278, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.82, 0.78, 1)
+theme_override_font_sizes/font_size = 12
+text = "Weapons: Sword Lv.1"
+autowrap_mode = 3
+
+[node name="CenterSpacer" type="Control" parent="UI/HudRoot/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="TimerPanel" type="PanelContainer" parent="UI/HudRoot/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="TimerVBox" type="VBoxContainer" parent="UI/HudRoot/TopBar/TimerPanel"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="TimeLabel" type="Label" parent="UI/HudRoot/TopBar/TimerPanel/TimerVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "20:00"
+horizontal_alignment = 1
+
+[node name="StageLabel" type="Label" parent="UI/HudRoot/TopBar/TimerPanel/TimerVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.78, 0.45, 1)
+theme_override_font_sizes/font_size = 12
+text = "Stage 1: Cursed Clearing"
+horizontal_alignment = 1
+
+[node name="RightSpacer" type="Control" parent="UI/HudRoot/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="CountersPanel" type="PanelContainer" parent="UI/HudRoot/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="CountersVBox" type="VBoxContainer" parent="UI/HudRoot/TopBar/CountersPanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="CoinLabel" type="Label" parent="UI/HudRoot/TopBar/CountersPanel/CountersVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_font_sizes/font_size = 15
+text = "Coins: 0"
+horizontal_alignment = 2
+
+[node name="KillLabel" type="Label" parent="UI/HudRoot/TopBar/CountersPanel/CountersVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Kills: 0"
+horizontal_alignment = 2
+
+[node name="HintLabel" type="Label" parent="UI/HudRoot/TopBar/CountersPanel/CountersVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.68, 0.74, 0.9)
+theme_override_font_sizes/font_size = 11
+text = "ESC: Pause  •  F11: Fullscreen"
+horizontal_alignment = 2
+
+[node name="BannerLabel" type="Label" parent="UI"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 104.0
+offset_right = 300.0
+offset_bottom = 148.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 22
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelUpOverlay" type="ColorRect" parent="UI"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.01, 0.05, 0.72)
+
+[node name="CenterContainer" type="CenterContainer" parent="UI/LevelUpOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LevelUpPanel" type="PanelContainer" parent="UI/LevelUpOverlay/CenterContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+theme = ExtResource("9_kek77")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/LevelUpOverlay/CenterContainer/LevelUpPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="UI/LevelUpOverlay/CenterContainer/LevelUpPanel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_font_sizes/font_size = 26
+text = "LEVEL UP — CHOOSE AN UPGRADE"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="UI/LevelUpOverlay/CenterContainer/LevelUpPanel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.78, 0.82, 1)
+theme_override_font_sizes/font_size = 13
+text = "Use W/S or Arrow Keys + Enter/Space, or click to pick."
+horizontal_alignment = 1
+
+[node name="UpgradeButton1" type="Button" parent="UI/LevelUpOverlay/CenterContainer/LevelUpPanel/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 56)
+layout_mode = 2
+focus_mode = 0
+text = "Upgrade 1"
+
+[node name="UpgradeButton2" type="Button" parent="UI/LevelUpOverlay/CenterContainer/LevelUpPanel/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 56)
+layout_mode = 2
+focus_mode = 0
+text = "Upgrade 2"
+
+[node name="UpgradeButton3" type="Button" parent="UI/LevelUpOverlay/CenterContainer/LevelUpPanel/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 56)
+layout_mode = 2
+focus_mode = 0
+text = "Upgrade 3"
+
+[node name="ConfirmButton" type="Button" parent="UI/LevelUpOverlay/CenterContainer/LevelUpPanel/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+text = "Confirm"

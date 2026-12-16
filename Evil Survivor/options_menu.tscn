@@ -1,0 +1,245 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://options_menu.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://cylymafaxyj0j" path="res://UI_Theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://Assets/Backgrounds/Option Background.jpg" id="3_bg"]
+
+[node name="OptionsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="DimOverlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.01, 0.05, 0.68)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OptionsPanel" type="PanelContainer" parent="CenterContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(580, 560)
+layout_mode = 2
+
+[node name="RootVBox" type="VBoxContainer" parent="CenterContainer/OptionsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="CenterContainer/OptionsPanel/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/OptionsPanel/RootVBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_font_sizes/font_size = 24
+text = "OPTIONS & 4K DISPLAY"
+
+[node name="BackButton" type="Button" parent="CenterContainer/OptionsPanel/RootVBox/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 42)
+layout_mode = 2
+text = "Done"
+
+[node name="HSeparator" type="HSeparator" parent="CenterContainer/OptionsPanel/RootVBox"]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CenterContainer/OptionsPanel/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="BodyVBox" type="VBoxContainer" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 11
+
+[node name="DisplayHeader" type="Label" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer/BodyVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_font_sizes/font_size = 13
+text = "DISPLAY & RESOLUTION (UP TO 4K UHD)"
+
+[node name="ModeRow" type="HBoxContainer" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer/BodyVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="WindowLabel" type="Label" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer/BodyVBox/ModeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "Display Mode"
+
+[node name="WindowModeButton" type="OptionButton" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer/BodyVBox/ModeRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(270, 42)
+layout_mode = 2
+
+[node name="ResolutionRow" type="HBoxContainer" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer/BodyVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ResolutionLabel" type="Label" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer/BodyVBox/ResolutionRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "Resolution"
+
+[node name="ResolutionButton" type="OptionButton" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer/BodyVBox/ResolutionRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(270, 42)
+layout_mode = 2
+
+[node name="ResolutionNoteLabel" type="Label" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer/BodyVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.74, 0.8, 1)
+theme_override_font_sizes/font_size = 12
+text = "Choose a preset up to 4K (3840×2160) or drag window edges freely. Press F11 / Alt+Enter for Fullscreen."
+autowrap_mode = 3
+
+[node name="UiScaleVBox" type="VBoxContainer" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer/BodyVBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="UiScaleHeader" type="HBoxContainer" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer/BodyVBox/UiScaleVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="UiScaleLabel" type="Label" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer/BodyVBox/UiScaleVBox/UiScaleHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "UI Scale: 100%"
+
+[node name="UiScaleResetButton" type="Button" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer/BodyVBox/UiScaleVBox/UiScaleHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 34)
+layout_mode = 2
+text = "Reset 100%"
+
+[node name="UiScaleSlider" type="HSlider" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer/BodyVBox/UiScaleVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.75
+max_value = 1.15
+step = 0.05
+value = 1.0
+
+[node name="OutputPanel" type="PanelContainer" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer/BodyVBox"]
+layout_mode = 2
+
+[node name="OutputLabel" type="Label" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer/BodyVBox/OutputPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.88, 0.98, 1)
+theme_override_font_sizes/font_size = 13
+text = "Active Output: 1280 × 720  •  Render Scale: 1.00×"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HSeparator2" type="HSeparator" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer/BodyVBox"]
+layout_mode = 2
+
+[node name="AudioHeader" type="Label" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer/BodyVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_font_sizes/font_size = 13
+text = "AUDIO & GAMEPLAY"
+
+[node name="MasterVolumeLabel" type="Label" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer/BodyVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Master Volume: 90%"
+
+[node name="VolumeSlider" type="HSlider" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer/BodyVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.9
+
+[node name="MusicVolumeLabel" type="Label" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer/BodyVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Music Volume: 65%"
+
+[node name="MusicSlider" type="HSlider" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer/BodyVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.65
+
+[node name="SfxVolumeLabel" type="Label" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer/BodyVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "SFX Volume: 85%"
+
+[node name="SfxSlider" type="HSlider" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer/BodyVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.85
+
+[node name="ReduceShakeCheck" type="CheckButton" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer/BodyVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Reduce Screen Shake"
+
+[node name="ResetSection" type="VBoxContainer" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer/BodyVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HSeparator3" type="HSeparator" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer/BodyVBox/ResetSection"]
+layout_mode = 2
+
+[node name="ResetButton" type="Button" parent="CenterContainer/OptionsPanel/RootVBox/ScrollContainer/BodyVBox/ResetSection"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.42, 0.42, 1)
+text = "Reset Permanent Progress & Coins"
+
+[node name="ConfirmResetDialog" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+title = "Reset Progress?"
+initial_position = 2
+size = Vector2i(360, 120)
+ok_button_text = "Yes, Reset"
+dialog_text = "Are you sure you want to reset all unlocked stages, coins, and shop upgrades? This cannot be undone."

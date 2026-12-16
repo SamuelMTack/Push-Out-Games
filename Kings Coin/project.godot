@@ -16,14 +16,25 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="Kings Coin"
 run/main_scene="uid://bn7bcymv1b1dm"
-config/features=PackedStringArray("4.7", "Forward Plus")
+config/features=PackedStringArray("4.8", "Forward Plus")
 boot_splash/bg_color=Color(1, 1, 1, 1)
 boot_splash/image="uid://lxau3gv5324y"
 config/icon="uid://5wyxn05cdg7p"
 boot_splash/minimum_display_time=3000
 
+[autoload]
+
+DisplaySettings="*res://Scripts/display_settings.gd"
+
 [display]
 
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/resizable=true
+window/dpi/allow_hidpi=true
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/stretch/scale_mode="fractional"
 mouse_cursor/custom_image="uid://cr0ms0006tinh"
 
 [rendering]

@@ -60,7 +60,7 @@ static func draw_key_icon(
 	if resonant_glow:
 		var pulse := 0.55 + 0.35 * sin(time_sec * 5.2)
 		canvas.draw_circle(Vector2(0.0, 0.0), 34.0, Color(1.0, 0.82, 0.32, 0.16 * pulse))
-		canvas.draw_arc(Vector2(0.0, 0.0), 27.0 + pulse * 4.0, 0.0, TAU, 32, Color(1.0, 0.88, 0.45, 0.55 * pulse), 2.0, true)
+		canvas.draw_arc(Vector2(0.0, 0.0), 27.0 + pulse * 4.0, 0.0, TAU, 64, Color(1.0, 0.88, 0.45, 0.55 * pulse), 2.0, true)
 	elif highlighted:
 		var pulse := 0.65 + 0.30 * sin(time_sec * 6.0)
 		canvas.draw_circle(Vector2(0.0, 0.0), 28.0, Color(acc_col.r, acc_col.g, acc_col.b, 0.14 * pulse))
@@ -106,7 +106,7 @@ static func draw_key_icon(
 		"round":
 			canvas.draw_circle(bow_c, 13.5, dark_col)
 			canvas.draw_circle(bow_c, 11.5, main_col)
-			canvas.draw_arc(bow_c, 10.2, -2.5, -0.6, 16, acc_col, 2.0, true)
+			canvas.draw_arc(bow_c, 10.2, -2.5, -0.6, 28, acc_col, 2.0, true)
 			canvas.draw_circle(bow_c, 5.4, Color(0.06, 0.04, 0.08, 0.92))
 		"clover":
 			var offsets := [Vector2(-4.5, -6.5), Vector2(-4.5, 6.5), Vector2(4.5, -6.0), Vector2(4.5, 6.0)]
@@ -243,7 +243,7 @@ static func draw_key_icon(
 				canvas.draw_line(p1, p2, acc_col, 2.2, true)
 			canvas.draw_circle(bow_c, 13.0, dark_col)
 			canvas.draw_circle(bow_c, 11.0, main_col)
-			canvas.draw_arc(bow_c, 9.2, 0.0, TAU, 24, acc_col, 2.0, true)
+			canvas.draw_arc(bow_c, 9.2, 0.0, TAU, 48, acc_col, 2.0, true)
 			canvas.draw_circle(bow_c, 4.6, Color("#D62848"))
 			canvas.draw_circle(bow_c + Vector2(-1.2, -1.2), 1.6, Color("#FFF7D6"))
 		_:
@@ -252,13 +252,13 @@ static func draw_key_icon(
 
 	# Buff overlay micro-aura dots
 	if has_shield:
-		canvas.draw_arc(bow_c, 16.5, 0.0, TAU, 24, Color("#7EC2E6", 0.80), 2.0, true)
+		canvas.draw_arc(bow_c, 16.5, 0.0, TAU, 48, Color("#7EC2E6", 0.80), 2.0, true)
 	if has_double:
 		canvas.draw_circle(Vector2(28.0, -9.0), 3.6, Color("#54D97D"))
 		canvas.draw_circle(Vector2(36.0, -9.0), 3.6, Color("#54D97D"))
 	if has_midas:
 		canvas.draw_circle(Vector2(14.0, -9.5), 4.0, Color("#FFD24C"))
 	if has_retain:
-		canvas.draw_arc(Vector2(2.0, -8.5), 4.0, 0.0, TAU, 14, Color("#85A8FF"), 1.8, true)
+		canvas.draw_arc(Vector2(2.0, -8.5), 4.0, 0.0, TAU, 28, Color("#85A8FF"), 1.8, true)
 
 	canvas.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

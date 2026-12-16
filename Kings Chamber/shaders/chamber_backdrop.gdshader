@@ -15,12 +15,14 @@ float hash21(vec2 p) {
 
 void fragment() {
 	vec2 uv = UV;
+	float aspect = clamp(SCREEN_PIXEL_SIZE.y / max(SCREEN_PIXEL_SIZE.x, 0.00001), 0.5, 4.0);
+
 	// Base vertical chamber gradient
 	vec3 bg = mix(col_top.rgb, col_mid.rgb, smoothstep(0.0, 0.58, uv.y));
 	bg = mix(bg, col_low.rgb, smoothstep(0.55, 1.0, uv.y));
 
-	// Subtle gothic stone block masonry pattern
-	vec2 brick_uv = vec2(uv.x * 16.0, uv.y * 10.0);
+	// Subtle gothic stone block masonry pattern (aspect-ratio preserving up to 4K & ultrawide)
+	vec2 brick_uv = vec2(uv.x * 9.0 * aspect, uv.y * 10.0);
 	float row = floor(brick_uv.y);
 	brick_uv.x += mod(row, 2.0) * 0.5;
 	vec2 f = fract(brick_uv);
@@ -31,7 +33,7 @@ void fragment() {
 
 	// Vaulted gothic arch shadow framing center doorway
 	vec2 center = vec2(0.5, 0.44);
-	vec2 d = (uv - center) * vec2(1.15, 1.0);
+	vec2 d = (uv - center) * vec2(aspect * 0.647, 1.0);
 	float arch_dist = length(d);
 	float arch_glow = exp(-arch_dist * 2.4) * (0.28 + tension * 0.18);
 	bg += torch_col.rgb * arch_glow * 0.45;
@@ -39,19 +41,19 @@ void fragment() {
 	// Left and right flickering torchlight pools
 	float flick_l = 0.90 + 0.10 * sin(time_sec * 7.3) * cos(time_sec * 3.1);
 	float flick_r = 0.90 + 0.10 * sin(time_sec * 6.7 + 1.4) * cos(time_sec * 4.2);
-	float dist_l = length((uv - vec2(0.24, 0.36)) * vec2(1.4, 1.0));
-	float dist_r = length((uv - vec2(0.76, 0.36)) * vec2(1.4, 1.0));
+	float dist_l = length((uv - vec2(0.24, 0.36)) * vec2(aspect * 0.7875, 1.0));
+	float dist_r = length((uv - vec2(0.76, 0.36)) * vec2(aspect * 0.7875, 1.0));
 	bg += torch_col.rgb * exp(-dist_l * 3.6) * 0.32 * flick_l;
 	bg += torch_col.rgb * exp(-dist_r * 3.6) * 0.32 * flick_r;
 
-	// Floating golden dust motes
+	// Floating golden dust motes (aspect-corrected circular motes at any resolution)
 	for (int i = 0; i < 6; i++) {
 		float fi = float(i);
 		vec2 m_pos = vec2(
 			fract(0.17 * fi + 0.13 + sin(time_sec * (0.12 + fi * 0.02) + fi * 2.1) * 0.08),
 			fract(0.85 - time_sec * (0.025 + fi * 0.006) + fi * 0.27)
 		);
-		float md = length((uv - m_pos) * vec2(1.77, 1.0));
+		float md = length((uv - m_pos) * vec2(aspect, 1.0));
 		float mote = smoothstep(0.012, 0.0, md) * (0.35 + 0.35 * sin(time_sec * 2.5 + fi));
 		bg += vec3(1.0, 0.85, 0.48) * mote;
 	}

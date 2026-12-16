@@ -137,6 +137,25 @@ static func style_secondary_button(
 	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
 
+static func style_option_button(
+	opt: OptionButton,
+	accent: Color = BORDER_GOLD,
+	font_size: int = 13,
+	radius: int = 9,
+	pad_x: int = 12,
+	pad_y: int = 7
+) -> void:
+	style_secondary_button(opt, accent, font_size, radius, pad_x, pad_y)
+	var popup := opt.get_popup()
+	if popup != null:
+		popup.add_theme_stylebox_override("panel", make_panel(BG_OBSIDIAN, accent, 10, 2, 12, 6, 6))
+		popup.add_theme_stylebox_override("hover", make_panel(BG_CARD_HOVER, accent.lightened(0.15), 7, 1, 0, 8, 5))
+		popup.add_theme_font_size_override("font_size", font_size)
+		popup.add_theme_color_override("font_color", TEXT_IVORY)
+		popup.add_theme_color_override("font_hover_color", ACCENT_GOLD)
+		popup.add_theme_color_override("font_disabled_color", TEXT_MUTED)
+
+
 static func style_progress_bar(bar: ProgressBar, fill_col: Color = ACCENT_GOLD) -> void:
 	var bg := make_panel(Color(0.06, 0.04, 0.08, 0.90), BORDER_IRON, 5, 1, 0, 0, 0)
 	var fg := StyleBoxFlat.new()

@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" uid="uid://v17w03r734sp" path="res://weapons/sword.gd" id="1_sword"]
+[ext_resource type="Texture2D" uid="uid://ou0eow5g475l" path="res://Assets/Sprites/Weapons/weapon_sword.png" id="2_sword_tex"]
+
+[node name="SwordEvolved" type="Node2D"]
+script = ExtResource("1_sword")
+weapon_name = "Heaven Sword"
+weapon_id = "weapon_sword"
+is_evolved = true
+icon = ExtResource("2_sword_tex")
+damage = 55.0
+cooldown = 0.9
+swing_arc = 360.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 0.92, 0.35, 1)
+position = Vector2(44, 0)
+rotation = 0.785398
+scale = Vector2(0.068, 0.082)
+texture = ExtResource("2_sword_tex")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+modulate = Color(1, 0.92, 0.35, 1)
+position = Vector2(-44, 0)
+rotation = -2.35619
+scale = Vector2(0.068, 0.082)
+texture = ExtResource("2_sword_tex")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D"]
+polygon = PackedVector2Array(0, 0, 34, -30, 82, -34, 94, 0, 82, 34, 34, 30)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Area2D"]
+polygon = PackedVector2Array(0, 0, -34, -30, -82, -34, -94, 0, -82, 34, -34, 30)

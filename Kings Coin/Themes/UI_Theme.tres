@@ -1,43 +1,67 @@
-[gd_resource type="Theme" load_steps=10 format=3 uid="uid://b26pfekpoe4fs"]
+[gd_resource type="Theme" load_steps=12 format=3 uid="uid://b26pfekpoe4fs"]
 
 [ext_resource type="Texture2D" uid="uid://bwovvyebaplcc" path="res://Themes/Input/boxNormal.png" id="1_3l8vs"]
 [ext_resource type="Texture2D" uid="uid://djrxh5r5us4wu" path="res://Themes/Input/boxSelect.png" id="2_nt3vr"]
+[ext_resource type="Texture2D" uid="uid://u5j8h21bawg5" path="res://Themes/Input/boxHover.png" id="3_hover"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vjnto"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
 texture = ExtResource("1_3l8vs")
-texture_margin_left = 32.0
-texture_margin_top = 37.0
-texture_margin_right = 32.0
-texture_margin_bottom = 37.0
+texture_margin_left = 26.0
+texture_margin_top = 26.0
+texture_margin_right = 26.0
+texture_margin_bottom = 26.0
+modulate_color = Color(0.52, 0.48, 0.5, 0.78)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hixn6"]
-texture = ExtResource("2_nt3vr")
-texture_margin_left = 32.0
-texture_margin_top = 37.0
-texture_margin_right = 32.0
-texture_margin_bottom = 37.0
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+texture = ExtResource("3_hover")
+texture_margin_left = 26.0
+texture_margin_top = 26.0
+texture_margin_right = 26.0
+texture_margin_bottom = 26.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nt3vr"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
 texture = ExtResource("1_3l8vs")
-texture_margin_left = 32.0
-texture_margin_top = 37.0
-texture_margin_right = 32.0
-texture_margin_bottom = 37.0
+texture_margin_left = 26.0
+texture_margin_top = 26.0
+texture_margin_right = 26.0
+texture_margin_bottom = 26.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cqiu8"]
+content_margin_left = 18.0
+content_margin_top = 11.0
+content_margin_right = 18.0
+content_margin_bottom = 9.0
 texture = ExtResource("2_nt3vr")
-texture_margin_left = 32.0
-texture_margin_top = 37.0
-texture_margin_right = 32.0
-texture_margin_bottom = 37.0
+texture_margin_left = 26.0
+texture_margin_top = 26.0
+texture_margin_right = 26.0
+texture_margin_bottom = 26.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o7y8o"]
+content_margin_left = 22.0
+content_margin_top = 20.0
+content_margin_right = 22.0
+content_margin_bottom = 20.0
 texture = ExtResource("2_nt3vr")
-texture_margin_left = 34.89476
-texture_margin_top = 44.644768
-texture_margin_right = 40.539505
-texture_margin_bottom = 39.00003
-region_rect = Rect2(4.000107, -2.7236633, 124.18431, 127.263245)
+texture_margin_left = 32.0
+texture_margin_top = 32.0
+texture_margin_right = 32.0
+texture_margin_bottom = 32.0
+region_rect = Rect2(0, 0, 128, 128)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nt3vr"]
 bg_color = Color(0.18647465, 0.13286501, 0.12467372, 1)
@@ -46,10 +70,21 @@ bg_color = Color(0.18647465, 0.13286501, 0.12467372, 1)
 bg_color = Color(0.23231286, 0.29282802, 0.13829187, 1)
 
 [resource]
+Button/colors/font_color = Color(1, 0.96, 0.88, 1)
+Button/colors/font_disabled_color = Color(0.62, 0.56, 0.54, 0.75)
+Button/colors/font_focus_color = Color(1, 0.96, 0.88, 1)
+Button/colors/font_hover_color = Color(1, 0.88, 0.45, 1)
+Button/colors/font_pressed_color = Color(0.96, 0.78, 0.32, 1)
 Button/styles/disabled = SubResource("StyleBoxTexture_vjnto")
+Button/styles/focus = SubResource("StyleBoxEmpty_focus")
 Button/styles/hover = SubResource("StyleBoxTexture_hixn6")
 Button/styles/normal = SubResource("StyleBoxTexture_nt3vr")
 Button/styles/pressed = SubResource("StyleBoxTexture_cqiu8")
+Label/colors/font_color = Color(1, 0.96, 0.88, 1)
+Label/colors/font_shadow_color = Color(0.06, 0.02, 0.02, 0.85)
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 2
 Panel/styles/panel = SubResource("StyleBoxTexture_o7y8o")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_o7y8o")
 Window/styles/embedded_border = SubResource("StyleBoxFlat_nt3vr")
 Window/styles/embedded_unfocused_border = SubResource("StyleBoxFlat_vjnto")

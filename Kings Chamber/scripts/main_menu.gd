@@ -7,6 +7,7 @@ const BACKDROP_SHADER := preload("res://shaders/chamber_backdrop.gdshader")
 
 var _bg_mat: ShaderMaterial
 var _crest_canvas: Control
+var _card: PanelContainer
 var _time: float = 0.0
 var _orbit_keys: Array[Dictionary] = []
 
@@ -27,7 +28,9 @@ func _ready() -> void:
 		GameData.get_key_def("jesters_trick"),
 	]
 	_build_ui()
+	_update_responsive_layout()
 	_refresh_stats()
+	resized.connect(_update_responsive_layout)
 	GameState.tokens_changed.connect(_on_state_updated)
 	GameState.upgrades_changed.connect(_on_upgrades_updated)
 
@@ -74,16 +77,16 @@ func _build_ui() -> void:
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
 
-	var card := PanelContainer.new()
-	card.custom_minimum_size = Vector2(560, 520)
-	card.add_theme_stylebox_override("panel", UiThemeFactory.make_panel(
+	_card = PanelContainer.new()
+	_card.custom_minimum_size = Vector2(560, 520)
+	_card.add_theme_stylebox_override("panel", UiThemeFactory.make_panel(
 		Color(0.068, 0.052, 0.095, 0.90), UiThemeFactory.BORDER_GOLD, 18, 2, 24, 30, 24
 	))
-	center.add_child(card)
+	center.add_child(_card)
 
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
-	card.add_child(v)
+	_card.add_child(v)
 
 	var crown_lbl := UiThemeFactory.make_label("♛", 34, UiThemeFactory.ACCENT_GOLD, true)
 	crown_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -201,21 +204,35 @@ func _refresh_stats() -> void:
 		_vault_btn.text = "♛  THE KING'S TREASURY  (PERMANENT BUFFS)"
 
 
+func _update_responsive_layout() -> void:
+	if _card == null:
+		return
+	var vp := get_viewport_rect().size
+	if vp.x <= 1.0 or vp.y <= 1.0:
+		return
+	var max_w := maxf(360.0, vp.x - 32.0)
+	var max_h := maxf(360.0, vp.y - 32.0)
+	var target_w := clampf(vp.x * 0.44, minf(480.0, max_w), minf(640.0, max_w))
+	var target_h := clampf(vp.y * 0.72, minf(460.0, max_h), minf(580.0, max_h))
+	_card.custom_minimum_size = Vector2(target_w, target_h)
+
+
 func _draw_menu_art() -> void:
 	var c := _crest_canvas.size * 0.5
-	var rad_x := minf(_crest_canvas.size.x * 0.40, 440.0)
-	var rad_y := minf(_crest_canvas.size.y * 0.38, 250.0)
+	var s := maxf(0.65, minf(_crest_canvas.size.x / 1280.0, _crest_canvas.size.y / 720.0))
+	var rad_x := minf(_crest_canvas.size.x * 0.40, 460.0 * s)
+	var rad_y := minf(_crest_canvas.size.y * 0.39, 270.0 * s)
 
-	# Subtle ornate golden rings behind the menu panel
-	_crest_canvas.draw_arc(c, 310.0, 0.0, TAU, 64, Color(0.85, 0.66, 0.30, 0.14), 2.0, true)
-	_crest_canvas.draw_arc(c, 345.0, 0.0, TAU, 64, Color(0.72, 0.48, 0.96, 0.10), 1.5, true)
+	# Subtle ornate golden rings behind the menu panel (128 segments for crisp 4K curves)
+	_crest_canvas.draw_arc(c, 310.0 * s, 0.0, TAU, 128, Color(0.85, 0.66, 0.30, 0.14), 2.0 * s, true)
+	_crest_canvas.draw_arc(c, 345.0 * s, 0.0, TAU, 128, Color(0.72, 0.48, 0.96, 0.10), 1.5 * s, true)
 
 	# Orbiting procedural ornate keys
 	for i in range(_orbit_keys.size()):
 		var ang := _time * 0.24 + float(i) * (TAU / float(_orbit_keys.size()))
 		var pos := c + Vector2(cos(ang) * rad_x, sin(ang) * rad_y)
 		var rot := ang + PI * 0.5 + sin(_time * 1.6 + float(i)) * 0.12
-		KeyVisual.draw_key_icon(_crest_canvas, pos, 1.35, _orbit_keys[i], _time, rot, i == 0, false)
+		KeyVisual.draw_key_icon(_crest_canvas, pos, 1.35 * s, _orbit_keys[i], _time, rot, i == 0, false)
 
 
 func _open_vault() -> void:

@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://cemqtsafic18p"]
+
+[ext_resource type="Script" uid="uid://bkwyclv5s2kuu" path="res://experience.gd" id="1_om40q"]
+[ext_resource type="Texture2D" uid="uid://bkldf3ydo2g7l" path="res://Assets/Sprite Assets/crawl-tiles Oct-5-2010/crawl-tiles Oct-5-2010/effect/bolt06.png" id="2_83oax"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xp"]
+radius = 8.0
+
+[node name="Experience" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_om40q")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("2_83oax")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_xp")
