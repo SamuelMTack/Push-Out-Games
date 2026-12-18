@@ -3,4 +3,5 @@
 [ext_resource type="Script" uid="uid://djrvrjr6r0l5c" path="res://bug.gd" id="1_g6v7b"]
 
 [node name="Bug" type="Node2D" unique_id=2079659239]
+z_index = 2
 script = ExtResource("1_g6v7b")
