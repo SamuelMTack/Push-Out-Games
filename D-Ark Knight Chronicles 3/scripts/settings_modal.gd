@@ -202,8 +202,63 @@ func _build_ui() -> void:
 
 	body.add_child(HSeparator.new())
 
-	# Audio section
-	body.add_child(UiTheme.make_label("AUDIO & CONTROLS", 12, UiTheme.ACCENT_CYAN, true))
+	# Audio & Soundtrack section
+	body.add_child(UiTheme.make_label("SOUNDTRACK, AUDIO & EFFECTS", 12, UiTheme.ACCENT_CYAN, true))
+
+	var mus_check := CheckButton.new()
+	mus_check.text = "Background Music Enabled"
+	mus_check.button_pressed = GameState.music_enabled
+	mus_check.add_theme_font_size_override("font_size", 14)
+	mus_check.add_theme_color_override("font_color", UiTheme.TEXT_IVORY)
+	mus_check.toggled.connect(func(v: bool) -> void:
+		GameState.music_enabled = v
+		GameState.notify_settings_changed()
+		MusicManager.refresh_music()
+	)
+	body.add_child(mus_check)
+
+	var trk_row := HBoxContainer.new()
+	trk_row.add_theme_constant_override("separation", 10)
+	body.add_child(trk_row)
+	var trk_lbl := UiTheme.make_label("Soundtrack Mode", 14, UiTheme.TEXT_IVORY)
+	trk_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	trk_row.add_child(trk_lbl)
+
+	var trk_opt := OptionButton.new()
+	trk_opt.custom_minimum_size = Vector2(250, 34)
+	var sel_idx: int = 0
+	for i in range(MusicManager.TRACKS.size()):
+		var t: Dictionary = MusicManager.TRACKS[i]
+		trk_opt.add_item(String(t["label"]), i)
+		if String(t["id"]) == GameState.music_mode:
+			sel_idx = i
+	trk_opt.select(sel_idx)
+	UiTheme.style_option_button(trk_opt, UiTheme.BORDER_GOLD, 13)
+	trk_opt.item_selected.connect(func(idx: int) -> void:
+		SfxPlayer.play_ui_click()
+		if idx >= 0 and idx < MusicManager.TRACKS.size():
+			GameState.music_mode = String(MusicManager.TRACKS[idx]["id"])
+			GameState.notify_settings_changed()
+			MusicManager.refresh_music()
+	)
+	trk_row.add_child(trk_opt)
+
+	var mvol_v := VBoxContainer.new()
+	mvol_v.add_theme_constant_override("separation", 4)
+	body.add_child(mvol_v)
+	var mvol_lbl := UiTheme.make_label("Music Volume: %d%%" % int(round(GameState.music_volume * 100.0)), 14, UiTheme.TEXT_SOFT)
+	mvol_v.add_child(mvol_lbl)
+	var mvol_slider := HSlider.new()
+	mvol_slider.min_value = 0.0
+	mvol_slider.max_value = 1.0
+	mvol_slider.step = 0.05
+	mvol_slider.value = GameState.music_volume
+	mvol_slider.value_changed.connect(func(val: float) -> void:
+		GameState.music_volume = val
+		mvol_lbl.text = "Music Volume: %d%%" % int(round(val * 100.0))
+		GameState.notify_settings_changed()
+	)
+	mvol_v.add_child(mvol_slider)
 
 	var snd_check := CheckButton.new()
 	snd_check.text = "Sound Effects Enabled"
@@ -234,6 +289,18 @@ func _build_ui() -> void:
 		GameState.notify_settings_changed()
 	)
 	vol_v.add_child(vol_slider)
+
+	var shake_check := CheckButton.new()
+	shake_check.text = "Reduce Combat Screen Shake"
+	shake_check.button_pressed = GameState.reduce_shake
+	shake_check.add_theme_font_size_override("font_size", 14)
+	shake_check.add_theme_color_override("font_color", UiTheme.TEXT_IVORY)
+	shake_check.toggled.connect(func(v: bool) -> void:
+		GameState.reduce_shake = v
+		GameState.notify_settings_changed()
+		SfxPlayer.play_ui_click()
+	)
+	body.add_child(shake_check)
 
 	var ctrl_hint := UiTheme.make_label(
 		"Keybinds: [D] Key = Substitute Click (Skill Surge / Knight Strike / D-Ark Overdrive!)  •  [F11] or [Alt+Enter] = Fullscreen  •  [Esc] = Settings",

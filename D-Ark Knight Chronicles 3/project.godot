@@ -23,6 +23,7 @@ boot_splash/minimum_display_time=1500
 
 GameState="*res://scripts/game_state.gd"
 SfxPlayer="*res://scripts/sfx_player.gd"
+MusicManager="*res://scripts/music_manager.gd"
 
 [display]
 

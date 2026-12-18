@@ -16,6 +16,7 @@ const SKILL_ORDER: Array[String] = [
 	"forging",
 	"brewcraft",
 	"artificing",
+	"enchanting",
 ]
 
 const COMBAT_SKILLS: Array[String] = [
@@ -32,6 +33,7 @@ const EQUIP_SLOTS: Array[String] = [
 	"cuirass",
 	"signet",
 	"medallion",
+	"glyph",
 ]
 
 const SKILLS: Dictionary = {
@@ -90,6 +92,14 @@ const SKILLS: Dictionary = {
 		"short": "ART",
 		"verb": "Inscribing",
 		"desc": "Inscribe excavated crystals into Signet Rings and Medallions for permanent power.",
+	},
+	"enchanting": {
+		"name": "Enchanting",
+		"category": "artisan",
+		"color": Color("#5EE8FA"),
+		"short": "ENC",
+		"verb": "Channeling",
+		"desc": "Imbue arcane essence into [D] Keycap Glyphs that amplify Keystrikes, Crits, and Overdrive.",
 	},
 	"precision": {
 		"name": "Precision",
@@ -385,6 +395,77 @@ const ITEMS: Dictionary = {
 		"name": "Solaris Ark Medallion", "cat": "equipment", "slot": "medallion", "value": 15600, "color": Color("#FF96EA"),
 		"atk": 118, "str": 128, "def": 100, "dr": 0.12, "hp_bonus": 450, "skill_speed": 0.15, "click_bonus": 156,
 	},
+
+	# --- Enchanting [D] Keycap Glyphs (7th Equipment Slot: glyph) ---
+	"glyph_spark": {
+		"name": "Spark [D] Glyph", "cat": "equipment", "slot": "glyph", "value": 240, "color": Color("#5EE8FA"),
+		"click_bonus": 14, "overdrive_mult": 0.12, "desc": "+12% D-Ark Overdrive charge speed",
+	},
+	"glyph_tempest": {
+		"name": "Tempest [D] Glyph", "cat": "equipment", "slot": "glyph", "value": 640, "color": Color("#6B9AF7"),
+		"atk": 18, "str": 20, "click_bonus": 28, "crit_bonus": 0.08, "desc": "+8% Keystrike Crit chance",
+	},
+	"glyph_gilded": {
+		"name": "Gilded Fortune Glyph", "cat": "equipment", "slot": "glyph", "value": 1480, "color": Color("#FFD55E"),
+		"click_bonus": 42, "gold_mult": 0.25, "overdrive_mult": 0.16, "desc": "+25% Coin & +16% Overdrive rate",
+	},
+	"glyph_vampiric": {
+		"name": "Sanguine Siphon Glyph", "cat": "equipment", "slot": "glyph", "value": 3100, "color": Color("#F5506F"),
+		"str": 44, "hp_bonus": 160, "click_bonus": 68, "od_heal": 0.06, "desc": "Overdrive heals +6% Max HP!",
+	},
+	"glyph_astral": {
+		"name": "Astral Rhythm Glyph", "cat": "equipment", "slot": "glyph", "value": 6400, "color": Color("#66E8FA"),
+		"atk": 65, "def": 55, "skill_speed": 0.18, "click_bonus": 108, "overdrive_mult": 0.22,
+	},
+	"glyph_solaris": {
+		"name": "Solaris Overlord Glyph", "cat": "equipment", "slot": "glyph", "value": 13800, "color": Color("#FFB84D"),
+		"atk": 95, "str": 115, "click_bonus": 175, "crit_bonus": 0.14, "overdrive_mult": 0.30,
+	},
+	"glyph_eternal_matrix": {
+		"name": "Eternal D-Ark Matrix", "cat": "equipment", "slot": "glyph", "value": 32000, "color": Color("#DE6BFF"),
+		"atk": 145, "str": 165, "def": 135, "dr": 0.10, "hp_bonus": 380, "skill_speed": 0.18,
+		"click_bonus": 280, "crit_bonus": 0.18, "overdrive_mult": 0.40, "od_heal": 0.08,
+	},
+
+	# --- Exclusive Dungeon Relics ---
+	"lich_frostblade": {
+		"name": "Ashen Lich's Frostblade", "cat": "equipment", "slot": "blade", "value": 1950, "color": Color("#75E2FF"),
+		"req_precision": 25, "atk": 68, "str": 76, "speed": 1.85, "click_bonus": 42,
+	},
+	"molten_bastion": {
+		"name": "Molten Warden's Bastion", "cat": "equipment", "slot": "bastion", "value": 4600, "color": Color("#FF7D3B"),
+		"req_fortitude": 45, "def": 122, "dr": 0.15, "hp_bonus": 260, "click_bonus": 36,
+	},
+	"malakor_signet": {
+		"name": "Malakor's Crimson Signet", "cat": "equipment", "slot": "signet", "value": 8200, "color": Color("#F5385A"),
+		"atk": 78, "str": 88, "hp_bonus": 210, "click_bonus": 96, "od_heal": 0.05,
+	},
+	"eclipse_cuirass": {
+		"name": "Eclipse Archon Cuirass", "cat": "equipment", "slot": "cuirass", "value": 24000, "color": Color("#C26BFF"),
+		"req_fortitude": 78, "def": 315, "dr": 0.25, "hp_bonus": 660, "str": 55, "click_bonus": 140,
+	},
+
+	# --- Openable Dungeon Treasure Chests ---
+	"chest_ashen": {
+		"name": "Ashen Vault Chest", "cat": "chest", "value": 450, "color": Color("#9EC8D9"),
+		"desc": "Open in Vault for Coin, Crystals, Tonics & rare Lich's Frostblade!",
+		"chest_tier": 1,
+	},
+	"chest_foundry": {
+		"name": "Foundry Reliquary", "cat": "chest", "value": 1200, "color": Color("#FF9A4D"),
+		"desc": "Open in Vault for Ingots, Crystals & rare Molten Bastion!",
+		"chest_tier": 2,
+	},
+	"chest_crimson": {
+		"name": "Crimson Nightmare Coffer", "cat": "chest", "value": 2900, "color": Color("#F54B6E"),
+		"desc": "Open in Vault for High-Tier Rations, Shards & Malakor's Signet!",
+		"chest_tier": 3,
+	},
+	"chest_eclipse": {
+		"name": "Eclipse Sovereign Chest", "cat": "chest", "value": 7200, "color": Color("#D473FF"),
+		"desc": "Open in Vault for Solaris Loot, Overdrive Elixirs & Eclipse Cuirass!",
+		"chest_tier": 4,
+	},
 }
 
 # ==============================================================================
@@ -494,6 +575,15 @@ const SKILL_ACTIONS: Dictionary = {
 		{"id": "art_verdantite", "name": "Verdantite Heart Medallion", "level": 54, "xp": 540, "time": 4.5, "inputs": {"orichalcum_ingot": 2, "verdantite_crystal": 1, "amberbark_timber": 2}, "output": "verdantite_medallion", "qty": 1, "accent": Color("#3CE080")},
 		{"id": "art_starprism", "name": "Starprism Vanguard Medallion", "level": 72, "xp": 1040, "time": 5.3, "inputs": {"astralium_ingot": 3, "starprism_crystal": 1, "shadowbark_timber": 2}, "output": "starprism_medallion", "qty": 1, "accent": Color("#D9F8FF")},
 		{"id": "art_solaris_ark", "name": "Solaris Ark Medallion", "level": 88, "xp": 2350, "time": 6.2, "inputs": {"solaris_ingot": 3, "starprism_crystal": 2, "starwood_timber": 3, "wyrm_scale": 2}, "output": "solaris_ark_relic", "qty": 1, "accent": Color("#FF96EA")},
+	],
+	"enchanting": [
+		{"id": "enc_spark", "name": "Spark [D] Glyph", "level": 1, "xp": 48, "time": 2.6, "inputs": {"pine_timber": 2, "shadow_essence": 1}, "output": "glyph_spark", "qty": 1, "accent": Color("#5EE8FA")},
+		{"id": "enc_tempest", "name": "Tempest [D] Glyph", "level": 16, "xp": 115, "time": 3.2, "inputs": {"birch_timber": 2, "tideglass_crystal": 1, "shadow_essence": 2}, "output": "glyph_tempest", "qty": 1, "accent": Color("#6B9AF7")},
+		{"id": "enc_gilded", "name": "Gilded Fortune Glyph", "level": 32, "xp": 245, "time": 3.8, "inputs": {"cedar_timber": 3, "sunstone_crystal": 2, "shadow_essence": 3}, "output": "glyph_gilded", "qty": 1, "accent": Color("#FFD55E")},
+		{"id": "enc_vampiric", "name": "Sanguine Siphon Glyph", "level": 48, "xp": 470, "time": 4.5, "inputs": {"bloodstone_crystal": 1, "ironwood_timber": 3, "shadow_essence": 4}, "output": "glyph_vampiric", "qty": 1, "accent": Color("#F5506F")},
+		{"id": "enc_astral", "name": "Astral Rhythm Glyph", "level": 64, "xp": 890, "time": 5.2, "inputs": {"astralium_ingot": 2, "verdantite_crystal": 1, "umbral_shard": 1}, "output": "glyph_astral", "qty": 1, "accent": Color("#66E8FA")},
+		{"id": "enc_solaris", "name": "Solaris Overlord Glyph", "level": 78, "xp": 1650, "time": 5.8, "inputs": {"solaris_ingot": 2, "starprism_crystal": 1, "umbral_shard": 2}, "output": "glyph_solaris", "qty": 1, "accent": Color("#FFB84D")},
+		{"id": "enc_eternal", "name": "Eternal D-Ark Matrix", "level": 92, "xp": 3400, "time": 6.8, "inputs": {"solaris_ingot": 3, "starprism_crystal": 2, "starwood_timber": 3, "umbral_shard": 4}, "output": "glyph_eternal_matrix", "qty": 1, "accent": Color("#DE6BFF")},
 	],
 }
 
@@ -933,6 +1023,237 @@ static func get_upgrade_cost(upg_id: String, current_level: int) -> int:
 	if def.is_empty():
 		return 999999999
 	return int(round(float(def["base_cost"]) * pow(float(def["cost_mult"]), float(current_level))))
+
+
+# ==============================================================================
+# 4 MULTI-WAVE GAUNTLET DUNGEONS & CHEST LOOT TABLES
+# ==============================================================================
+const DUNGEONS: Array[Dictionary] = [
+	{
+		"id": "catacombs_ash",
+		"name": "Catacombs of Ash",
+		"tier": "Threat 24",
+		"bg_top": Color("#17232B"),
+		"bg_bot": Color("#090E14"),
+		"chest_item": "chest_ashen",
+		"accent": Color("#75E2FF"),
+		"waves": [
+			{"zone": "outskirts", "monster": "bone_raider"},
+			{"zone": "outskirts", "monster": "ashen_direhound"},
+			{"zone": "quarry", "monster": "dusk_wing"},
+			{"zone": "quarry", "monster": "hollow_excavator"},
+		],
+		"boss": {
+			"id": "boss_ashen_lich", "name": "Ashen Lich Lord", "cb": 30, "hp": 520, "max_hit": 46, "interval": 2.2,
+			"acc": 122, "eva": 96, "xp": 780, "gold_min": 420, "gold_max": 680,
+			"shape": "mage", "col": Color("#63D9F5"), "accent": Color("#FFD652"),
+			"drops": [
+				{"item": "chest_ashen", "chance": 1.0, "min": 1, "max": 1},
+				{"item": "shadow_essence", "chance": 1.0, "min": 4, "max": 8},
+			],
+		},
+	},
+	{
+		"id": "sunken_foundry",
+		"name": "The Sunken Foundry",
+		"tier": "Threat 48",
+		"bg_top": Color("#2E1914"),
+		"bg_bot": Color("#120908"),
+		"chest_item": "chest_foundry",
+		"accent": Color("#FF9A4D"),
+		"waves": [
+			{"zone": "quarry", "monster": "basalt_construct"},
+			{"zone": "mire", "monster": "blight_weaver"},
+			{"zone": "mire", "monster": "fen_brute"},
+			{"zone": "mire", "monster": "thorn_hexer"},
+			{"zone": "bastion", "monster": "dread_lancer"},
+		],
+		"boss": {
+			"id": "boss_molten_warden", "name": "Molten Forge Warden", "cb": 54, "hp": 1480, "max_hit": 108, "interval": 2.3,
+			"acc": 270, "eva": 215, "xp": 2400, "gold_min": 1400, "gold_max": 2200,
+			"shape": "golem", "col": Color("#F0653B"), "accent": Color("#FFE066"),
+			"drops": [
+				{"item": "chest_foundry", "chance": 1.0, "min": 1, "max": 1},
+				{"item": "orichalcum_ingot", "chance": 1.0, "min": 3, "max": 6},
+			],
+		},
+	},
+	{
+		"id": "spire_nightmares",
+		"name": "Spire of Nightmares",
+		"tier": "Threat 72",
+		"bg_top": Color("#29132B"),
+		"bg_bot": Color("#0E0612"),
+		"chest_item": "chest_crimson",
+		"accent": Color("#F54B6E"),
+		"waves": [
+			{"zone": "bastion", "monster": "dread_lancer"},
+			{"zone": "bastion", "monster": "spire_gargoyle"},
+			{"zone": "bastion", "monster": "crimson_warlock"},
+			{"zone": "cinderpeak", "monster": "ember_drake"},
+			{"zone": "cinderpeak", "monster": "ash_wyvern"},
+		],
+		"boss": {
+			"id": "boss_malakor", "name": "Arch-Vampire Malakor", "cb": 78, "hp": 3200, "max_hit": 215, "interval": 1.9,
+			"acc": 510, "eva": 405, "xp": 6600, "gold_min": 4200, "gold_max": 6600,
+			"shape": "knight", "col": Color("#E02E52"), "accent": Color("#C97EFF"),
+			"drops": [
+				{"item": "chest_crimson", "chance": 1.0, "min": 1, "max": 1},
+				{"item": "umbral_shard", "chance": 1.0, "min": 3, "max": 5},
+			],
+		},
+	},
+	{
+		"id": "eclipse_throne",
+		"name": "Throne of the D-Ark Eclipse",
+		"tier": "Threat 96+",
+		"bg_top": Color("#1D0E36"),
+		"bg_bot": Color("#07040F"),
+		"chest_item": "chest_eclipse",
+		"accent": Color("#DE6BFF"),
+		"waves": [
+			{"zone": "cinderpeak", "monster": "solaris_wyrm"},
+			{"zone": "dark_sanctum", "monster": "umbral_warden"},
+			{"zone": "dark_sanctum", "monster": "sovereign_shade"},
+			{"zone": "dark_sanctum", "monster": "umbral_warden"},
+			{"zone": "dark_sanctum", "monster": "sovereign_shade"},
+		],
+		"boss": {
+			"id": "boss_eclipse_archon", "name": "Eclipse Archon", "cb": 104, "hp": 9600, "max_hit": 440, "interval": 1.75,
+			"acc": 890, "eva": 720, "xp": 28000, "gold_min": 22000, "gold_max": 34000,
+			"shape": "boss", "col": Color("#C96BFF"), "accent": Color("#5EE8FA"),
+			"drops": [
+				{"item": "chest_eclipse", "chance": 1.0, "min": 1, "max": 2},
+				{"item": "umbral_shard", "chance": 1.0, "min": 6, "max": 12},
+			],
+		},
+	},
+]
+
+const CHEST_LOOT_TABLES: Dictionary = {
+	"chest_ashen": {
+		"coin_min": 320, "coin_max": 640,
+		"rolls": [
+			{"item": "iron_ingot", "weight": 30, "min": 3, "max": 6},
+			{"item": "tideglass_crystal", "weight": 22, "min": 1, "max": 2},
+			{"item": "ration_carp", "weight": 26, "min": 4, "max": 8},
+			{"item": "tonic_berserker", "weight": 14, "min": 1, "max": 2},
+			{"item": "lich_frostblade", "weight": 12, "min": 1, "max": 1},
+		],
+	},
+	"chest_foundry": {
+		"coin_min": 950, "coin_max": 1850,
+		"rolls": [
+			{"item": "cobalt_ingot", "weight": 28, "min": 3, "max": 6},
+			{"item": "bloodstone_crystal", "weight": 22, "min": 1, "max": 2},
+			{"item": "ration_crab", "weight": 24, "min": 4, "max": 8},
+			{"item": "tonic_ironhide", "weight": 16, "min": 1, "max": 2},
+			{"item": "molten_bastion", "weight": 12, "min": 1, "max": 1},
+		],
+	},
+	"chest_crimson": {
+		"coin_min": 2600, "coin_max": 4800,
+		"rolls": [
+			{"item": "astralium_ingot", "weight": 26, "min": 2, "max": 5},
+			{"item": "verdantite_crystal", "weight": 22, "min": 1, "max": 3},
+			{"item": "ration_eel", "weight": 24, "min": 4, "max": 8},
+			{"item": "tonic_dsurge", "weight": 16, "min": 1, "max": 2},
+			{"item": "malakor_signet", "weight": 12, "min": 1, "max": 1},
+		],
+	},
+	"chest_eclipse": {
+		"coin_min": 7500, "coin_max": 14000,
+		"rolls": [
+			{"item": "solaris_ingot", "weight": 26, "min": 2, "max": 5},
+			{"item": "starprism_crystal", "weight": 22, "min": 2, "max": 4},
+			{"item": "ration_leviathan", "weight": 22, "min": 5, "max": 9},
+			{"item": "tonic_ark_overdrive", "weight": 18, "min": 2, "max": 3},
+			{"item": "eclipse_cuirass", "weight": 12, "min": 1, "max": 1},
+		],
+	},
+}
+
+# ==============================================================================
+# 10 COLLECTIBLE COMPANIONS (PASSIVE BONUSES + LIVE STAGE PET!)
+# ==============================================================================
+const COMPANIONS: Array[Dictionary] = [
+	{"id": "pet_mossling", "name": "Mossling Sprite", "source": "forestry", "col": Color("#54D484"), "bonus_desc": "+12% Forestry Speed & Yield"},
+	{"id": "pet_pebble", "name": "Pebble Construct", "source": "quarrying", "col": Color("#8CA6C7"), "bonus_desc": "+15% Crystal Excavation Chance"},
+	{"id": "pet_otter", "name": "Tidebound Otter", "source": "angling", "col": Color("#48CBE8"), "bonus_desc": "+15% Double Catch Chance"},
+	{"id": "pet_emberfox", "name": "Ember Hearth Fox", "source": "provisioning", "col": Color("#F59842"), "bonus_desc": "+15% Battle Ration Healing"},
+	{"id": "pet_sparkimp", "name": "Anvil Spark Imp", "source": "forging", "col": Color("#E06D4A"), "bonus_desc": "+12% Forging & Artificing Preservation"},
+	{"id": "pet_owl", "name": "Alembic Owl", "source": "brewcraft", "col": Color("#BA6EFF"), "bonus_desc": "+25% Tonic Charges when quaffed"},
+	{"id": "pet_beetle", "name": "Starprism Beetle", "source": "artificing", "col": Color("#F2CB4E"), "bonus_desc": "+15% Artificing & Enchanting XP"},
+	{"id": "pet_hound", "name": "Shadow Direpup", "source": "combat", "col": Color("#F2685C"), "bonus_desc": "+12% Knight Weapon Max Hit"},
+	{"id": "pet_mimic", "name": "Gilded Vault Mimic", "source": "dungeon", "col": Color("#FFD55E"), "bonus_desc": "+25% Coin from all Foes & Chests"},
+	{"id": "pet_miniknight", "name": "Mini D-Ark Squire", "source": "clicker", "col": Color("#5EE8FA"), "bonus_desc": "+25% [D] Keystrike Dmg & Overdrive Rate"},
+]
+
+# ==============================================================================
+# 20 CHRONICLE ACHIEVEMENTS (+2% GLOBAL XP PER UNLOCK + CLAIMABLE REWARDS)
+# ==============================================================================
+const ACHIEVEMENTS: Array[Dictionary] = [
+	{"id": "ach_first_d", "name": "The First Keystrike", "desc": "Press [D] or Click 25 times.", "stat": "total_clicks", "target": 25, "reward_coin": 150},
+	{"id": "ach_d_enthusiast", "name": "Infamous 'D' Devotee", "desc": "Press the [D] Key 250 times.", "stat": "total_d_presses", "target": 250, "reward_coin": 600},
+	{"id": "ach_d_legend", "name": "Grandmaster of the [D] Key", "desc": "Press the [D] Key 2,500 times.", "stat": "total_d_presses", "target": 2500, "reward_coin": 4500},
+	{"id": "ach_chain_25", "name": "Combo Momentum", "desc": "Reach a 25× D-CHAIN streak.", "stat": "best_d_chain", "target": 25, "reward_coin": 350},
+	{"id": "ach_chain_100", "name": "Unstoppable Cadence", "desc": "Reach a 100× D-CHAIN streak.", "stat": "best_d_chain", "target": 100, "reward_coin": 2500},
+	{"id": "ach_od_5", "name": "Spark of the Ark", "desc": "Unleash 5 D-Ark Overdrives.", "stat": "overdrives_triggered", "target": 5, "reward_coin": 400},
+	{"id": "ach_od_50", "name": "Tempest Unbound", "desc": "Unleash 50 D-Ark Overdrives.", "stat": "overdrives_triggered", "target": 50, "reward_coin": 3800},
+	{"id": "ach_act_50", "name": "Diligent Artisan", "desc": "Complete 50 gathering or crafting cycles.", "stat": "actions_completed", "target": 50, "reward_coin": 300},
+	{"id": "ach_act_500", "name": "Citadel Provider", "desc": "Complete 500 gathering or crafting cycles.", "stat": "actions_completed", "target": 500, "reward_coin": 2400},
+	{"id": "ach_slay_10", "name": "First Blood", "desc": "Vanquish 10 realm monsters.", "stat": "monsters_slain", "target": 10, "reward_coin": 280},
+	{"id": "ach_slay_100", "name": "Vanguard Slayer", "desc": "Vanquish 100 realm monsters.", "stat": "monsters_slain", "target": 100, "reward_coin": 2200},
+	{"id": "ach_slay_1000", "name": "Scourge of Shadows", "desc": "Vanquish 1,000 realm monsters.", "stat": "monsters_slain", "target": 1000, "reward_coin": 15000},
+	{"id": "ach_dungeon_1", "name": "Catacomb Conqueror", "desc": "Clear your first Multi-Wave Dungeon.", "stat": "dungeons_cleared", "target": 1, "reward_coin": 1200},
+	{"id": "ach_dungeon_10", "name": "Gauntlet Champion", "desc": "Clear 10 Multi-Wave Dungeons.", "stat": "dungeons_cleared", "target": 10, "reward_coin": 9500},
+	{"id": "ach_chests_5", "name": "Relic Hunter", "desc": "Open 5 Dungeon Treasure Chests.", "stat": "chests_opened", "target": 5, "reward_coin": 2800},
+	{"id": "ach_tot_50", "name": "Rising Squire", "desc": "Reach Total Skill Level 50.", "stat": "total_level", "target": 50, "reward_coin": 600},
+	{"id": "ach_tot_200", "name": "Seasoned D-Ark Knight", "desc": "Reach Total Skill Level 200.", "stat": "total_level", "target": 200, "reward_coin": 4200},
+	{"id": "ach_tot_500", "name": "Paragon of the Citadel", "desc": "Reach Total Skill Level 500.", "stat": "total_level", "target": 500, "reward_coin": 20000},
+	{"id": "ach_coin_10k", "name": "Merchant's Hoard", "desc": "Earn 10,000 lifetime Coin.", "stat": "total_gold_earned", "target": 10000, "reward_coin": 1500},
+	{"id": "ach_pet_3", "name": "Menagerie Keeper", "desc": "Befriend 3 different Companions.", "stat": "companions_count", "target": 3, "reward_coin": 3500},
+]
+
+# ==============================================================================
+# D-ARK ASCENSION PERMANENT PRESTIGE BLESSINGS (ASTRAL CROWNS)
+# ==============================================================================
+const ASCENSION_BLESSINGS: Array[Dictionary] = [
+	{"id": "asc_xp", "name": "Eternal Wisdom", "max_level": 10, "base_cost": 1, "cost_step": 1, "accent": Color("#5EE8FA"), "desc": "+25% XP across all 12 Disciplines permanently."},
+	{"id": "asc_coin", "name": "Sovereign Treasury", "max_level": 10, "base_cost": 1, "cost_step": 1, "accent": Color("#FFD55E"), "desc": "+30% Coin from Foes, Chests, and Sales permanently."},
+	{"id": "asc_dkey", "name": "Mythic [D] Resonance", "max_level": 10, "base_cost": 2, "cost_step": 1, "accent": Color("#DE6BFF"), "desc": "+35% [D] Keystrike Damage, Skill Surge & Overdrive burst."},
+	{"id": "asc_speed", "name": "Chronos Forge", "max_level": 6, "base_cost": 2, "cost_step": 2, "accent": Color("#54D484"), "desc": "-8% Gathering & Artisan cycle duration permanently."},
+	{"id": "asc_vital", "name": "Immortal Vanguard", "max_level": 8, "base_cost": 2, "cost_step": 1, "accent": Color("#F2685C"), "desc": "+20% Max Health & +12% Knight Weapon Damage permanently."},
+	{"id": "asc_starter", "name": "Royal Inheritance", "max_level": 3, "base_cost": 3, "cost_step": 3, "accent": Color("#FFB84D"), "desc": "Begin Ascended runs with Starter Armor, Rations & +1,500 Coin per rank."},
+]
+
+
+static func get_dungeon(dungeon_id: String) -> Dictionary:
+	for d in DUNGEONS:
+		if String(d["id"]) == dungeon_id:
+			return d
+	return {}
+
+
+static func get_companion(pet_id: String) -> Dictionary:
+	for c in COMPANIONS:
+		if String(c["id"]) == pet_id:
+			return c
+	return {}
+
+
+static func get_blessing(bid: String) -> Dictionary:
+	for b in ASCENSION_BLESSINGS:
+		if String(b["id"]) == bid:
+			return b
+	return {}
+
+
+static func get_blessing_cost(bid: String, cur_rank: int) -> int:
+	var def: Dictionary = get_blessing(bid)
+	if def.is_empty():
+		return 999
+	return int(def["base_cost"]) + cur_rank * int(def["cost_step"])
 
 
 static func format_number(n: float) -> String:
