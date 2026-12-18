@@ -780,7 +780,9 @@ func start_combat(zone_id: String, monster_id: String) -> void:
 	var mon: Dictionary = GameData.get_monster(zone_id, monster_id)
 	if mon.is_empty():
 		return
-	stop_skill()
+	active_skill_id = ""
+	active_action_id = ""
+	skill_progress = 0.0
 	in_dungeon = false
 	active_dungeon_id = ""
 	dungeon_wave_index = 0
@@ -804,7 +806,9 @@ func start_dungeon(dungeon_id: String) -> void:
 	var dung: Dictionary = GameData.get_dungeon(dungeon_id)
 	if dung.is_empty():
 		return
-	stop_skill()
+	active_skill_id = ""
+	active_action_id = ""
+	skill_progress = 0.0
 	in_combat = true
 	in_dungeon = true
 	active_dungeon_id = dungeon_id

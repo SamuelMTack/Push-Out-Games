@@ -1,7 +1,7 @@
 extends Node
 ## Adaptive Dual-Deck Crossfading Soundtrack Manager for D-Ark Knight Chronicles 3.
 ## Dynamically crossfades between Sanctuary, Guild Hearth, Vanguard Battle, and Boss themes
-## (or locks to a player-selected track in Settings) with seamless WAV looping.
+## (or locks to a player-selected track in Settings) with format-safe seamless WAV looping.
 
 const TRACKS := [
 	{"id": "auto", "label": "Dynamic Adaptive Soundtrack", "path": ""},
@@ -15,9 +15,12 @@ const CROSSFADE_SEC := 1.15
 
 var _deck_a: AudioStreamPlayer
 var _deck_b: AudioStreamPlayer
+var _deck_a_track: String = ""
+var _deck_b_track: String = ""
 var _active_is_a: bool = true
 var _current_track_id: String = ""
 var _fade_t: float = 1.0
+var _eval_pending: bool = false
 var _streams: Dictionary = {}
 
 
@@ -39,31 +42,45 @@ func _ready() -> void:
 		var res: Resource = load(path)
 		if res is AudioStreamWAV:
 			var wav: AudioStreamWAV = (res as AudioStreamWAV).duplicate()
-			wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
-			wav.loop_begin = 0
-			var bpf: int = (2 if wav.format == AudioStreamWAV.FORMAT_16_BITS else 1) * (2 if wav.stereo else 1)
-			wav.loop_end = int(floor(float(wav.data.size()) / float(maxi(1, bpf))))
+			# Use get_length() * mix_rate so loop_end is exact for ALL formats
+			# (8-bit PCM, 16-bit PCM, IMA-ADPCM, and Godot 4.4+ QOA compression).
+			var total_frames: int = maxi(1, int(round(wav.get_length() * float(wav.mix_rate))))
+			if wav.loop_mode != AudioStreamWAV.LOOP_FORWARD or wav.loop_end <= 0:
+				wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+				wav.loop_begin = 0
+				wav.loop_end = total_frames
 			_streams[String(t["id"])] = wav
 		elif res is AudioStream:
 			_streams[String(t["id"])] = res
 
-	GameState.state_changed.connect(_evaluate_track)
+	GameState.state_changed.connect(_schedule_evaluate)
 	GameState.settings_changed.connect(_sync_volumes)
-	call_deferred("_evaluate_track")
+	_schedule_evaluate()
 
 
 func _exit_tree() -> void:
-	if GameState.state_changed.is_connected(_evaluate_track):
-		GameState.state_changed.disconnect(_evaluate_track)
+	if GameState.state_changed.is_connected(_schedule_evaluate):
+		GameState.state_changed.disconnect(_schedule_evaluate)
 	if GameState.settings_changed.is_connected(_sync_volumes):
 		GameState.settings_changed.disconnect(_sync_volumes)
 
 
+func _schedule_evaluate() -> void:
+	if _eval_pending:
+		return
+	_eval_pending = true
+	call_deferred("_evaluate_track")
+
+
 func _loop_deck(deck: AudioStreamPlayer) -> void:
-	if deck != null and deck.stream != null and GameState.music_enabled:
-		var is_cur: bool = (deck == _deck_a and _active_is_a) or (deck == _deck_b and not _active_is_a)
-		if is_cur:
-			deck.play()
+	if deck == null or deck.stream == null or not GameState.music_enabled:
+		return
+	# Safety fallback only for non-natively-looping streams
+	if deck.stream is AudioStreamWAV and (deck.stream as AudioStreamWAV).loop_mode != AudioStreamWAV.LOOP_DISABLED:
+		return
+	var is_cur: bool = (deck == _deck_a and _active_is_a) or (deck == _deck_b and not _active_is_a)
+	if is_cur and GameState.music_volume > 0.005:
+		deck.play()
 
 
 func _process(delta: float) -> void:
@@ -79,11 +96,12 @@ func _process(delta: float) -> void:
 
 
 func refresh_music() -> void:
-	_evaluate_track()
+	_schedule_evaluate()
 	_sync_volumes()
 
 
 func _evaluate_track() -> void:
+	_eval_pending = false
 	if DisplayServer.get_name() == "headless":
 		return
 	var desired: String = _pick_desired_track_id()
@@ -111,11 +129,29 @@ func _pick_desired_track_id() -> String:
 func _crossfade_to(track_id: String) -> void:
 	if not _streams.has(track_id):
 		return
+	var prev_id: String = _current_track_id
 	_current_track_id = track_id
+
+	# If the fading-out deck is already playing this exact track, reverse the crossfade
+	# seamlessly instead of restarting the song from 0:00!
+	var other_deck: AudioStreamPlayer = _deck_b if _active_is_a else _deck_a
+	var other_track: String = _deck_b_track if _active_is_a else _deck_a_track
+	if other_deck.playing and other_track == track_id:
+		_active_is_a = not _active_is_a
+		_fade_t = clampf(1.0 - _fade_t, 0.0, 1.0)
+		_apply_deck_volumes()
+		return
+
 	_active_is_a = not _active_is_a
 	var next_deck: AudioStreamPlayer = _deck_a if _active_is_a else _deck_b
+	if _active_is_a:
+		_deck_a_track = track_id
+	else:
+		_deck_b_track = track_id
+
 	next_deck.stream = _streams[track_id]
-	_fade_t = 0.0
+	# First track fades in smoothly; subsequent tracks crossfade from old deck
+	_fade_t = 0.0 if not prev_id.is_empty() else 0.15
 	if GameState.music_enabled and GameState.music_volume > 0.005:
 		next_deck.play()
 	_apply_deck_volumes()
@@ -139,7 +175,8 @@ func _apply_deck_volumes() -> void:
 	var active_deck: AudioStreamPlayer = _deck_a if _active_is_a else _deck_b
 	var old_deck: AudioStreamPlayer = _deck_b if _active_is_a else _deck_a
 
-	var v_in: float = base_vol * _fade_t
-	var v_out: float = base_vol * (1.0 - _fade_t)
+	# Equal-power crossfade curves prevent volume dips between tracks
+	var v_in: float = base_vol * sin(_fade_t * PI * 0.5)
+	var v_out: float = base_vol * cos(_fade_t * PI * 0.5)
 	active_deck.volume_db = -80.0 if v_in <= 0.004 else linear_to_db(clampf(v_in, 0.004, 1.0))
-	old_deck.volume_db = -80.0 if v_out <= 0.004 else linear_to_db(clampf(v_out, 0.004, 1.0))
+	old_deck.volume_db = -80.0 if (v_out <= 0.004 or not old_deck.playing) else linear_to_db(clampf(v_out, 0.004, 1.0))

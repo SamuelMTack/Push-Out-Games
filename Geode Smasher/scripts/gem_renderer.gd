@@ -78,8 +78,8 @@ static func draw_gem(
 		_draw_crescent_shape(canvas, center, radius, p_col, s_col, h_col, g_col, special, is_prismatic, time_sec, ldir, alpha, rotation_rad)
 	else:
 		var geom := _build_faceted_shape(shape_id)
-		var outer_pts: PackedVector2Array = _transform_pts(geom["outer"], center, radius, rotation_rad)
-		var table_pts: PackedVector2Array = _transform_pts(geom["table"], center, radius, rotation_rad)
+		var outer_pts: PackedVector2Array = _transform_pts(geom["outer"] as PackedVector2Array, center, radius, rotation_rad)
+		var table_pts: PackedVector2Array = _transform_pts(geom["table"] as PackedVector2Array, center, radius, rotation_rad)
 		var outer_n: int = outer_pts.size()
 		var table_n: int = table_pts.size()
 
@@ -355,9 +355,9 @@ static func _draw_crescent_shape(
 	var segs: int = 12
 	var start_a: float = -2.25
 	var end_a: float = 2.25
-	var outer_arc: Array[Vector2] = []
-	var inner_arc: Array[Vector2] = []
-	var ridge_arc: Array[Vector2] = []
+	var outer_arc := PackedVector2Array()
+	var inner_arc := PackedVector2Array()
+	var ridge_arc := PackedVector2Array()
 
 	for i in range(segs + 1):
 		var t: float = float(i) / float(segs)
@@ -378,10 +378,10 @@ static func _draw_crescent_shape(
 			_draw_safe_tri(canvas, tip_a, _shade_facet(tip_a, center, p_col, s_col, h_col, g_col, special, is_prismatic, time_sec, ldir, 0, alpha, false))
 			_draw_safe_tri(canvas, tip_b, _shade_facet(tip_b, center, p_col, s_col, h_col, g_col, special, is_prismatic, time_sec, ldir, 1, alpha, true))
 		elif i == segs - 1:
-			var end_a := PackedVector2Array([outer_arc[i], outer_arc[i + 1], ridge_arc[i]])
-			var end_b := PackedVector2Array([ridge_arc[i], outer_arc[i + 1], inner_arc[i]])
-			_draw_safe_tri(canvas, end_a, _shade_facet(end_a, center, p_col, s_col, h_col, g_col, special, is_prismatic, time_sec, ldir, i * 4, alpha, false))
-			_draw_safe_tri(canvas, end_b, _shade_facet(end_b, center, p_col, s_col, h_col, g_col, special, is_prismatic, time_sec, ldir, i * 4 + 1, alpha, true))
+			var tail_a := PackedVector2Array([outer_arc[i], outer_arc[i + 1], ridge_arc[i]])
+			var tail_b := PackedVector2Array([ridge_arc[i], outer_arc[i + 1], inner_arc[i]])
+			_draw_safe_tri(canvas, tail_a, _shade_facet(tail_a, center, p_col, s_col, h_col, g_col, special, is_prismatic, time_sec, ldir, i * 4, alpha, false))
+			_draw_safe_tri(canvas, tail_b, _shade_facet(tail_b, center, p_col, s_col, h_col, g_col, special, is_prismatic, time_sec, ldir, i * 4 + 1, alpha, true))
 		else:
 			var t1 := PackedVector2Array([outer_arc[i], outer_arc[i + 1], ridge_arc[i + 1]])
 			var t2 := PackedVector2Array([outer_arc[i], ridge_arc[i + 1], ridge_arc[i]])
@@ -392,17 +392,14 @@ static func _draw_crescent_shape(
 			_draw_safe_tri(canvas, t3, _shade_facet(t3, center, p_col, s_col, h_col, g_col, special, is_prismatic, time_sec, ldir, i * 4 + 2, alpha, true))
 			_draw_safe_tri(canvas, t4, _shade_facet(t4, center, p_col, s_col, h_col, g_col, special, is_prismatic, time_sec, ldir, i * 4 + 3, alpha, false))
 
-	var out_line := PackedVector2Array(outer_arc)
-	var in_line := PackedVector2Array(inner_arc)
-	var mid_line := PackedVector2Array(ridge_arc)
-	canvas.draw_polyline(mid_line, Color(h_col.r, h_col.g, h_col.b, 0.72 * alpha), maxf(1.0, radius * 0.025), true)
-	canvas.draw_polyline(out_line, Color(h_col.r, h_col.g, h_col.b, 0.92 * alpha), maxf(1.4, radius * 0.034), true)
-	canvas.draw_polyline(in_line, Color(h_col.r, h_col.g, h_col.b, 0.85 * alpha), maxf(1.2, radius * 0.030), true)
+	canvas.draw_polyline(ridge_arc, Color(h_col.r, h_col.g, h_col.b, 0.72 * alpha), maxf(1.0, radius * 0.025), true)
+	canvas.draw_polyline(outer_arc, Color(h_col.r, h_col.g, h_col.b, 0.92 * alpha), maxf(1.4, radius * 0.034), true)
+	canvas.draw_polyline(inner_arc, Color(h_col.r, h_col.g, h_col.b, 0.85 * alpha), maxf(1.2, radius * 0.030), true)
 
 
 static func _build_faceted_shape(shape_id: String) -> Dictionary:
-	var outer: Array[Vector2] = []
-	var table: Array[Vector2] = []
+	var outer := PackedVector2Array()
+	var table := PackedVector2Array()
 
 	match shape_id:
 		"diamond":
@@ -413,25 +410,25 @@ static func _build_faceted_shape(shape_id: String) -> Dictionary:
 				table.append(Vector2(cos(a), sin(a)) * 0.56)
 		"prism":
 			# Tall hexagonal crystal point with faceted crown
-			outer = [
+			outer = PackedVector2Array([
 				Vector2(0.0, -1.08),
 				Vector2(0.56, -0.58),
 				Vector2(0.58, 0.56),
 				Vector2(0.0, 1.04),
 				Vector2(-0.58, 0.56),
 				Vector2(-0.56, -0.58),
-			]
-			table = [
+			])
+			table = PackedVector2Array([
 				Vector2(0.0, -0.64),
 				Vector2(0.30, -0.34),
 				Vector2(0.30, 0.34),
 				Vector2(0.0, 0.62),
 				Vector2(-0.30, 0.34),
 				Vector2(-0.30, -0.34),
-			]
+			])
 		"teardrop":
 			# Graceful pear/teardrop cut
-			outer = [
+			outer = PackedVector2Array([
 				Vector2(0.0, -1.08),
 				Vector2(0.36, -0.52),
 				Vector2(0.68, 0.04),
@@ -442,12 +439,12 @@ static func _build_faceted_shape(shape_id: String) -> Dictionary:
 				Vector2(-0.64, 0.52),
 				Vector2(-0.68, 0.04),
 				Vector2(-0.36, -0.52),
-			]
+			])
 			for p in outer:
 				table.append(Vector2(p.x * 0.54, p.y * 0.54 + 0.08))
 		"emerald_cut":
 			# Beveled octagonal step-cut rectangle
-			outer = [
+			outer = PackedVector2Array([
 				Vector2(-0.46, -0.96),
 				Vector2(0.46, -0.96),
 				Vector2(0.76, -0.66),
@@ -456,12 +453,12 @@ static func _build_faceted_shape(shape_id: String) -> Dictionary:
 				Vector2(-0.46, 0.96),
 				Vector2(-0.76, 0.66),
 				Vector2(-0.76, -0.66),
-			]
+			])
 			for p in outer:
 				table.append(p * 0.66)
 		"marquise":
 			# Elongated royal pointed boat / navette cut
-			outer = [
+			outer = PackedVector2Array([
 				Vector2(0.0, -1.10),
 				Vector2(0.42, -0.56),
 				Vector2(0.58, 0.0),
@@ -470,12 +467,12 @@ static func _build_faceted_shape(shape_id: String) -> Dictionary:
 				Vector2(-0.42, 0.56),
 				Vector2(-0.58, 0.0),
 				Vector2(-0.42, -0.56),
-			]
+			])
 			for p in outer:
 				table.append(p * 0.54)
 		"heart":
 			# Sculpted faceted royal heart
-			outer = [
+			outer = PackedVector2Array([
 				Vector2(0.0, -0.44),
 				Vector2(0.28, -0.82),
 				Vector2(0.68, -0.86),
@@ -490,12 +487,12 @@ static func _build_faceted_shape(shape_id: String) -> Dictionary:
 				Vector2(-0.96, -0.52),
 				Vector2(-0.68, -0.86),
 				Vector2(-0.28, -0.82),
-			]
+			])
 			for p in outer:
 				table.append(Vector2(p.x * 0.55, p.y * 0.55 + 0.04))
 		"trillion":
 			# Curved-edge sharp trillion triangle
-			outer = [
+			outer = PackedVector2Array([
 				Vector2(0.0, -1.02),
 				Vector2(0.54, -0.22),
 				Vector2(0.96, 0.68),
@@ -504,24 +501,24 @@ static func _build_faceted_shape(shape_id: String) -> Dictionary:
 				Vector2(-0.48, 0.84),
 				Vector2(-0.96, 0.68),
 				Vector2(-0.54, -0.22),
-			]
+			])
 			for p in outer:
 				table.append(Vector2(p.x * 0.55, p.y * 0.55 + 0.08))
 		"kite":
 			# Asymmetric diamond spear / kite lozenge
-			outer = [
+			outer = PackedVector2Array([
 				Vector2(0.0, -1.06),
 				Vector2(0.76, -0.22),
 				Vector2(0.44, 0.44),
 				Vector2(0.0, 1.08),
 				Vector2(-0.44, 0.44),
 				Vector2(-0.76, -0.22),
-			]
+			])
 			for p in outer:
 				table.append(Vector2(p.x * 0.52, p.y * 0.54 - 0.04))
 		"cushion":
 			# Pillow-rounded antique cushion square
-			outer = [
+			outer = PackedVector2Array([
 				Vector2(-0.52, -0.88),
 				Vector2(0.0, -0.96),
 				Vector2(0.52, -0.88),
@@ -534,7 +531,7 @@ static func _build_faceted_shape(shape_id: String) -> Dictionary:
 				Vector2(-0.88, 0.52),
 				Vector2(-0.96, 0.0),
 				Vector2(-0.88, -0.52),
-			]
+			])
 			for p in outer:
 				table.append(p * 0.58)
 		"starburst":
@@ -554,7 +551,7 @@ static func _build_faceted_shape(shape_id: String) -> Dictionary:
 	return {"outer": outer, "table": table}
 
 
-static func _transform_pts(pts: Array[Vector2], center: Vector2, radius: float, rot: float) -> PackedVector2Array:
+static func _transform_pts(pts: PackedVector2Array, center: Vector2, radius: float, rot: float) -> PackedVector2Array:
 	var out := PackedVector2Array()
 	for p in pts:
 		out.append(center + p.rotated(rot) * radius)
