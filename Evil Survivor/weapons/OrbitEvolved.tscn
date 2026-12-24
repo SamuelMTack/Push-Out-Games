@@ -5,7 +5,7 @@
 
 [node name="OrbitEvolved" type="Node2D"]
 script = ExtResource("1_orbit")
-weapon_name = "Vesper"
+weapon_name = "Solaris Halo"
 weapon_id = "weapon_orbit"
 is_evolved = true
 icon = ExtResource("2_orbit_tex")

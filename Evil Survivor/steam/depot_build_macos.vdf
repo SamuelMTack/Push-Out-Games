@@ -1,0 +1,16 @@
+// macOS Universal (Apple Silicon + Intel) SteamPipe Depot Build Script
+// Note: Unzip "builds/macos/Evil Survivor.zip" into "builds/macos/Evil Survivor.app" before running SteamPipe.
+"DepotBuild"
+{
+	"DepotID" "482" // TODO: Replace with your macOS Depot ID (usually AppID + 2)
+
+	"FileMapping"
+	{
+		"LocalPath" "macos/Evil Survivor.app/*"
+		"DepotPath" "Evil Survivor.app/"
+		"Recursive" "1"
+	}
+
+	"FileExclusion" "*.zip"
+	"FileExclusion" ".DS_Store"
+}

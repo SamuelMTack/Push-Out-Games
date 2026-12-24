@@ -1,0 +1,41 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Crownfall RPG Chess"
+config/description="Crownfall RPG Chess — A dark-fantasy tactical RPG Chess game for Godot 4.8 where every chess piece levels up from captures, unlocks shields and passives, and wields unique class abilities. Scalable up to 4K UHD."
+config/version="1.0.0"
+run/main_scene="res://scenes/main_menu.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+boot_splash/bg_color=Color(1, 1, 1, 1)
+boot_splash/image="res://assets/branding/PushOutGames Logo.png"
+config/icon="res://assets/branding/crownfall_icon.png"
+boot_splash/minimum_display_time=1500
+
+[autoload]
+
+GameSettings="*res://scripts/game_settings.gd"
+SfxPlayer="*res://scripts/sfx_player.gd"
+MusicManager="*res://scripts/music_manager.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+mouse_cursor/custom_image="res://assets/branding/cursor.png"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+anti_aliasing/quality/msaa_2d=2

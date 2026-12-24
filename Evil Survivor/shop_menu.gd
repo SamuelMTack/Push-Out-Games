@@ -9,7 +9,7 @@ var upgrade_items := [
 	{"id": "speed", "name": "Swiftness", "description": "+12 movement speed per rank", "base_cost": 80, "cost_mult": 1.25, "max_level": 5},
 	{"id": "max_health", "name": "Vitality", "description": "+15 max health per rank", "base_cost": 150, "cost_mult": 1.5, "max_level": 5},
 	{"id": "cooldown", "name": "Haste", "description": "-5% weapon cooldowns per rank", "base_cost": 200, "cost_mult": 1.75, "max_level": 5},
-	{"id": "amount", "name": "Duplicator", "description": "+1 extra projectile to all weapons", "base_cost": 1000, "cost_mult": 2.0, "max_level": 2},
+	{"id": "amount", "name": "Echo Volley", "description": "+1 extra projectile to all weapons", "base_cost": 1000, "cost_mult": 2.0, "max_level": 2},
 	{"id": "magnet", "name": "Magnet", "description": "+15 experience pickup radius per rank", "base_cost": 50, "cost_mult": 1.25, "max_level": 5},
 	{"id": "regen", "name": "Recovery", "description": "+0.35 HP regenerated per second per rank", "base_cost": 100, "cost_mult": 1.5, "max_level": 5},
 ]
@@ -24,7 +24,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+	if event.is_action_pressed("menu_back") or (event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE):
 		_on_back_pressed()
 		get_viewport().set_input_as_handled()
 
@@ -90,15 +90,27 @@ func populate_shop() -> void:
 		else:
 			buy_button.text = "Buy — %d Coins" % cost
 			buy_button.disabled = gm.coins < cost
-			buy_button.pressed.connect(_on_buy_pressed.bind(item["id"], cost))
+			buy_button.pressed.connect(_on_buy_pressed.bind(item["id"], cost, max_lvl))
 
 		vbox.add_child(buy_button)
 		grid_container.add_child(panel)
 
+	if not grid_container.get_children().is_empty():
+		for child in grid_container.get_children():
+			for sub in child.get_children():
+				for leaf in sub.get_children():
+					if leaf is Button and not leaf.disabled:
+						leaf.grab_focus()
+						return
+		if back_button != null:
+			back_button.grab_focus()
+	elif back_button != null:
+		back_button.grab_focus()
 
-func _on_buy_pressed(id: String, cost: int) -> void:
+
+func _on_buy_pressed(id: String, cost: int, max_lvl: int) -> void:
 	var gm := get_node_or_null("/root/GameManager")
-	if gm != null and gm.purchase_upgrade(id, cost):
+	if gm != null and gm.purchase_upgrade(id, cost, max_lvl):
 		var am := get_node_or_null("/root/AudioManager")
 		if am:
 			am.play_sfx("coin", 0.05, 0.90)

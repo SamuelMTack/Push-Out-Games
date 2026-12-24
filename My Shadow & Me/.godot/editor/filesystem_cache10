@@ -1,0 +1,22 @@
+6d3b77f294a95ad2bb592a87da89201d
+::res://::1798086149
+::res://assets/::1798057803
+::res://assets/audio/::1798057814
+shadow_waltz.wav::AudioStreamWAV::4535523075848579915::1798057814::1798086150::1::::<><><>0<>0<>92bfb687f84b4b9dd1ff180feccd04b2<>res://.godot/imported/shadow_waltz.wav-d455d5a6899fca09bacc9f5a717cbb52.sample::
+::res://assets/branding/::1798057996
+cursor.png::CompressedTexture2D::4911821327217654615::1798057803::1798086150::1::::<><><>0<>0<>d7ac12c6ab74b7e4e6ada35181246373<>res://.godot/imported/cursor.png-42a6edacb465cf8689c20e45ef4d2612.ctex::
+PushOutGames Logo.png::CompressedTexture2D::7667243174518340041::1798057803::1798086150::1::::<><><>0<>0<>059a35de803474e02d2febe05858bfcb<>res://.godot/imported/PushOutGames Logo.png-c66f9b0064aa4a3ae771155017fbe70b.ctex::
+shadow_icon.png::CompressedTexture2D::4846669378237025747::1798057996::1798086150::1::::<><><>0<>0<>8e9b9aedbe3c8340a1daab7792aa0fd2<>res://.godot/imported/shadow_icon.png-6e55df394c618b12c00dfae0a3cdde75.ctex::
+::res://scenes/::1798058067
+shadow_main.tscn::PackedScene::-1::1798058067::0::1::::<><><>0<>0<><>::res://scripts/shadow_main.gd
+::res://scripts/::1798058067
+music_manager.gd::GDScript::4697412354409207563::1798057892::0::1::::<>Node<><>0<>0<><>::
+sfx_player.gd::GDScript::438477626263076436::1798057892::0::1::::<>Node<><>0<>0<><>::
+shadow_data.gd::GDScript::4295719381824247754::1798057892::0::1::::ShadowData<>RefCounted<><>0<>0<><>::
+shadow_hud.gd::GDScript::9044067976725161365::1798058087::0::1::::ShadowHud<>CanvasLayer<><>0<>0<><>::
+shadow_main.gd::GDScript::3798802344137625259::1798058102::0::1::::<>Control<><>0<>0<><>::
+shadow_stage.gd::GDScript::3696981210167274710::1798057996::0::1::::ShadowStage<>Control<><>0<>0<><>::
+shadow_state.gd::GDScript::6795045337838485068::1798057892::0::1::::ShadowState<>RefCounted<><>0<>0<><>::
+ui_theme.gd::GDScript::6562369506487990460::1798058067::0::1::::ShadowUiTheme<>RefCounted<><>0<>0<><>::
+::res://shaders/::1798057996
+sunroom_bg.gdshader::Shader::7596102318549896254::1798057996::0::1::::<><><>0<>0<><>::

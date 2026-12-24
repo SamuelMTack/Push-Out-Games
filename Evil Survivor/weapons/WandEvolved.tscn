@@ -5,7 +5,7 @@
 
 [node name="WandEvolved" type="Node2D"]
 script = ExtResource("1_wand")
-weapon_name = "Holy Wand"
+weapon_name = "Astral Scepter"
 weapon_id = "weapon_wand"
 is_evolved = true
 icon = ExtResource("2_wand_tex")

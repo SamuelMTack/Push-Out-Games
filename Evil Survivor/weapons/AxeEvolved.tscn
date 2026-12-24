@@ -5,7 +5,7 @@
 
 [node name="AxeEvolved" type="Node2D"]
 script = ExtResource("1_script")
-weapon_name = "Death Scythe"
+weapon_name = "Reaper's Halberd"
 weapon_id = "weapon_axe"
 is_evolved = true
 icon = ExtResource("2_tex")

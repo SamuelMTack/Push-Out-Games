@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bik0i5rd5ycoc" path="res://level_select.gd" id="1_il3u1"]
 [ext_resource type="Theme" uid="uid://cylymafaxyj0j" path="res://UI_Theme.tres" id="2_theme"]
-[ext_resource type="Texture2D" uid="uid://coggy5ru7w5er" path="res://Assets/Backgrounds/Vampire Survivor Background.jpg" id="3_bg"]
+[ext_resource type="Texture2D" path="res://Assets/Backgrounds/Title Background.jpg" id="3_bg"]
 
 [node name="level_select" type="Control"]
 layout_mode = 3

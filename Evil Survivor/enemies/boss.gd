@@ -30,6 +30,10 @@ func die() -> void:
 				orb.position = global_position + Vector2(cos(ang), sin(ang)) * 34.0
 				parent_node.call_deferred("add_child", orb)
 
+	var gm := get_node_or_null("/root/GameManager")
+	if gm != null and gm.has_method("record_boss_defeat"):
+		gm.record_boss_defeat()
+
 	var am := get_node_or_null("/root/AudioManager")
 	if am:
 		am.play_sfx("explosion", 0.05, 1.0)

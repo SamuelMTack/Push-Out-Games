@@ -1,0 +1,16 @@
+// Windows x86_64 SteamPipe Depot Build Script
+"DepotBuild"
+{
+	"DepotID" "481" // TODO: Replace with your Windows Depot ID (usually AppID + 1)
+
+	"FileMapping"
+	{
+		"LocalPath" "windows/*"
+		"DepotPath" "."
+		"Recursive" "1"
+	}
+
+	"FileExclusion" "*.pdb"
+	"FileExclusion" "*.console.exe"
+	"FileExclusion" ".DS_Store"
+}

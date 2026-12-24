@@ -132,17 +132,18 @@ func _physics_process(delta: float) -> void:
 	if invuln_timer > 0.0:
 		invuln_timer = maxf(0.0, invuln_timer - delta)
 
-	# Movement (Arrow keys + WASD cleanly combined)
-	var move_x := Input.get_axis("ui_left", "ui_right")
-	var move_y := Input.get_axis("ui_up", "ui_down")
-	if Input.is_key_pressed(KEY_A):
-		move_x -= 1.0
-	if Input.is_key_pressed(KEY_D):
-		move_x += 1.0
-	if Input.is_key_pressed(KEY_W):
-		move_y -= 1.0
-	if Input.is_key_pressed(KEY_S):
-		move_y += 1.0
+	# Movement (WASD + Arrows + Gamepad Left Stick & D-Pad via InputMap + safe fallback)
+	var move_x := Input.get_axis("move_left", "move_right") if InputMap.has_action("move_left") else Input.get_axis("ui_left", "ui_right")
+	var move_y := Input.get_axis("move_up", "move_down") if InputMap.has_action("move_up") else Input.get_axis("ui_up", "ui_down")
+	if not InputMap.has_action("move_left"):
+		if Input.is_key_pressed(KEY_A):
+			move_x -= 1.0
+		if Input.is_key_pressed(KEY_D):
+			move_x += 1.0
+		if Input.is_key_pressed(KEY_W):
+			move_y -= 1.0
+		if Input.is_key_pressed(KEY_S):
+			move_y += 1.0
 
 	var input_vector := Vector2(clampf(move_x, -1.0, 1.0), clampf(move_y, -1.0, 1.0))
 	if input_vector.length_squared() > 0.001:
@@ -174,6 +175,13 @@ func add_weapon(weapon_instance: Node) -> void:
 		weapon_instance.damage *= might
 		weapon_instance.scale *= area
 		weapon_instance.cooldown *= cooldown_mult
+	var gm := get_node_or_null("/root/GameManager")
+	if gm != null and gm.has_method("record_weapon_count") and weapons_container != null:
+		var w_cnt := 0
+		for w in weapons_container.get_children():
+			if is_instance_valid(w) and not w.is_queued_for_deletion() and w is Weapon:
+				w_cnt += 1
+		gm.record_weapon_count(w_cnt)
 	get_tree().call_group("ui", "update_loadout", self)
 
 
@@ -225,6 +233,10 @@ func level_up() -> void:
 	health = max_health
 	get_tree().call_group("ui", "update_health", health, max_health)
 	get_tree().call_group("ui", "update_experience", experience, exp_to_next_level)
+
+	var gm := get_node_or_null("/root/GameManager")
+	if gm != null and gm.has_method("record_run_level"):
+		gm.record_run_level(current_level)
 
 	var am := get_node_or_null("/root/AudioManager")
 	if am:
@@ -318,21 +330,21 @@ func apply_passive(passive_id: String) -> void:
 	passives[passive_id] += 1
 
 	match passive_id:
-		"passive_spinach":
+		"passive_might":
 			might += 0.12
-		"passive_empty_tome":
+		"passive_haste":
 			cooldown_mult = maxf(0.25, cooldown_mult * 0.90)
 		"passive_armor":
 			armor += 2.0
-		"passive_candelabrador":
+		"passive_area":
 			area += 0.12
-		"passive_bracer":
+		"passive_velocity":
 			speed_mult += 0.12
-		"passive_duplicator":
+		"passive_multishot":
 			amount += 1
-		"passive_pummarola":
+		"passive_regen":
 			health_regen += 0.75
-		"passive_clover":
+		"passive_luck":
 			luck += 0.15
 
 	update_all_weapons()

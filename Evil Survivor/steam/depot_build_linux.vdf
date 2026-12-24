@@ -1,0 +1,15 @@
+// Linux / SteamOS (Steam Deck) x86_64 SteamPipe Depot Build Script
+"DepotBuild"
+{
+	"DepotID" "483" // TODO: Replace with your Linux Depot ID (usually AppID + 3)
+
+	"FileMapping"
+	{
+		"LocalPath" "linux/*"
+		"DepotPath" "."
+		"Recursive" "1"
+	}
+
+	"FileExclusion" "*.debug"
+	"FileExclusion" ".DS_Store"
+}

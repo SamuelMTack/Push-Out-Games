@@ -24,6 +24,11 @@ func _ready() -> void:
 	var gm := get_node_or_null("/root/GameManager")
 	if gm != null:
 		current_stage = clampi(int(gm.current_level), 1, gm.MAX_LEVELS)
+		if gm.has_method("record_hero_played"):
+			gm.record_hero_played(gm.selected_character)
+		var sm := get_node_or_null("/root/SteamManager")
+		if sm != null:
+			sm.set_rich_presence("Stage %d: %s" % [current_stage, gm.get_level_name(current_stage)])
 
 	# Load stage background
 	var bg_path := "res://Assets/Backgrounds/battleback%d.png" % current_stage
@@ -140,6 +145,9 @@ func _show_end_screen(victory: bool) -> void:
 
 func register_enemy_defeat() -> void:
 	enemies_defeated += 1
+	var gm := get_node_or_null("/root/GameManager")
+	if gm != null and gm.has_method("record_enemy_kill"):
+		gm.record_enemy_kill(enemies_defeated)
 	if ui and ui.has_method("update_kills"):
 		ui.update_kills(enemies_defeated)
 

@@ -1,0 +1,19 @@
+6d3b77f294a95ad2bb592a87da89201d
+::res://::1798085704
+::res://assets/::1798081451
+::res://assets/branding/::1798081467
+cursor.png::CompressedTexture2D::7512123161378347965::1798081451::1798085704::1::::<><><>0<>0<>bcb9529229d3ce7fa2901d2e237c7d37<>res://.godot/imported/cursor.png-42a6edacb465cf8689c20e45ef4d2612.ctex::
+PushOutGames Logo.png::CompressedTexture2D::1276553992994890289::1798081451::1798085705::1::::<><><>0<>0<>4b3348e3d767dd1062bfb386aa850854<>res://.godot/imported/PushOutGames Logo.png-c66f9b0064aa4a3ae771155017fbe70b.ctex::
+spark_lyrics_icon.png::CompressedTexture2D::5969000314417586844::1798081467::1798085704::1::::<><><>0<>0<>83749ae9a1010042450bcd0bb13899e1<>res://.godot/imported/spark_lyrics_icon.png-c3429bae3baf791798598b1e50086b95.ctex::
+::res://scenes/::1798081451
+spark_lyrics.tscn::PackedScene::-1::1798081451::0::1::::<><><>0<>0<><>::res://scripts/spark_ui.gd
+::res://scripts/::1798082140
+lyric_composer.gd::GDScript::1464015223819794318::1798082225::0::1::::LyricComposer<>RefCounted<><>0<>0<><>::
+phonetics_engine.gd::GDScript::3784034622632772856::1798082225::0::1::::PhoneticsEngine<>RefCounted<><>0<>0<><>::
+song_state.gd::GDScript::1440854606063305056::1798082225::0::1::::SongState<>RefCounted<><>0<>0<><>::
+spark_sfx.gd::GDScript::242268685371906767::1798081976::0::1::::<>Node<><>0<>0<><>::
+spark_theme.gd::GDScript::6154967621884868057::1798081976::0::1::::SparkTheme<>RefCounted<><>0<>0<><>::
+spark_ui.gd::GDScript::5775345297412034300::1798082225::0::1::::<>Control<><>0<>0<><>::
+synonym_spinner.gd::GDScript::1015292090826042452::1798082225::0::1::::SynonymSpinner<>RefCounted<><>0<>0<><>::
+::res://shaders/::1798081976
+spark_bg.gdshader::Shader::6831936915783631367::1798081976::0::1::::<><><>0<>0<><>::

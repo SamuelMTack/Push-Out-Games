@@ -37,9 +37,11 @@ var available_upgrades: Array = []
 var level_complete: bool = false
 
 var pause_overlay: ColorRect
+var pause_continue_btn: Button
 var cheat_overlay: ColorRect
 var options_modal: Control
 var _banner_tween: Tween
+var _notified_10m_ach: bool = false
 
 var all_upgrades := [
 	{"name": "Faster Projectiles", "desc": "+75 projectile speed for ranged weapons", "id": "projectile_speed"},
@@ -54,26 +56,26 @@ var all_upgrades := [
 ]
 
 var all_passives := [
-	{"name": "Spinach (Might)", "desc": "+12% global damage (Evolves Orbit)", "id": "passive_spinach"},
-	{"name": "Empty Tome (Cooldown)", "desc": "-10% weapon cooldowns (Evolves Wand)", "id": "passive_empty_tome"},
-	{"name": "Armor (Defense)", "desc": "-2 incoming damage per hit (Evolves Sword)", "id": "passive_armor"},
-	{"name": "Candelabrador (Area)", "desc": "+12% weapon area (Evolves Boomerang & Axe)", "id": "passive_candelabrador"},
-	{"name": "Bracer (Velocity)", "desc": "+12% projectile speed (Evolves Bomb & Knife)", "id": "passive_bracer"},
-	{"name": "Duplicator (Amount)", "desc": "+1 projectile to all weapons (Evolves Lightning)", "id": "passive_duplicator"},
-	{"name": "Pummarola (Regen)", "desc": "+0.75 HP/s recovery (Evolves Garlic)", "id": "passive_pummarola"},
-	{"name": "Clover (Luck)", "desc": "+15% critical hit & coin luck", "id": "passive_clover"},
+	{"name": "Bloodroot Elixir (Might)", "desc": "+12% global damage (Evolves Orbit Orb)", "id": "passive_might"},
+	{"name": "Arcane Codex (Cooldown)", "desc": "-10% weapon cooldowns (Evolves Wand)", "id": "passive_haste"},
+	{"name": "Ironplate Ward (Defense)", "desc": "-2 incoming damage per hit (Evolves Sword)", "id": "passive_armor"},
+	{"name": "Runic Brazier (Area)", "desc": "+12% weapon area (Evolves Boomerang & Axe)", "id": "passive_area"},
+	{"name": "Quicksilver Vambrace (Velocity)", "desc": "+12% projectile speed (Evolves Bomb & Knife)", "id": "passive_velocity"},
+	{"name": "Echo Sigil (Amount)", "desc": "+1 projectile to all weapons (Evolves Lightning)", "id": "passive_multishot"},
+	{"name": "Crimson Heartstone (Regen)", "desc": "+0.75 HP/s recovery (Evolves Garlic)", "id": "passive_regen"},
+	{"name": "Gilded Talisman (Luck)", "desc": "+15% critical hit & coin luck", "id": "passive_luck"},
 ]
 
 var evolutions := {
-	"weapon_wand": {"passive": "passive_empty_tome", "result": "res://weapons/WandEvolved.tscn", "name": "Holy Wand"},
-	"weapon_sword": {"passive": "passive_armor", "result": "res://weapons/SwordEvolved.tscn", "name": "Heaven Sword"},
-	"weapon_bomb": {"passive": "passive_bracer", "result": "res://weapons/BombEvolved.tscn", "name": "Nuke"},
-	"weapon_boomerang": {"passive": "passive_candelabrador", "result": "res://weapons/BoomerangEvolved.tscn", "name": "Death Spiral"},
-	"weapon_orbit": {"passive": "passive_spinach", "result": "res://weapons/OrbitEvolved.tscn", "name": "Vesper"},
-	"weapon_knife": {"passive": "passive_bracer", "result": "res://weapons/KnifeEvolved.tscn", "name": "Thousand Edge"},
-	"weapon_axe": {"passive": "passive_candelabrador", "result": "res://weapons/AxeEvolved.tscn", "name": "Death Scythe"},
-	"weapon_garlic": {"passive": "passive_pummarola", "result": "res://weapons/GarlicEvolved.tscn", "name": "Soul Eater"},
-	"weapon_lightning": {"passive": "passive_duplicator", "result": "res://weapons/LightningEvolved.tscn", "name": "Thunder Loop"},
+	"weapon_wand": {"passive": "passive_haste", "result": "res://weapons/WandEvolved.tscn", "name": "Astral Scepter"},
+	"weapon_sword": {"passive": "passive_armor", "result": "res://weapons/SwordEvolved.tscn", "name": "Seraphim Greatsword"},
+	"weapon_bomb": {"passive": "passive_velocity", "result": "res://weapons/BombEvolved.tscn", "name": "Cataclysm Core"},
+	"weapon_boomerang": {"passive": "passive_area", "result": "res://weapons/BoomerangEvolved.tscn", "name": "Phantom Gale"},
+	"weapon_orbit": {"passive": "passive_might", "result": "res://weapons/OrbitEvolved.tscn", "name": "Solaris Halo"},
+	"weapon_knife": {"passive": "passive_velocity", "result": "res://weapons/KnifeEvolved.tscn", "name": "Dagger Tempest"},
+	"weapon_axe": {"passive": "passive_area", "result": "res://weapons/AxeEvolved.tscn", "name": "Reaper's Halberd"},
+	"weapon_garlic": {"passive": "passive_regen", "result": "res://weapons/GarlicEvolved.tscn", "name": "Wraith Bane"},
+	"weapon_lightning": {"passive": "passive_multishot", "result": "res://weapons/LightningEvolved.tscn", "name": "Tempest Crown"},
 }
 
 var special_weapons := [
@@ -122,7 +124,8 @@ func _ready() -> void:
 	confirm_button.disabled = true
 
 	_setup_pause_menu()
-	_setup_cheat_menu()
+	if OS.is_debug_build():
+		_setup_cheat_menu()
 
 
 func _exit_tree() -> void:
@@ -202,7 +205,7 @@ func _setup_pause_menu() -> void:
 	pause_overlay = built["overlay"]
 	var vbox: VBoxContainer = built["vbox"]
 
-	_add_menu_button(vbox, "Continue", _on_pause_continue)
+	pause_continue_btn = _add_menu_button(vbox, "Continue", _on_pause_continue)
 	_add_menu_button(vbox, "Options (4K Display & Audio)", _on_pause_options)
 	_add_menu_button(vbox, "Level Select", _on_pause_level_select)
 	_add_menu_button(vbox, "Character Select", _on_pause_char_select)
@@ -224,35 +227,44 @@ func _setup_cheat_menu() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not (event is InputEventKey and event.pressed and not event.echo):
+	if event.is_echo():
 		return
 
 	if _is_end_screen_active():
 		return
 
-	# If in-game Options modal is open, let ESC close it cleanly
+	var is_back: bool = event.is_action_pressed("menu_back") or (event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE)
+	var is_pause: bool = event.is_action_pressed("pause") or is_back
+
+	# If in-game Options modal is open, let ESC / Gamepad B close it cleanly
 	if is_instance_valid(options_modal):
-		if event.keycode == KEY_ESCAPE:
+		if is_back:
 			options_modal.queue_free()
 			options_modal = null
+			if pause_overlay != null and pause_overlay.visible and pause_continue_btn != null:
+				pause_continue_btn.grab_focus()
 			get_viewport().set_input_as_handled()
 		return
 
-	# Level-up / chest modal owns keyboard input while visible
+	# Level-up / chest modal owns keyboard + gamepad navigation while visible
 	if level_up_overlay.visible:
-		if event.keycode == KEY_UP or event.keycode == KEY_W:
+		var is_up: bool = event.is_action_pressed("ui_up") or (event is InputEventKey and event.pressed and (event.keycode == KEY_UP or event.keycode == KEY_W))
+		var is_down: bool = event.is_action_pressed("ui_down") or (event is InputEventKey and event.pressed and (event.keycode == KEY_DOWN or event.keycode == KEY_S))
+		var is_confirm: bool = event.is_action_pressed("menu_confirm") or (event is InputEventKey and event.pressed and (event.keycode == KEY_ENTER or event.keycode == KEY_KP_ENTER or event.keycode == KEY_SPACE))
+		if is_up:
 			_move_upgrade_selection(-1)
 			get_viewport().set_input_as_handled()
-		elif event.keycode == KEY_DOWN or event.keycode == KEY_S:
+		elif is_down:
 			_move_upgrade_selection(1)
 			get_viewport().set_input_as_handled()
-		elif event.keycode == KEY_ENTER or event.keycode == KEY_KP_ENTER or event.keycode == KEY_SPACE:
+		elif is_confirm:
 			_select_current_upgrade()
 			_on_confirm_pressed()
 			get_viewport().set_input_as_handled()
 		return
 
-	if event.keycode == KEY_F1:
+	# Debug menu strictly available ONLY in editor/debug builds (disabled in Steam release exports!)
+	if OS.is_debug_build() and cheat_overlay != null and event is InputEventKey and event.pressed and event.keycode == KEY_F1:
 		if cheat_overlay.visible:
 			_on_cheat_close()
 		else:
@@ -261,14 +273,16 @@ func _input(event: InputEvent) -> void:
 			cheat_overlay.show()
 			get_tree().paused = true
 		get_viewport().set_input_as_handled()
-	elif event.keycode == KEY_ESCAPE:
-		if cheat_overlay.visible:
+	elif is_pause:
+		if cheat_overlay != null and cheat_overlay.visible:
 			_on_cheat_close()
 		elif pause_overlay.visible:
 			_on_pause_continue()
 		else:
 			pause_overlay.show()
 			get_tree().paused = true
+			if pause_continue_btn != null:
+				pause_continue_btn.grab_focus()
 		get_viewport().set_input_as_handled()
 
 
@@ -360,6 +374,11 @@ func _on_cheat_add_coins() -> void:
 func _process(delta: float) -> void:
 	if not get_tree().paused and not level_complete and not _is_end_screen_active():
 		game_time += delta
+		if not _notified_10m_ach and game_time >= 600.0:
+			_notified_10m_ach = true
+			var gm_t := get_node_or_null("/root/GameManager")
+			if gm_t != null and gm_t.has_method("record_run_time"):
+				gm_t.record_run_time(game_time)
 		var time_remaining := maxf(0.0, level_duration - game_time)
 
 		if time_remaining <= 0.0:
@@ -561,7 +580,7 @@ func show_level_up_panel(new_level: int = -1) -> void:
 	current_level = new_level if new_level > 0 else (current_level + 1)
 	level_label.text = "Level %d" % current_level
 	modal_title_label.text = "LEVEL %d — CHOOSE AN UPGRADE" % current_level
-	modal_subtitle_label.text = "Use W/S or Arrow Keys + Enter/Space, or click to pick."
+	modal_subtitle_label.text = "Use W/S, Arrows, or D-Pad + Enter/A, or click to pick."
 	_pick_random_upgrades()
 	_show_panel_common()
 
@@ -659,6 +678,9 @@ func _on_confirm_pressed() -> void:
 			var weapon_scene: PackedScene = load(scene_path)
 			if weapon_scene:
 				player.add_weapon(weapon_scene.instantiate())
+				var gm_e := get_node_or_null("/root/GameManager")
+				if gm_e != null and gm_e.has_method("record_evolution"):
+					gm_e.record_evolution()
 				show_banner_message("EVOLVED: %s!" % String(chosen_data.get("evo_name", "Weapon")), Color(1.0, 0.84, 0.25, 1.0))
 	elif selected_upgrade.begins_with("LVLUP_"):
 		var w_ref: Node = chosen_data.get("weapon_ref", null)

@@ -1,3 +1,14 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Exported Steam builds & release artifacts
+/builds/
+*.exe
+*.pck
+*.x86_64
+*.dmg
+*.zip
+*.7z
+*.app/
+steam/output/

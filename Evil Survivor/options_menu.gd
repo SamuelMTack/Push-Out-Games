@@ -44,6 +44,8 @@ func _ready() -> void:
 	_connect_signals()
 	_update_panel_size()
 	_refresh_controls()
+	if window_mode_button != null:
+		window_mode_button.grab_focus()
 
 
 func _exit_tree() -> void:
@@ -53,7 +55,7 @@ func _exit_tree() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+	if event.is_action_pressed("menu_back") or (event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE):
 		_on_back_pressed()
 		var vp := get_viewport()
 		if vp != null:

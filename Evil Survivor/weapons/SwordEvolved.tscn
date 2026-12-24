@@ -5,7 +5,7 @@
 
 [node name="SwordEvolved" type="Node2D"]
 script = ExtResource("1_sword")
-weapon_name = "Heaven Sword"
+weapon_name = "Seraphim Greatsword"
 weapon_id = "weapon_sword"
 is_evolved = true
 icon = ExtResource("2_sword_tex")
