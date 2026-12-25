@@ -1,0 +1,15 @@
+// macOS Universal (Apple Silicon + Intel) SteamPipe Depot Build Script — Kings Coin
+"DepotBuild"
+{
+	"DepotID" "482" // TODO: Replace with your macOS Depot ID (usually AppID + 2)
+
+	"FileMapping"
+	{
+		"LocalPath" "macos/Kings Coin.app/*"
+		"DepotPath" "Kings Coin.app/"
+		"Recursive" "1"
+	}
+
+	"FileExclusion" "*.zip"
+	"FileExclusion" ".DS_Store"
+}

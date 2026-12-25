@@ -1,0 +1,23 @@
+// SteamPipe App Build Script for Zen Garden 3D (Karesansui: 3D Zen Garden)
+// Replace AppID and Depot IDs below with your assigned Steamworks IDs.
+// Run via: steamcmd +login <steam_username> +run_app_build "<path>/steam/app_build.vdf" +quit
+
+"AppBuild"
+{
+	"AppID" "480" // TODO: Replace with your assigned Steamworks App ID
+	"Desc" "Zen Garden 3D v1.0.0 — Windows & macOS Release"
+	"Preview" "0" // Set to "1" for a dry-run test before live upload
+	"Local" ""
+	"SetLive" "" // Optional: set to "beta" or "default" to auto-set branch live
+	"ContentRoot" "../builds/"
+	"BuildOutput" "output/"
+
+	"Depots"
+	{
+		// Windows x86_64 Depot (typically AppID + 1)
+		"481" "depot_build_windows.vdf"
+
+		// macOS Universal (Apple Silicon + Intel) Depot (typically AppID + 2)
+		"482" "depot_build_macos.vdf"
+	}
+}

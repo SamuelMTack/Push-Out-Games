@@ -1,0 +1,15 @@
+// macOS Universal (Apple Silicon + Intel) SteamPipe Depot Build Script — Zen Garden 3D
+"DepotBuild"
+{
+	"DepotID" "482" // TODO: Replace with your macOS Depot ID (usually AppID + 2)
+
+	"FileMapping"
+	{
+		"LocalPath" "macos/Zen Garden 3D.app/*"
+		"DepotPath" "Zen Garden 3D.app/"
+		"Recursive" "1"
+	}
+
+	"FileExclusion" "*.zip"
+	"FileExclusion" ".DS_Store"
+}
