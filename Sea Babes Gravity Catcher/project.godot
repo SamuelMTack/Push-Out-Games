@@ -1,0 +1,41 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Sea Babes Gravity Catcher"
+config/description="Isekai Fisher: Sea Babes Gravity Catcher — Drop your enchanted gravity net into a vibrant fantasy ocean, weave past sea hazards, dive through slipstream rings to build blistering velocity, and catch mythical anime Sea Babes at the ocean floor to unlock all 8 collectible Gallery illustrations!"
+config/version="1.0.0"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+boot_splash/bg_color=Color(0.03, 0.10, 0.20, 1)
+boot_splash/image="res://assets/branding/PushOutGames Logo.png"
+config/icon="res://assets/branding/sbgc_icon.png"
+boot_splash/minimum_display_time=1500
+
+[autoload]
+
+AudioEngine="*res://scripts/audio_engine.gd"
+GameData="*res://scripts/game_data.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+mouse_cursor/custom_image="res://assets/branding/cursor.png"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=1
+environment/defaults/default_clear_color=Color(0.03, 0.11, 0.22, 1)
