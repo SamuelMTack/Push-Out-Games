@@ -1,0 +1,40 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Quantize Groove"
+config/description="Pull messy live recordings into the pocket across 6 rule-breaking quantize mechanics — Hard Grid Snap, Swing Tilt, Micro-Pocket Offset, Diagonal Strum-Cascade, Polyrhythm/Euclidean Grids, and the Master De-Quantize Humanize Brush — while building a live 6-piece groove!"
+config/version="1.0.0"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+boot_splash/bg_color=Color(0.05, 0.05, 0.11, 1)
+boot_splash/image="res://assets/branding/PushOutGames Logo.png"
+config/icon="res://assets/branding/qg_icon.png"
+boot_splash/minimum_display_time=1200
+
+[autoload]
+
+GrooveData="*res://scripts/groove_data.gd"
+AudioSynth="*res://scripts/audio_synth.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+mouse_cursor/custom_image="res://assets/branding/cursor.png"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=1

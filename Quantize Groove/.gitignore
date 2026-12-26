@@ -1,0 +1,16 @@
+# Godot 4+ specific ignores
+.godot/
+
+# Exported builds & SteamPipe staging
+builds/
+exports/
+steam/output/
+*.exe
+*.app
+*.dmg
+*.zip
+*.pck
+
+# OS artifacts
+.DS_Store
+Thumbs.db
